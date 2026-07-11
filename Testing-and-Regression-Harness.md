@@ -1,5 +1,20 @@
 # ✅ Testing and Regression Harness
 
+<p align="center">
+  <b>Release-gate tests for known values, tails, round-trips, moments and exact error contracts</b>
+</p>
+
+<p align="center">
+  <img alt="Procedures" src="https://img.shields.io/badge/Test_Procedures-89-217346">
+  <img alt="Suites" src="https://img.shields.io/badge/Suites-4-6f42c1">
+  <img alt="Regression IDs" src="https://img.shields.io/badge/Regression_IDs-23-orange">
+  <img alt="Verdict" src="https://img.shields.io/badge/Verdict-Consolidated-brightgreen">
+</p>
+
+---
+> [!IMPORTANT]
+> The complete technical design of the harness is documented in [`M_STATS_PROBDIST_TEST`](Module-M_STATS_PROBDIST_TEST).
+
 ## Module
 
 ```text

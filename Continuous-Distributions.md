@@ -1,5 +1,20 @@
 # 📊 Continuous Distributions
 
+<p align="center">
+  <b>Statistical guide to Gamma, Beta, Exponential, Weibull and continuous Uniform distributions</b>
+</p>
+
+<p align="center">
+  <img alt="Public functions" src="https://img.shields.io/badge/Public_Functions-29-00A3E0">
+  <img alt="Families" src="https://img.shields.io/badge/Families-5-217346">
+  <img alt="Direct tails" src="https://img.shields.io/badge/Direct_Tails-Yes-orange">
+  <img alt="Full-range Uniform" src="https://img.shields.io/badge/Uniform-Full_Double-brightgreen">
+</p>
+
+---
+> [!IMPORTANT]
+> For routine-level numerical methods and support-edge policies, see [`M_STATS_PROBDIST_CONTINUOUS`](Module-M_STATS_PROBDIST_CONTINUOUS).
+
 ## Module
 
 ```text

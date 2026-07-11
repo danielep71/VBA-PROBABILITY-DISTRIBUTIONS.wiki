@@ -1,5 +1,21 @@
 # 🏗️ Architecture
 
+<p align="center">
+  <b>Layered numerical architecture with project-private kernels and worksheet-facing statistical wrappers</b>
+</p>
+
+<p align="center">
+  <img alt="Layers" src="https://img.shields.io/badge/Layers-4-217346">
+  <img alt="Internal visibility" src="https://img.shields.io/badge/Internal_Modules-Option_Private-6f42c1">
+  <img alt="Public UDFs" src="https://img.shields.io/badge/Worksheet_UDFs-58-00A3E0">
+  <img alt="Failure model" src="https://img.shields.io/badge/Failure_Model-Try_%2B_CVErr-orange">
+</p>
+
+---
+## 🧱 Module-level deep dives
+
+See the [Module Reference](Module-Reference) for routine-level statistical and numerical implementation details.
+
 ## Design objective
 
 The library separates:

@@ -1,5 +1,20 @@
 # 🔧 Coding Style and Contributing
 
+<p align="center">
+  <b>Structured VBA conventions and numerical evidence required for safe contributions</b>
+</p>
+
+<p align="center">
+  <img alt="Style" src="https://img.shields.io/badge/Style-Structured_VBA-217346">
+  <img alt="Headers" src="https://img.shields.io/badge/Headers-Technical-6f42c1">
+  <img alt="Numerical changes" src="https://img.shields.io/badge/Numerical_Changes-Evidence_Required-orange">
+  <img alt="Regression test" src="https://img.shields.io/badge/Regression_Test-Required-brightgreen">
+</p>
+
+---
+> [!IMPORTANT]
+> A change to a numerical algorithm must update both its routine header and the relevant module Wiki page.
+
 ## Source style
 
 The repository follows a structured VBA style designed for numerical auditability.

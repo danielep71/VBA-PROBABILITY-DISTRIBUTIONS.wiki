@@ -1,5 +1,20 @@
 # 🛠️ Troubleshooting
 
+<p align="center">
+  <b>Diagnosis of compile, visibility, domain, tail and numerical-contract issues</b>
+</p>
+
+<p align="center">
+  <img alt="Compile" src="https://img.shields.io/badge/Compile-Checklist-217346">
+  <img alt="NUM" src="https://img.shields.io/badge/NUM-Predictable-orange">
+  <img alt="VALUE" src="https://img.shields.io/badge/VALUE-Unexpected-red">
+  <img alt="Tests" src="https://img.shields.io/badge/Tests-RunAll-brightgreen">
+</p>
+
+---
+> [!TIP]
+> When a formula returns an error, reproduce the call in VBA with the optional `Status` argument and then run the corresponding family suite.
+
 | Symptom | Likely cause | Resolution |
 |---|---|---|
 | `Sub or Function not defined` | Missing dependency module | Import all production modules and compile |

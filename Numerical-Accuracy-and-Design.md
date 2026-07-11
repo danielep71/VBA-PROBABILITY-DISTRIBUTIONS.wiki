@@ -1,5 +1,25 @@
 # 🎯 Numerical Accuracy and Design
 
+<p align="center">
+  <b>Floating-point stability, direct tails, compensated primitives and safeguarded inversion</b>
+</p>
+
+<p align="center">
+  <img alt="Precision" src="https://img.shields.io/badge/Precision-IEEE_754_Double-217346">
+  <img alt="Tiny differences" src="https://img.shields.io/badge/Tiny_Differences-Log1p_%2F_Expm1-00A3E0">
+  <img alt="Tails" src="https://img.shields.io/badge/Tails-Direct-orange">
+  <img alt="Inverses" src="https://img.shields.io/badge/Inverses-Bracketed-brightgreen">
+</p>
+
+---
+## 🧱 Implementation references
+
+- [CORE](Module-M_STATS_PROBDIST_CORE)
+- [SPECIALFUNCS](Module-M_STATS_PROBDIST_SPECIALFUNCS)
+- [NORMALFAMILY](Module-M_STATS_PROBDIST_NORMALFAMILY)
+- [TFAMILY](Module-M_STATS_PROBDIST_TFAMILY)
+- [CONTINUOUS](Module-M_STATS_PROBDIST_CONTINUOUS)
+
 ## Core principle
 
 Mathematical equivalence does not imply floating-point equivalence.

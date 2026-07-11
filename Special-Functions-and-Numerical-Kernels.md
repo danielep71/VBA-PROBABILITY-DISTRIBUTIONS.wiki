@@ -1,5 +1,20 @@
 # 🧠 Special Functions and Numerical Kernels
 
+<p align="center">
+  <b>Conceptual guide to the reusable beta, gamma, logarithmic and inverse kernels</b>
+</p>
+
+<p align="center">
+  <img alt="Log Gamma" src="https://img.shields.io/badge/Log_Gamma-Lanczos-217346">
+  <img alt="Incomplete Beta" src="https://img.shields.io/badge/Incomplete_Beta-Lentz-00A3E0">
+  <img alt="Incomplete Gamma" src="https://img.shields.io/badge/Incomplete_Gamma-Series_%2B_CF-orange">
+  <img alt="Inverse solvers" src="https://img.shields.io/badge/Inverse_Solvers-Safeguarded-brightgreen">
+</p>
+
+---
+> [!IMPORTANT]
+> The complete routine map and measured accuracy notes are in [`M_STATS_PROBDIST_SPECIALFUNCS`](Module-M_STATS_PROBDIST_SPECIALFUNCS).
+
 ## Module
 
 ```text

@@ -1,5 +1,20 @@
 # 🚀 Getting Started
 
+<p align="center">
+  <b>Import, compile, validate and call the distribution library from worksheets or VBA</b>
+</p>
+
+<p align="center">
+  <img alt="Install" src="https://img.shields.io/badge/Install-Import_6_modules-217346">
+  <img alt="Dependencies" src="https://img.shields.io/badge/External_Dependencies-None-lightgrey">
+  <img alt="Compile" src="https://img.shields.io/badge/Compile-Required-orange">
+  <img alt="First test" src="https://img.shields.io/badge/First_Test-RunAll-brightgreen">
+</p>
+
+---
+> [!TIP]
+> After the first successful test run, continue with the [🧱 Module Reference](Module-Reference) to understand the implementation behind each function.
+
 ## 1. Import the modules
 
 Import the following files into the same VBA project:

@@ -1,5 +1,20 @@
 # 🧩 API Reference
 
+<p align="center">
+  <b>Complete catalogue of worksheet-facing functions, internal kernels and test entry points</b>
+</p>
+
+<p align="center">
+  <img alt="Worksheet UDFs" src="https://img.shields.io/badge/Worksheet_UDFs-58-00A3E0">
+  <img alt="Core routines" src="https://img.shields.io/badge/Core_Routines-13-217346">
+  <img alt="Special functions" src="https://img.shields.io/badge/Special_Functions-13-6f42c1">
+  <img alt="Test runners" src="https://img.shields.io/badge/Test_Runners-5-brightgreen">
+</p>
+
+---
+> [!NOTE]
+> The API table describes the callable surface. The [Module Reference](Module-Reference) explains the algorithm, transformation and numerical stability of every module.
+
 ## Naming legend
 
 | Prefix | Intended caller |

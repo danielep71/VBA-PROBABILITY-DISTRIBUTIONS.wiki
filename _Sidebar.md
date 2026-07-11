@@ -1,15 +1,31 @@
-# VBA Probability Distributions
+# 📊 VBA Probability Distributions
 
-- [Home](Home)
-- [Getting Started](Getting-Started)
-- [Architecture](Architecture)
-- [API Reference](API-Reference)
-- [Normal and Lognormal](Normal-and-Lognormal-Family)
-- [Student t, Chi-square and F](StudentT-ChiSquare-and-F-Family)
-- [Continuous Distributions](Continuous-Distributions)
-- [Special Functions](Special-Functions-and-Numerical-Kernels)
-- [Numerical Accuracy](Numerical-Accuracy-and-Design)
-- [Error Handling](Error-Handling-and-Diagnostics)
-- [Testing](Testing-and-Regression-Harness)
-- [Troubleshooting](Troubleshooting)
-- [Coding Style](Coding-Style-and-Contributing)
+## 🚀 Start
+- [🏠 Home](Home)
+- [🚀 Getting Started](Getting-Started)
+- [🏗️ Architecture](Architecture)
+- [🧱 Module Reference](Module-Reference)
+- [🧩 API Reference](API-Reference)
+
+## 🧱 Modules
+- [🧮 CORE](Module-M_STATS_PROBDIST_CORE)
+- [🧠 SPECIALFUNCS](Module-M_STATS_PROBDIST_SPECIALFUNCS)
+- [🔔 NORMALFAMILY](Module-M_STATS_PROBDIST_NORMALFAMILY)
+- [📐 TFAMILY](Module-M_STATS_PROBDIST_TFAMILY)
+- [📊 CONTINUOUS](Module-M_STATS_PROBDIST_CONTINUOUS)
+- [✅ TEST](Module-M_STATS_PROBDIST_TEST)
+
+## 📚 Distribution guides
+- [🔔 Normal & Lognormal](Normal-and-Lognormal-Family)
+- [📐 Student t / Chi-square / F](StudentT-ChiSquare-and-F-Family)
+- [📊 Other continuous distributions](Continuous-Distributions)
+
+## 🧠 Numerical design
+- [🧠 Special Functions](Special-Functions-and-Numerical-Kernels)
+- [🎯 Accuracy & Stability](Numerical-Accuracy-and-Design)
+- [🧯 Errors & Diagnostics](Error-Handling-and-Diagnostics)
+
+## 🧪 Development
+- [✅ Testing](Testing-and-Regression-Harness)
+- [🛠️ Troubleshooting](Troubleshooting)
+- [🔧 Coding Style](Coding-Style-and-Contributing)

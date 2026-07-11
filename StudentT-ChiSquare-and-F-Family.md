@@ -1,5 +1,20 @@
 # 📐 Student t, Chi-square and F Family
 
+<p align="center">
+  <b>Statistical guide to the classical test-statistic distributions and their direct upper tails</b>
+</p>
+
+<p align="center">
+  <img alt="Public functions" src="https://img.shields.io/badge/Public_Functions-12-00A3E0">
+  <img alt="Student t" src="https://img.shields.io/badge/Student_t-Beta_based-217346">
+  <img alt="Chi-square" src="https://img.shields.io/badge/Chi_square-Gamma_based-orange">
+  <img alt="F" src="https://img.shields.io/badge/F-Beta_based-brightgreen">
+</p>
+
+---
+> [!IMPORTANT]
+> For exact branch logic, private helpers and inverse solvers, see [`M_STATS_PROBDIST_TFAMILY`](Module-M_STATS_PROBDIST_TFAMILY).
+
 ## Module
 
 ```text

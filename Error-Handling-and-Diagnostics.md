@@ -1,5 +1,20 @@
 # 🧯 Error Handling and Diagnostics
 
+<p align="center">
+  <b>Worksheet-compatible error classification, optional diagnostics and valid-underflow policy</b>
+</p>
+
+<p align="center">
+  <img alt="Invalid domain" src="https://img.shields.io/badge/Invalid_Domain-NUM-orange">
+  <img alt="Predictable overflow" src="https://img.shields.io/badge/Overflow-NUM-orange">
+  <img alt="Unexpected runtime" src="https://img.shields.io/badge/Runtime_Error-VALUE-red">
+  <img alt="Underflow" src="https://img.shields.io/badge/Valid_Underflow-Zero-brightgreen">
+</p>
+
+---
+> [!NOTE]
+> The Boolean Try contract originates in [CORE](Module-M_STATS_PROBDIST_CORE), while the public `CVErr` mapping is owned by each distribution-family module.
+
 ## Public return type
 
 Most worksheet-facing functions return:

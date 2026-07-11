@@ -1,5 +1,20 @@
 # 🔔 Normal and Lognormal Family
 
+<p align="center">
+  <b>Statistical guide to Gaussian densities, probabilities, quantiles, interval masses and Lognormal moments</b>
+</p>
+
+<p align="center">
+  <img alt="Public functions" src="https://img.shields.io/badge/Public_Functions-17-00A3E0">
+  <img alt="CDF" src="https://img.shields.io/badge/CDF-Hart_West-217346">
+  <img alt="Inverse" src="https://img.shields.io/badge/Inverse-Acklam_%2B_Halley-orange">
+  <img alt="Technical page" src="https://img.shields.io/badge/Module_Page-Available-brightgreen">
+</p>
+
+---
+> [!IMPORTANT]
+> For routine-by-routine implementation details, see [`M_STATS_PROBDIST_NORMALFAMILY`](Module-M_STATS_PROBDIST_NORMALFAMILY).
+
 ## Module
 
 ```text
