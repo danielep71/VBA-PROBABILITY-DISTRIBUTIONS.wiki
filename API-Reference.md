@@ -33,7 +33,9 @@
 |---|---|---|
 | `K_STATS_NormalStandard_Density` | `Z [, Status]` | Standard-normal density |
 | `K_STATS_NormalStandard_Cumulative` | `Z [, Status]` | Left-tail CDF |
+| `K_STATS_NormalStandard_Survival` | `Z [, Status]` | Right-tail probability |
 | `K_STATS_NormalStandard_InverseCumulative` | `Probability [, Status]` | Quantile |
+| `K_STATS_NormalStandard_InverseSurvival` | `Probability [, Status]` | Upper-tail quantile (inverse survival) |
 | `K_STATS_NormalStandard_IntervalProbability` | `LowerZ, UpperZ [, Status]` | Probability between bounds |
 | `K_STATS_NormalStandard_InverseCumulativeFast` | `Probability` | Raw fast inverse as `Double` |
 
@@ -43,7 +45,9 @@
 |---|---|---|
 | `K_STATS_Normal_Density` | `X [, Mean=0] [, StdDev=1] [, Status]` | Density |
 | `K_STATS_Normal_Cumulative` | `X [, Mean=0] [, StdDev=1] [, Status]` | Left-tail CDF |
+| `K_STATS_Normal_Survival` | `X [, Mean=0] [, StdDev=1] [, Status]` | Right-tail probability |
 | `K_STATS_Normal_InverseCumulative` | `Probability [, Mean=0] [, StdDev=1] [, Status]` | Quantile |
+| `K_STATS_Normal_InverseSurvival` | `Probability [, Mean=0] [, StdDev=1] [, Status]` | Upper-tail quantile (inverse survival) |
 | `K_STATS_Normal_ZScore` | `X [, Mean=0] [, StdDev=1] [, Status]` | Standardized score |
 | `K_STATS_Normal_IntervalProbability` | `LowerBound, UpperBound [, Mean=0] [, StdDev=1] [, Status]` | Probability between bounds |
 
@@ -53,7 +57,9 @@
 |---|---|---|
 | `K_STATS_Lognormal_Density` | `X, MeanLog, StdDevLog [, Status]` | Density |
 | `K_STATS_Lognormal_Cumulative` | `X, MeanLog, StdDevLog [, Status]` | Left-tail CDF |
+| `K_STATS_Lognormal_Survival` | `X, MeanLog, StdDevLog [, Status]` | Right-tail probability |
 | `K_STATS_Lognormal_InverseCumulative` | `Probability, MeanLog, StdDevLog [, Status]` | Quantile |
+| `K_STATS_Lognormal_InverseSurvival` | `Probability, MeanLog, StdDevLog [, Status]` | Upper-tail quantile (inverse survival) |
 | `K_STATS_Lognormal_Mean` | `MeanLog, StdDevLog [, Status]` | Arithmetic mean |
 | `K_STATS_Lognormal_Variance` | `MeanLog, StdDevLog [, Status]` | Arithmetic variance |
 | `K_STATS_Lognormal_StdDev` | `MeanLog, StdDevLog [, Status]` | Arithmetic standard deviation |
@@ -158,6 +164,8 @@
 - `PROB_TryAdd`
 - `PROB_TryMultiply`
 - `PROB_TryDivide`
+- `PROB_TryAffineTransform`
+- `PROB_TryStandardize`
 - `PROB_Log1p`
 - `PROB_Expm1`
 - `PROB_NormalInvCDFRaw`

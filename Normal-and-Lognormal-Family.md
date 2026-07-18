@@ -23,9 +23,9 @@ M_STATS_PROBDIST_NORMALFAMILY
 
 ## Public surface
 
-- 5 Standard Normal functions
-- 5 general Normal functions
-- 7 Lognormal functions
+- 7 Standard Normal functions
+- 7 general Normal functions
+- 9 Lognormal functions
 
 ## Standard Normal
 
@@ -36,7 +36,7 @@ density:  φ(z)
 CDF:      Φ(z)
 ```
 
-The module provides density, CDF, inverse CDF and stable interval probability.
+The module provides density, CDF, survival, inverse CDF, inverse survival and stable interval probability.
 
 ### Why interval probability has a dedicated function
 
@@ -57,6 +57,25 @@ The validated public inverse:
 3. applies one Halley refinement where that refinement is numerically meaningful.
 
 The fast inverse exposes the raw seed directly for Monte Carlo use.
+
+### Direct survival and inverse survival
+
+The survival function returns the upper tail `Q(z) = 1 - Φ(z)` by evaluating the
+tail directly, never by subtracting a CDF that has already rounded to one. For
+large `z` the naïve `1 - Φ(z)` collapses to exactly zero while the direct
+evaluation keeps full relative accuracy — for example `Q(9)` is about
+`1.13E-19`, which the direct routine returns and `1 - Φ(9)` cannot.
+
+The inverse survival maps an upper-tail probability `q` back to its quantile.
+It uses the reflection identity `isf(q) = -Φ⁻¹(q)` rather than composing the
+inverse CDF as `InverseCumulative(1 - q)`. The composition reintroduces the same
+cancellation: once `q` falls below roughly `1E-16`, `1 - q` rounds to exactly
+one and the call fails, even though the quantile is an ordinary number. The
+direct form has no such limit — `q = 1E-18` gives `z = 8.757`. The general
+Normal and Lognormal inverse-survival functions apply the same reflection, then
+rescale (and, for the Lognormal, exponentiate) with guarded arithmetic so an
+out-of-range reconstruction fails as a clean numeric error rather than an
+overflow.
 
 ## General Normal
 
