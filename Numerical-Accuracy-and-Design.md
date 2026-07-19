@@ -1,173 +1,59 @@
-# 🎯 Numerical Accuracy and Design
+# Numerical Accuracy and Design
 
-<p align="center">
-  <b>Floating-point stability, direct tails, compensated primitives and safeguarded inversion</b>
-</p>
+## Design objective
 
-<p align="center">
-  <img alt="Precision" src="https://img.shields.io/badge/Precision-IEEE_754_Double-217346">
-  <img alt="Tiny differences" src="https://img.shields.io/badge/Tiny_Differences-Log1p_%2F_Expm1-00A3E0">
-  <img alt="Tails" src="https://img.shields.io/badge/Tails-Direct-orange">
-  <img alt="Inverses" src="https://img.shields.io/badge/Inverses-Bracketed-brightgreen">
-</p>
+The library targets reliable IEEE-754 Double results within **explicitly documented and tested numerical domains**. It does not claim arbitrary precision or universal error bounds.
+
+## Stability patterns
+
+| Numerical risk | Treatment |
+|---|---|
+| Small `Log(1+x)` increments | compensated `PROB_Log1p` |
+| Small `Exp(x)-1` differences | compensated `PROB_Expm1` |
+| Tiny right tails | direct survival functions |
+| Tiny exceedance inputs | direct inverse-survival functions where implemented |
+| Large central Binomial/Poisson masses | Loader deviance and Stirling-error arrangements |
+| Large Gamma-function normalization | log-gamma and stable difference paths |
+| Unbalanced Beta shapes | stable log-gamma-difference branch selected by a validated seam |
+| Inverse special functions | safeguarded Newton with bisection fallback |
+| Extreme F ratios | log-ratio logistic pair and log-domain reconstruction |
+| Full-range Uniform bounds | scaled coordinates and convex combinations |
+| Predictable overflow | guarded Try-contract and `#NUM!` |
+| Valid exponential underflow | zero |
+
+## Accuracy is regime-aware
+
+A single tolerance is inappropriate for every probability computation. The benchmark framework distinguishes:
+
+- central output error;
+- relative small-tail error;
+- quantile error;
+- inverse probability residual;
+- absolute log-space error;
+- exact support/error behavior.
+
+## Current measured limitation and mitigation
+
+The incomplete-beta path used by the F CDF, survival, and inverse loses contract-level accuracy for sufficiently large degrees of freedom even when the local continued-fraction convergence check passes. Dedicated envelope studies locate the operational boundary. The production surface now rejects either degree of freedom above `100,000` for those three functions. The limitation is recorded as mitigated in [`benchmark/numerical_limitations.csv`](https://github.com/danielep71/VBA-PROBABILITY-DISTRIBUTIONS/blob/main/benchmark/numerical_limitations.csv).
+
+## Provenance
+
+The implementation integrates established public numerical methods—Hart/West, Acklam, Lanczos, modified Lentz, Wilson–Hilferty, Carter/AS 109, Loader, Kahan-style compensation—into a consistent VBA architecture. Consult source headers and committed benchmark studies for the method used by each routine.
+
+## Interpreting claims
+
+An accuracy statement is meaningful only together with:
+
+1. the exact function;
+2. the input regime;
+3. the error metric;
+4. the reference precision and data set;
+5. the contract threshold;
+6. the source commit or release.
+
 
 ---
-## 🧱 Implementation references
 
-- [CORE](Module-M_STATS_PROBDIST_CORE)
-- [SPECIALFUNCS](Module-M_STATS_PROBDIST_SPECIALFUNCS)
-- [NORMALFAMILY](Module-M_STATS_PROBDIST_NORMALFAMILY)
-- [TFAMILY](Module-M_STATS_PROBDIST_TFAMILY)
-- [CONTINUOUS](Module-M_STATS_PROBDIST_CONTINUOUS)
+[Home](Home) · [Getting Started](Getting-Started) · [Architecture](Architecture) · [API Reference](API-Reference) · [Accuracy](Numerical-Accuracy-and-Design) · [Testing](Testing-and-Regression-Harness)
 
-## Core principle
-
-Mathematical equivalence does not imply floating-point equivalence.
-
-The library chooses formulas according to the numerical region rather than applying one textbook identity everywhere.
-
-## IEEE-754 Double environment
-
-VBA `Double` provides finite precision and range. Important consequences include:
-
-- `1 + tiny` may round to exactly `1`;
-- `exp(large)` may overflow;
-- `exp(very negative)` may underflow to zero;
-- subtracting nearly equal values destroys relative precision;
-- intermediate arithmetic may overflow even when the final mathematical answer is finite.
-
-## `Log1p` and `Expm1`
-
-For tiny `x`:
-
-```text
-Log(1 + x)
-Exp(x) - 1
-```
-
-are cancellation-sensitive.
-
-The core module uses compensated Kahan-style forms so:
-
-```text
-PROB_Log1p(x)
-PROB_Expm1(x)
-```
-
-retain low-order information.
-
-These functions are central to:
-
-- Exponential CDF and inverse;
-- Weibull CDF and inverse;
-- Lognormal variance;
-- Lognormal parameter conversion;
-- other near-zero transforms.
-
-## Guarded arithmetic
-
-The Try helpers separate numerical failure from ordinary return values:
-
-```text
-PROB_TryAdd
-PROB_TryMultiply
-PROB_TryDivide
-PROB_TryExp
-```
-
-They prevent a public UDF from converting a predictable overflow into an unexpected runtime error.
-
-## Direct tails
-
-For a small upper tail, the library evaluates survival directly.
-
-Bad numerical pattern:
-
-```text
-q = 1 - CDF(x)
-```
-
-Preferred pattern:
-
-```text
-q = Survival(x)
-```
-
-Direct tails are implemented through:
-
-- normal upper-tail kernels;
-- incomplete-gamma `Q`;
-- incomplete-beta orientation;
-- direct exponential survival.
-
-## Paired complements
-
-The library often carries:
-
-```text
-x
-1 - x
-```
-
-as an explicit pair, formed by the caller using the least destructive expression available.
-
-This supports:
-
-- Student t near the center;
-- extreme F ratios;
-- Beta tails;
-- inverse beta root reconstruction.
-
-## Log-domain calculations
-
-Products such as:
-
-```text
-coefficient × power × exponential
-```
-
-may overflow or underflow in intermediate steps. Densities and quantiles therefore assemble logarithms first and exponentiate only at the end when possible.
-
-## Safeguarded root finding
-
-Inverse functions combine speed and reliability:
-
-1. analytical or asymptotic seed;
-2. Newton step where derivative information is usable;
-3. maintained lower and upper bracket;
-4. rejection of unsafe Newton proposals;
-5. bisection fallback;
-6. explicit iteration limit;
-7. failure rather than silent partial output.
-
-## Algorithm provenance
-
-The implementation uses established public methods, including:
-
-- Hart/West normal CDF approximation;
-- Acklam inverse-normal rational approximation;
-- Kahan compensated elementary functions;
-- Lanczos log-gamma;
-- Loader-style stable combinatorial logarithms;
-- modified Lentz continued fractions;
-- Numerical Recipes-style incomplete beta/gamma arrangements;
-- AS 109/Carter-style beta-inverse initialization;
-- Wilson–Hilferty gamma-inverse initialization;
-- Cornish–Fisher Student t initialization.
-
-The repository-specific engineering contribution is the coherent VBA architecture, validation, failure mapping, tail orientation, guarded arithmetic and regression coverage.
-
-## Accuracy is a tested contract
-
-Tolerance levels vary by operation and numerical region. They should not be weakened merely to make a defect disappear.
-
-Any algorithm change should be tested against:
-
-- central values;
-- support boundaries;
-- symmetry identities;
-- complementary tails;
-- very small and very large probabilities;
-- large shape/degree parameters;
-- inverse round-trips;
-- known former regression points.
+*Documentation aligned to repository `main` at `e77d0a75f676439514c8ca5089b46160d144d6b3`.*

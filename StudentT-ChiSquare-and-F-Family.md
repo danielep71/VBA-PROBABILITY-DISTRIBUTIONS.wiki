@@ -1,158 +1,45 @@
-# 📐 Student t, Chi-square and F Family
+# Student t, Chi-square, and F Family
 
-<p align="center">
-  <b>Statistical guide to the classical test-statistic distributions and their direct upper tails</b>
-</p>
-
-<p align="center">
-  <img alt="Public functions" src="https://img.shields.io/badge/Public_Functions-12-00A3E0">
-  <img alt="Student t" src="https://img.shields.io/badge/Student_t-Beta_based-217346">
-  <img alt="Chi-square" src="https://img.shields.io/badge/Chi_square-Gamma_based-orange">
-  <img alt="F" src="https://img.shields.io/badge/F-Beta_based-brightgreen">
-</p>
-
----
-> [!IMPORTANT]
-> For exact branch logic, private helpers and inverse solvers, see [`M_STATS_PROBDIST_TFAMILY`](Module-M_STATS_PROBDIST_TFAMILY).
-
-## Module
-
-```text
-M_STATS_PROBDIST_TFAMILY
-```
-
-## Shared purpose
-
-These distributions form the classical test-statistic family:
-
-- Student t: standardized estimate with estimated variance;
-- Chi-square: sum of squared standardized normal variables;
-- F: ratio of scaled chi-square variables.
-
-Degrees of freedom are accepted as positive real numbers, not only integers.
-
----
+Source: [`src/M_STATS_PROBDIST_TFAMILY.bas`](https://github.com/danielep71/VBA-PROBABILITY-DISTRIBUTIONS/blob/main/src/M_STATS_PROBDIST_TFAMILY.bas)
 
 ## Student t
 
-### Public API
-
-- `K_STATS_StudentT_Density`
-- `K_STATS_StudentT_Cumulative`
-- `K_STATS_StudentT_Survival`
-- `K_STATS_StudentT_InverseCumulative`
-
-### Numerical design
-
-Density uses a logarithmic representation and a stable log-gamma half-difference.
-
-CDF and survival use:
-
-- exact closed forms at one and two degrees of freedom;
-- incomplete-beta transformations elsewhere;
-- paired complementary beta arguments;
-- a local central-mass expansion for tiny arguments.
-
-The inverse uses:
-
-- exact branches at one and two degrees of freedom;
-- beta inversion for very small degrees of freedom;
-- a Cornish–Fisher seed;
-- safeguarded Newton iteration;
-- bisection fallback.
-
-The survival function accepts negative `X`. It returns the mathematically defined right-tail probability rather than adopting Excel `T.DIST.RT`’s more restrictive argument convention.
-
----
+- positive real degrees of freedom;
+- exact closed forms for selected small degrees of freedom;
+- incomplete-beta transformation elsewhere;
+- direct survival for both positive and negative `X`;
+- Cornish–Fisher or beta-based seeds with safeguarded Newton/bisection inversion;
+- stable log-gamma half-difference in the density.
 
 ## Chi-square
 
-### Public API
+- positive real degrees of freedom;
+- CDF and survival through regularized incomplete gamma `P` and `Q`;
+- quantiles through the safeguarded inverse-gamma kernel;
+- density pole at `X = 0` with degrees of freedom below two returns `#NUM!`.
 
-- `K_STATS_ChiSquare_Density`
-- `K_STATS_ChiSquare_Cumulative`
-- `K_STATS_ChiSquare_Survival`
-- `K_STATS_ChiSquare_InverseCumulative`
+## F distribution
 
-### Kernel mapping
+The F CDF, survival, and inverse use a log-ratio logistic pair, so neither a dangerous degree ratio nor `r = X·df1/df2` must be formed directly.
 
-```text
-CDF      = P(df / 2, x / 2)
-Survival = Q(df / 2, x / 2)
-```
+### Enforced accuracy envelope
 
-where `P` and `Q` are the regularized incomplete-gamma functions.
+The current public contract is deliberately stricter than the generic incomplete-beta representational domain:
 
-The inverse solves the incomplete-gamma root and rescales it with guarded arithmetic.
+- `K_STATS_F_Cumulative`: `df1 <= 100000` and `df2 <= 100000`;
+- `K_STATS_F_Survival`: same limit;
+- `K_STATS_F_InverseCumulative`: same limit;
+- `K_STATS_F_Density`: closed-form path and therefore not subject to this envelope.
 
-### Boundary note
+The limit is based on the committed [`benchmark/f_envelope/`](https://github.com/danielep71/VBA-PROBABILITY-DISTRIBUTIONS/tree/main/benchmark/f_envelope) studies. Beyond it, the continued fraction can satisfy its local convergence condition while drifting outside the accuracy contract. The public functions therefore reject the request with `#NUM!` instead of returning a silently inaccurate value.
 
-At `X = 0`, the Chi-square density is unbounded when `df < 2`. That non-finite density pole returns `#NUM!`.
+## Accuracy contracts
 
----
+Consult [`benchmark/accuracy_contracts.csv`](https://github.com/danielep71/VBA-PROBABILITY-DISTRIBUTIONS/blob/main/benchmark/accuracy_contracts.csv) and the generated [`accuracy_summary.md`](https://github.com/danielep71/VBA-PROBABILITY-DISTRIBUTIONS/blob/main/benchmark/accuracy_summary.md). The committed contract—not a single generic tolerance—defines the accepted metric and regime.
 
-## F
-
-### Public API
-
-- `K_STATS_F_Density`
-- `K_STATS_F_Cumulative`
-- `K_STATS_F_Survival`
-- `K_STATS_F_InverseCumulative`
-
-### Numerical design
-
-The beta transformation requires a ratio related to:
-
-```text
-r = X × df1 / df2
-```
-
-The implementation does not form unsafe extreme ratios directly. It uses a log-ratio logistic pair to obtain:
-
-```text
-r / (1 + r)
-1 / (1 + r)
-```
-
-without unnecessary intermediate overflow.
-
-The inverse reconstructs the quantile in the logarithmic domain from the beta root and its explicit complement.
-
-### Boundary note
-
-At `X = 0`, the F density is unbounded when `df1 < 2`. The public function returns `#NUM!`.
 
 ---
 
-## Why survival functions matter
+[Home](Home) · [Getting Started](Getting-Started) · [Architecture](Architecture) · [API Reference](API-Reference) · [Accuracy](Numerical-Accuracy-and-Design) · [Testing](Testing-and-Regression-Harness)
 
-For extreme right tails:
-
-```text
-1 - CDF
-```
-
-can become zero even when the true tail is representable. Use:
-
-```excel
-=K_STATS_ChiSquare_Survival(x,df)
-=K_STATS_F_Survival(x,df1,df2)
-=K_STATS_StudentT_Survival(x,df)
-```
-
----
-
-## Accuracy targets documented by the module
-
-Approximate current regression targets:
-
-| Quantity | Target |
-|---|---:|
-| Student t density | ≤ `8.4E-15` relative |
-| Student t CDF/survival | ≤ `1.3E-12` relative |
-| Student t quantile | ≤ `3.0E-12` relative |
-| Chi-square CDF/survival | ≤ `2.6E-10` relative |
-| Chi-square quantile | ≤ `4.7E-12` relative |
-| F CDF/survival | ≤ `1.1E-10` relative |
-| F quantile | ≤ `5.9E-13` relative |
+*Documentation aligned to repository `main` at `e77d0a75f676439514c8ca5089b46160d144d6b3`.*

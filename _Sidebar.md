@@ -1,31 +1,29 @@
-# 📊 VBA Probability Distributions
+### VBA Probability Distributions
 
-## 🚀 Start
-- [🏠 Home](Home)
-- [🚀 Getting Started](Getting-Started)
-- [🏗️ Architecture](Architecture)
-- [🧱 Module Reference](Module-Reference)
-- [🧩 API Reference](API-Reference)
+- [Home](Home)
+- [Getting Started](Getting-Started)
+- [Architecture](Architecture)
+- [Module Reference](Module-Reference)
+- [API Reference](API-Reference)
 
-## 🧱 Modules
-- [🧮 CORE](Module-M_STATS_PROBDIST_CORE)
-- [🧠 SPECIALFUNCS](Module-M_STATS_PROBDIST_SPECIALFUNCS)
-- [🔔 NORMALFAMILY](Module-M_STATS_PROBDIST_NORMALFAMILY)
-- [📐 TFAMILY](Module-M_STATS_PROBDIST_TFAMILY)
-- [📊 CONTINUOUS](Module-M_STATS_PROBDIST_CONTINUOUS)
-- [✅ TEST](Module-M_STATS_PROBDIST_TEST)
+### Distribution families
 
-## 📚 Distribution guides
-- [🔔 Normal & Lognormal](Normal-and-Lognormal-Family)
-- [📐 Student t / Chi-square / F](StudentT-ChiSquare-and-F-Family)
-- [📊 Other continuous distributions](Continuous-Distributions)
+- [Normal and Lognormal](Normal-and-Lognormal-Family)
+- [Student t, Chi-square, and F](StudentT-ChiSquare-and-F-Family)
+- [Continuous Distributions](Continuous-Distributions)
+- [Discrete Distributions](Discrete-Distributions)
 
-## 🧠 Numerical design
-- [🧠 Special Functions](Special-Functions-and-Numerical-Kernels)
-- [🎯 Accuracy & Stability](Numerical-Accuracy-and-Design)
-- [🧯 Errors & Diagnostics](Error-Handling-and-Diagnostics)
+### Numerics and assurance
 
-## 🧪 Development
-- [✅ Testing](Testing-and-Regression-Harness)
-- [🛠️ Troubleshooting](Troubleshooting)
-- [🔧 Coding Style](Coding-Style-and-Contributing)
+- [Special Functions and Kernels](Special-Functions-and-Numerical-Kernels)
+- [Numerical Accuracy and Design](Numerical-Accuracy-and-Design)
+- [Benchmarking and Accuracy Contracts](Benchmarking-and-Accuracy-Contracts)
+- [Error Handling and Diagnostics](Error-Handling-and-Diagnostics)
+- [Testing and Regression Harness](Testing-and-Regression-Harness)
+- [Excel VBA CI](Excel-VBA-CI)
+
+### Repository
+
+- [Repository Structure](Repository-Structure)
+- [Troubleshooting](Troubleshooting)
+- [Main repository](https://github.com/danielep71/VBA-PROBABILITY-DISTRIBUTIONS)
