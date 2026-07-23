@@ -1,64 +1,214 @@
 # Discrete Distributions
 
-Source: [`src/M_STATS_PROBDIST_DISCRETE.bas`](https://github.com/danielep71/VBA-PROBABILITY-DISTRIBUTIONS/blob/main/src/M_STATS_PROBDIST_DISCRETE.bas)
+Implemented in:
+
+```text
+src/M_STATS_PROBDIST_DISCRETE.bas
+```
+
+The module contains six production-hardened families:
+
+1. Binomial
+2. Poisson
+3. Geometric
+4. Negative Binomial
+5. Hypergeometric
+6. Discrete Uniform
+
+Each family exposes:
+
+- PMF;
+- LogPMF;
+- CDF;
+- direct survival;
+- inverse CDF;
+- mean;
+- variance;
+- standard deviation.
 
 ## Common count policy
 
-- worksheet count arguments are truncated toward zero;
-- stored counts never exceed `2^53 - 1`, the largest range in which every consecutive integer is exactly representable as a Double;
-- CDF, survival, and inverse functions use tighter limits aligned to the current beta/gamma kernels and integer-search contracts.
+Except for the real-valued Discrete Uniform CDF/SF threshold:
+
+- finite worksheet count inputs are truncated toward zero;
+- sign, ordering, and support rules are applied after truncation;
+- exact-integer storage is limited to `2^53 - 1`;
+- tighter kernel-specific limits apply to cumulative and inverse routines.
+
+```text
+2^53 - 1 = 9,007,199,254,740,991
+```
 
 ## Binomial
 
-Parameterization: `(NumberSuccesses, Trials, ProbSuccess)`.
+Parameterization:
 
-- PMF/CDF/survival/moments accept `ProbSuccess` in `[0,1]`;
-- inverse follows `BINOM.INV` and requires `ProbSuccess` in `(0,1)`;
-- PMF uses Catherine Loader's Stirling-error/deviance arrangement;
-- CDF and survival use direct incomplete-beta identities;
-- inverse searches the smaller tail for the least qualifying integer.
+```text
+NumberSuccesses, Trials, ProbSuccess
+```
 
-Supported domains:
+PMF/CDF/SF and moments accept `ProbSuccess` in `[0,1]`. Inverse CDF requires `ProbSuccess` strictly inside `(0,1)`.
 
-| Operation | Limit |
-|---|---|
-| PMF and moments | `Trials <= 2^53 - 1` |
-| CDF, survival, inverse | `Trials <= 10,000,000` |
+Numerical method:
+
+- Loader-style log-mass arrangement;
+- direct incomplete-beta tails;
+- smaller-tail integer inverse search.
 
 ## Poisson
 
-Parameterization: `(NumberEvents, Mean)`, with non-negative intensity `Mean = λ`.
+Parameterization:
 
-- PMF uses the Loader deviance/Stirling arrangement;
-- CDF and survival use direct incomplete-gamma `Q` and `P` identities;
-- inverse uses a Normal/Cornish–Fisher-style seed, bounded bracketing, smaller-tail comparisons, and integer bisection.
+```text
+NumberEvents, Mean
+```
 
-Supported domains:
+`Mean` is the Poisson intensity and must be non-negative.
 
-| Operation | Limit |
-|---|---|
-| PMF | `NumberEvents` and `Mean <= 2^53 - 1` |
-| CDF and survival | `NumberEvents <= 20,000,000`; `Mean <= 10,000,000` |
-| Inverse | `Mean <= 10,000,000`; searched quantile capped at `20,000,000` |
+Numerical method:
+
+- Loader-style log-mass arrangement;
+- direct incomplete-gamma `P` and `Q`;
+- bounded integer inverse search.
 
 ## Geometric
 
-The random variable counts **failures before the first success**:
+Parameterization:
 
-- support `0,1,2,...`;
-- PMF `p(1-p)^k`;
-- `ProbSuccess` in `(0,1]`;
-- CDF/survival use stable `Log1p`/`Expm1` closed forms;
-- inverse uses the closed-form seed with bounded monotone correction;
-- counts and returned quantiles are limited to `2^53 - 1`.
+```text
+NumberFailures, ProbSuccess
+```
 
-## Future discrete work
+The variable counts failures before the first success:
 
-Negative Binomial, Hypergeometric, and Discrete Uniform are not currently part of the production surface.
+```text
+P(X = k) = p(1-p)^k
+k = 0,1,2,...
+```
 
+CDF and survival use `Log1p`/`Expm1` closed forms.
+
+## Negative Binomial
+
+Parameterization:
+
+```text
+NumberFailures, NumberSuccesses, ProbSuccess
+```
+
+The variable counts failures before the `NumberSuccesses`-th success.
+
+`NumberSuccesses` is an integer count of required successes and must be at least one.
+
+Numerical method:
+
+- Loader-based log mass;
+- direct incomplete-beta tails;
+- bounded integer inverse search.
+
+## Hypergeometric
+
+Parameterization:
+
+```text
+SampleSuccesses, SampleSize, PopulationSuccesses, PopulationSize
+```
+
+Sampling is without replacement.
+
+Numerical method:
+
+- shared combinatorial log-mass components;
+- near-tail successive-ratio summation;
+- finite support and feasibility validation;
+- lower-bound inverse contract.
+
+## Discrete Uniform
+
+Parameterization:
+
+```text
+X, LowerBound, UpperBound
+```
+
+The support contains every integer from `LowerBound` through `UpperBound`, inclusive.
+
+### Bound handling
+
+- bounds are finite signed values;
+- each bound is truncated toward zero;
+- the truncated lower bound must not exceed the truncated upper bound;
+- inclusive support cardinality must not exceed `2^53 - 1`.
+
+### PMF and LogPMF
+
+- PMF returns zero for a finite non-integer `X`;
+- PMF returns zero outside support;
+- PMF returns `1 / SupportCount` on support;
+- LogPMF returns `#NUM!` where the mass is exactly zero.
+
+### CDF and survival
+
+CDF and survival accept any finite real threshold.
+
+For negative thresholds, `Int(X)` is used deliberately because it is the mathematical floor, unlike `Fix(X)`, which truncates toward zero.
+
+Survival is evaluated from the upper-tail support count directly, not as `1 - CDF`.
+
+### Inverse
+
+The inverse returns the least integer `K` such that:
+
+```text
+P(X <= K) >= Probability
+```
+
+A product-based seed is corrected against adjacent exact CDF steps to remove jump-boundary ambiguity from floating-point rounding.
+
+### Moments
+
+For support size `N`:
+
+```text
+Mean     = LowerBound + (UpperBound - LowerBound) / 2
+Variance = (N - 1)(N + 1) / 12
+StdDev   = Sqr(Variance)
+```
+
+The factored variance avoids subtractive loss and gives zero exactly for a one-point support.
+
+## Supported numerical domains
+
+| Surface | Domain |
+|---|---|
+| Binomial PMF and moments | `Trials <= 2^53 - 1` |
+| Binomial CDF/SF/inverse | `Trials <= 10,000,000` |
+| Poisson PMF | count and mean `<= 2^53 - 1` |
+| Poisson CDF/SF | count `<= 20,000,000`; mean `<= 10,000,000` |
+| Poisson inverse | mean `<= 10,000,000`; searched quantile `<= 20,000,000` |
+| Geometric | count and returned quantile `<= 2^53 - 1` |
+| Negative Binomial PMF/LogPMF | failures + required successes `<= 2^53 - 1` |
+| Negative Binomial CDF/SF/inverse | failures/quantile `<= 20,000,000`; required successes `<= 10,000,000` |
+| Hypergeometric | population `<= 100,000,000`; summation cap `200,000` terms |
+| Discrete Uniform | signed bounds within `±(2^53 - 1)`; support size `<= 2^53 - 1` |
+
+## Examples
+
+```excel
+=K_STATS_Binomial_Survival(12,20,0.35)
+=K_STATS_Poisson_LogPMF(1000,950)
+=K_STATS_Geometric_InverseCumulative(0.99,0.2)
+=K_STATS_NegativeBinomial_PMF(5,3,0.4)
+=K_STATS_Hypergeometric_Cumulative(4,10,20,100)
+=K_STATS_DiscreteUniform_Survival(2.8,-3,5)
+```
+
+## Assurance status
+
+Binomial, Poisson, Geometric, Negative Binomial, and Hypergeometric are represented in the current external accuracy-contract grid.
+
+Discrete Uniform is covered by the consolidated VBA regression suite. External high-precision contract coverage for Discrete Uniform is a current roadmap item.
 
 ---
 
-[Home](Home) · [Getting Started](Getting-Started) · [Architecture](Architecture) · [API Reference](API-Reference) · [Accuracy](Numerical-Accuracy-and-Design) · [Testing](Testing-and-Regression-Harness)
-
-*Documentation aligned to repository `main` at `e77d0a75f676439514c8ca5089b46160d144d6b3`.*
+[Home](Home) · [Previous: Continuous Distributions](Continuous-Distributions) · [Next: Special Functions](Special-Functions-and-Numerical-Kernels)

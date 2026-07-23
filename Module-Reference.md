@@ -2,36 +2,129 @@
 
 ## Production modules
 
-| Module | Scope | Key design points |
-|---|---|---|
-| [`M_STATS_PROBDIST_CORE`](https://github.com/danielep71/VBA-PROBABILITY-DISTRIBUTIONS/blob/main/src/M_STATS_PROBDIST_CORE.bas) | Shared constants, predicates, guarded arithmetic, `Log1p`, `Expm1`, raw Normal inverse, diagnostics | Project-scoped through `Option Private Module`; distribution-independent |
-| [`M_STATS_PROBDIST_SPECIALFUNCS`](https://github.com/danielep71/VBA-PROBABILITY-DISTRIBUTIONS/blob/main/src/M_STATS_PROBDIST_SPECIALFUNCS.bas) | Log-gamma/beta, Stirling error, log-choose, incomplete beta/gamma and inverses | Boolean Try-contract; paired tails; explicit iteration budgets |
-| [`M_STATS_PROBDIST_NORMALFAMILY`](https://github.com/danielep71/VBA-PROBABILITY-DISTRIBUTIONS/blob/main/src/M_STATS_PROBDIST_NORMALFAMILY.bas) | Standard Normal, Normal, Lognormal | Hart/West tails; Acklam seed with refinement; direct inverse survival |
-| [`M_STATS_PROBDIST_TFAMILY`](https://github.com/danielep71/VBA-PROBABILITY-DISTRIBUTIONS/blob/main/src/M_STATS_PROBDIST_TFAMILY.bas) | Student t, Chi-square, F | Direct tails; stable transformations; measured F CDF/SF/inverse envelope |
-| [`M_STATS_PROBDIST_CONTINUOUS`](https://github.com/danielep71/VBA-PROBABILITY-DISTRIBUTIONS/blob/main/src/M_STATS_PROBDIST_CONTINUOUS.bas) | Gamma, Beta, Exponential, Weibull, continuous Uniform | Paired beta tails, stable left tails, guarded transforms, full-range Uniform forms |
-| [`M_STATS_PROBDIST_DISCRETE`](https://github.com/danielep71/VBA-PROBABILITY-DISTRIBUTIONS/blob/main/src/M_STATS_PROBDIST_DISCRETE.bas) | Binomial, Poisson, Geometric | Loader PMFs, exact-integer limits, direct tails, bounded integer inverses |
+| Module | Responsibility | Worksheet UDFs |
+|---|---|---:|
+| `M_STATS_PROBDIST_CORE` | Shared constants, predicates, guarded arithmetic, stable elementary functions, inverse-normal seed, diagnostics | Internal |
+| `M_STATS_PROBDIST_SPECIALFUNCS` | Gamma/beta/combinatorial special functions and inverses | Internal |
+| `M_STATS_PROBDIST_NORMALFAMILY` | Standard Normal, Normal, Lognormal | 23 |
+| `M_STATS_PROBDIST_TFAMILY` | Student t, Chi-square, F | 12 |
+| `M_STATS_PROBDIST_CONTINUOUS` | Gamma, Beta, Exponential, Weibull, continuous Uniform | 29 |
+| `M_STATS_PROBDIST_DISCRETE` | Binomial, Poisson, Geometric, Negative Binomial, Hypergeometric, Discrete Uniform | 48 |
+
+Total current worksheet-callable surface: **112 functions**.
+
+## `M_STATS_PROBDIST_CORE`
+
+Project-scoped responsibilities:
+
+- `PROB_PI`, `PROB_TWO_PI`, logarithmic constants, machine epsilon, exponent bounds;
+- true IEEE-754 finiteness checks;
+- project-supported magnitude predicates;
+- guarded arithmetic;
+- `PROB_Log1p`;
+- `PROB_Expm1`;
+- `PROB_NormalInvCDFRaw`;
+- `PROB_SetStatus`.
+
+This module must remain distribution-independent.
+
+## `M_STATS_PROBDIST_SPECIALFUNCS`
+
+Project-scoped responsibilities:
+
+- `PROB_LogGamma`;
+- `PROB_LogGammaDelta`;
+- `PROB_LogGammaHalfDiff`;
+- `PROB_LogBeta`;
+- `PROB_StirlingError`;
+- `PROB_LogChoose`;
+- regularized incomplete beta and inverse;
+- regularized incomplete gamma `P` and `Q`;
+- inverse incomplete gamma;
+- converged series and continued fractions.
+
+Callers validate domains before entering these kernels.
+
+## `M_STATS_PROBDIST_NORMALFAMILY`
+
+Public surfaces:
+
+- Standard Normal;
+- location-scale Normal;
+- Lognormal;
+- direct inverse survival;
+- interval probability;
+- lognormal moment conversion.
+
+The fast inverse-normal helper intentionally exposes the unrefined seed for validated performance-sensitive callers.
+
+## `M_STATS_PROBDIST_TFAMILY`
+
+Public surfaces:
+
+- Student t;
+- Chi-square;
+- F.
+
+Degrees of freedom are positive real numbers. F CDF/SF/inverse functions enforce a measured numerical envelope; F density is a closed-form calculation and is not subject to that envelope.
+
+## `M_STATS_PROBDIST_CONTINUOUS`
+
+Public surfaces:
+
+- Gamma, parameterized by shape and scale;
+- Beta, parameterized by positive `Alpha` and `Beta`;
+- Exponential, parameterized by rate `Lambda`;
+- Weibull, parameterized by shape and scale;
+- continuous Uniform.
+
+## `M_STATS_PROBDIST_DISCRETE`
+
+Public surfaces:
+
+- Binomial;
+- Poisson;
+- Geometric;
+- Negative Binomial;
+- Hypergeometric;
+- Discrete Uniform.
+
+Each family provides PMF, LogPMF, CDF, direct survival, inverse CDF, mean, variance, and standard deviation.
 
 ## Test module
 
-[`M_STATS_PROBDIST_TEST.bas`](https://github.com/danielep71/VBA-PROBABILITY-DISTRIBUTIONS/blob/main/tests/M_STATS_PROBDIST_TEST.bas) provides one consolidated harness and six public runners: all suites, Core, Normal family, t family, continuous family, and discrete family.
+`M_STATS_PROBDIST_TEST` is the single consolidated test harness. Its public entry points are:
 
-## Assurance and automation
+```vba
+Test_STATS_PROBDIST_RunAll
+Test_STATS_PROBDIST_RunCore
+Test_STATS_PROBDIST_RunNormalFamily
+Test_STATS_PROBDIST_RunTFamily
+Test_STATS_PROBDIST_RunContinuous
+Test_STATS_PROBDIST_RunDiscrete
+```
 
-| Area | Location |
-|---|---|
-| Main external accuracy pipeline | [`benchmark/`](https://github.com/danielep71/VBA-PROBABILITY-DISTRIBUTIONS/tree/main/benchmark) |
-| Excel regression runner | [`ci/Run-ExcelVbaTests.ps1`](https://github.com/danielep71/VBA-PROBABILITY-DISTRIBUTIONS/blob/main/ci/Run-ExcelVbaTests.ps1) |
-| GitHub Actions workflow | [`.github/workflows/excel-vba-regression.yml`](https://github.com/danielep71/VBA-PROBABILITY-DISTRIBUTIONS/blob/main/.github/workflows/excel-vba-regression.yml) |
-| CI operating guide | [`docs/EXCEL_VBA_CI.md`](https://github.com/danielep71/VBA-PROBABILITY-DISTRIBUTIONS/blob/main/docs/EXCEL_VBA_CI.md) |
-| Independent code reviews | [`docs/`](https://github.com/danielep71/VBA-PROBABILITY-DISTRIBUTIONS/tree/main/docs) |
+## Import order
 
-## Source visibility
+```text
+CORE
+SPECIALFUNCS
+NORMALFAMILY
+TFAMILY
+CONTINUOUS
+DISCRETE
+TEST
+```
 
-`CORE` and `SPECIALFUNCS` use `Option Private Module`, so their `Public PROB_*` routines are callable across the VBA project but are not exposed as worksheet UDFs. Distribution modules expose the public `K_STATS_*` surface.
+## Naming rules
 
+- Worksheet API: `K_STATS_*`
+- Probability-internal API: `PROB_*`
+- Future matrix project: `K_MAT_*`
+- Test entry points: `Test_STATS_PROBDIST_*`
+
+The `K_MAT_*` namespace is intentionally not used in this repository.
 
 ---
 
-[Home](Home) · [Getting Started](Getting-Started) · [Architecture](Architecture) · [API Reference](API-Reference) · [Accuracy](Numerical-Accuracy-and-Design) · [Testing](Testing-and-Regression-Harness)
-
-*Documentation aligned to repository `main` at `e77d0a75f676439514c8ca5089b46160d144d6b3`.*
+[Home](Home) · [Previous: Architecture](Architecture) · [Next: API Reference](API-Reference)

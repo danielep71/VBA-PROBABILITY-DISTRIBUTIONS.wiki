@@ -1,49 +1,132 @@
 # Excel VBA CI
 
-Repository guide: [`docs/EXCEL_VBA_CI.md`](https://github.com/danielep71/VBA-PROBABILITY-DISTRIBUTIONS/blob/main/docs/EXCEL_VBA_CI.md)
+The repository contains two distinct automated assurance workflows.
 
-## Workflow
+## 1. Excel regression workflow
 
-The workflow [`.github/workflows/excel-vba-regression.yml`](https://github.com/danielep71/VBA-PROBABILITY-DISTRIBUTIONS/blob/main/.github/workflows/excel-vba-regression.yml):
+Files:
 
-- runs on manual dispatch;
-- runs on relevant pushes to `main`;
-- runs on relevant internal pull requests;
-- excludes pull requests whose head repository is a fork;
-- uses a self-hosted runner labeled `self-hosted`, `Windows`, `X64`, and `excel`;
-- uploads `artifacts/excel-vba-ci/test-result.txt` for 30 days.
+```text
+.github/workflows/excel-vba-regression.yml
+ci/Run-ExcelVbaTests.ps1
+docs/EXCEL_VBA_CI.md
+```
 
-## Execution model
+### Runner requirements
 
-[`ci/Run-ExcelVbaTests.ps1`](https://github.com/danielep71/VBA-PROBABILITY-DISTRIBUTIONS/blob/main/ci/Run-ExcelVbaTests.ps1) creates an isolated temporary `.xlsm`, imports the current source and test modules, injects a CI-only bridge, executes all suites, reads the counters, maps failures to the process exit code, and closes Excel/COM resources.
+The workflow requires a self-hosted runner with:
 
-## Runner requirements
+```text
+self-hosted
+Windows
+X64
+excel
+```
 
-- dedicated Windows machine or VM;
-- desktop Excel installed and activated;
-- interactive logged-in session;
-- **Trust access to the VBA project object model** enabled for the runner account;
-- self-hosted GitHub runner with the `excel` label.
+Desktop Excel must be:
 
-GitHub-hosted Windows runners do not include desktop Excel.
+- installed;
+- activated;
+- available to the runner account;
+- permitted to automate macros;
+- configured to trust programmatic access to the VBA project object model.
+
+### Execution sequence
+
+The PowerShell runner:
+
+1. creates an isolated temporary `.xlsm`;
+2. imports:
+   - Core;
+   - Special Functions;
+   - Normal Family;
+   - T Family;
+   - Continuous;
+   - Discrete;
+   - consolidated tests;
+3. injects a temporary machine-readable CI bridge;
+4. executes every suite, including `RunDiscreteSuite`;
+5. reads total, passed, and failed assertion counters;
+6. emits a machine-readable log;
+7. fails the job on any test or execution error;
+8. closes Excel and releases COM objects.
+
+The injected bridge is not committed to the production test module.
+
+## 2. Hosted accuracy gate
+
+File:
+
+```text
+.github/workflows/accuracy-gate.yml
+```
+
+This workflow:
+
+- runs on `ubuntu-latest`;
+- installs Python and `mpmath`;
+- evaluates the committed benchmark grid;
+- runs in strict mode;
+- blocks failed or unevaluated active contracts;
+- verifies that unavailable reference helpers cause a blocking result.
+
+It does not execute Excel and does not regenerate VBA observations.
 
 ## Security model
 
-Self-hosted runners execute repository code with the runner account's permissions. Do not execute untrusted fork code on the runner and do not convert the workflow to `pull_request_target`. Review external contributions and move accepted changes to a maintainer-controlled branch before Excel execution.
+A self-hosted Excel runner is privileged infrastructure.
 
-## Result contract
+Do not execute untrusted fork code directly on it.
 
-The bridge returns:
+Recommended controls:
+
+- require maintainer review before runner execution;
+- restrict runner labels;
+- use a dedicated runner account and machine;
+- do not store unrelated credentials on the runner;
+- keep the temporary workbook isolated;
+- clean artifacts after execution;
+- review imported source diffs before running.
+
+## Common CI failures
+
+### Excel denied VBProject access
+
+Enable:
 
 ```text
-TOTAL=<count>;PASS=<count>;FAIL=<count>
+File → Options → Trust Center → Trust Center Settings
+→ Macro Settings
+→ Trust access to the VBA project object model
 ```
 
-Exit code `0` is used only when all assertions pass. Configuration, import, compilation, COM, counter, and assertion failures produce exit code `1`.
+### Module missing
 
+Confirm every path in `Run-ExcelVbaTests.ps1` exists and that `M_STATS_PROBDIST_DISCRETE.bas` is included.
+
+### Zero assertions
+
+The CI bridge did not reach the test harness or suite registration is broken.
+
+### Tests pass locally but not in CI
+
+Check:
+
+- Excel version and architecture;
+- decimal/list separator assumptions in test data;
+- stale exported `.bas` files;
+- duplicate module names;
+- runner account Trust Center settings.
+
+## Release interpretation
+
+A release candidate should have:
+
+- a green compile and VBA regression result from current source;
+- a current benchmark export for changed numerical paths;
+- a green strict accuracy gate;
+- reviewed documentation and limitations.
 
 ---
 
-[Home](Home) · [Getting Started](Getting-Started) · [Architecture](Architecture) · [API Reference](API-Reference) · [Accuracy](Numerical-Accuracy-and-Design) · [Testing](Testing-and-Regression-Harness)
-
-*Documentation aligned to repository `main` at `e77d0a75f676439514c8ca5089b46160d144d6b3`.*
+[Home](Home) · [Previous: Testing](Testing-and-Regression-Harness) · [Next: Troubleshooting](Troubleshooting)

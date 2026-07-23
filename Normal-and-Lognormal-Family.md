@@ -1,40 +1,135 @@
 # Normal and Lognormal Family
 
-Source: [`src/M_STATS_PROBDIST_NORMALFAMILY.bas`](https://github.com/danielep71/VBA-PROBABILITY-DISTRIBUTIONS/blob/main/src/M_STATS_PROBDIST_NORMALFAMILY.bas)
+Implemented in:
+
+```text
+src/M_STATS_PROBDIST_NORMALFAMILY.bas
+```
 
 ## Standard Normal
 
-The standard Normal layer provides density, CDF, direct survival, inverse CDF, direct inverse survival, stable interval probability, and a fast unrefined inverse helper.
+The Standard Normal surface provides:
 
-- Main CDF/tail implementation: Hart/West rational arrangement with a far-tail continued fraction.
-- Inverse: Acklam rational seed followed by guarded refinement.
-- Fast inverse: raw Acklam seed for validated high-volume callers.
-- Tail cutoffs occur only where the corresponding Double result rounds to zero.
+- density;
+- CDF;
+- direct survival;
+- inverse CDF;
+- direct inverse survival;
+- stable interval probability;
+- a fast raw inverse helper.
+
+### Direct tails
+
+For large positive `Z`, do not calculate:
+
+```text
+1 - K_STATS_NormalStandard_Cumulative(Z)
+```
+
+Use:
+
+```excel
+=K_STATS_NormalStandard_Survival(Z)
+```
+
+For a small exceedance probability `q`, do not form `1 - q` before inversion. Use:
+
+```excel
+=K_STATS_NormalStandard_InverseSurvival(q)
+```
+
+### Interval probability
+
+```excel
+=K_STATS_NormalStandard_IntervalProbability(LowerZ,UpperZ)
+```
+
+The implementation chooses a stable arrangement based on the positions of the two bounds, avoiding cancellation when both lie in the same tail.
 
 ## General Normal
 
-General Normal functions standardize through guarded arithmetic and reconstruct quantiles through an overflow-aware affine transform. This turns predictable scale/location overflow into `#NUM!` rather than an unexpected `#VALUE!`.
+Parameterization:
+
+```text
+X ~ Normal(Mean, StdDev)
+StdDev > 0
+```
+
+Available operations:
+
+- density;
+- CDF;
+- direct survival;
+- inverse CDF;
+- direct inverse survival;
+- Z-score;
+- stable interval probability.
+
+All standardization and reconstruction arithmetic uses guarded helpers so predictable overflow is returned as `#NUM!`.
 
 ## Lognormal
 
-`MeanLog` and `StdDevLog` are the mean and standard deviation of `Log(X)`, not the arithmetic moments of `X`.
+Parameterization:
 
-The family includes:
+```text
+Log(X) ~ Normal(MeanLog, StdDevLog)
+StdDevLog > 0
+```
 
-- density, CDF, direct survival;
-- lower- and upper-tail quantiles;
-- arithmetic mean, variance, and standard deviation;
-- `K_STATS_Lognormal_ParametersFromMeanStdDev`, which returns a 1×2 array containing `MeanLog` and `StdDevLog`.
+`MeanLog` and `StdDevLog` are not the arithmetic mean and standard deviation of `X`.
 
-The moment conversion uses `Log1p`, log-domain softplus logic, and explicit zero-variance handling to preserve small coefficients of variation and avoid large-ratio overflow.
+Available operations:
 
-## Tail guidance
+- density;
+- CDF;
+- direct survival;
+- inverse CDF;
+- direct inverse survival;
+- arithmetic mean;
+- arithmetic variance;
+- arithmetic standard deviation;
+- conversion from arithmetic mean and standard deviation.
 
-Use direct survival and inverse-survival functions whenever the business input is an exceedance probability. Do not reconstruct them as `1 - CDF` or `InverseCDF(1 - q)` when the tail may be close to machine resolution.
+### Parameter conversion
 
+```excel
+=K_STATS_Lognormal_ParametersFromMeanStdDev(ArithmeticMean,ArithmeticStdDev)
+```
+
+This returns a `1 x 2` spill array:
+
+```text
+[ MeanLog | StdDevLog ]
+```
+
+A zero arithmetic standard deviation is accepted by the conversion routine and returns a degenerate log-space pair. Distribution evaluation routines still require `StdDevLog > 0`.
+
+## Numerical design
+
+- Standard Normal CDF and survival use tail-aware rational/continued-fraction arrangements.
+- The inverse uses an Acklam seed with guarded refinement.
+- Tail underflow returns zero only where the true probability is below Double representation.
+- Lognormal moments are reconstructed in log space.
+- Tiny variance expressions use `Expm1` and `Log1p`.
+- Predictable exponential overflow returns `#NUM!`.
+- Valid exponential underflow returns zero.
+
+## Examples
+
+```excel
+=K_STATS_NormalStandard_Density(0)
+=K_STATS_Normal_InverseCumulative(0.99,100,15)
+=K_STATS_Normal_IntervalProbability(90,110,100,15)
+=K_STATS_Lognormal_Survival(10,1.2,0.5)
+=K_STATS_Lognormal_Mean(1.2,0.5)
+```
+
+## Validation notes
+
+- General Normal arguments are subject to the documented supported-magnitude policy.
+- Lognormal evaluation requires `X > 0` for density interior calculations; support edges are handled explicitly.
+- Every accuracy statement applies only to its tested regime and benchmark contract.
 
 ---
 
-[Home](Home) · [Getting Started](Getting-Started) · [Architecture](Architecture) · [API Reference](API-Reference) · [Accuracy](Numerical-Accuracy-and-Design) · [Testing](Testing-and-Regression-Harness)
-
-*Documentation aligned to repository `main` at `e77d0a75f676439514c8ca5089b46160d144d6b3`.*
+[Home](Home) · [Previous: API Reference](API-Reference) · [Next: Student t, Chi-square, and F](StudentT-ChiSquare-and-F-Family)

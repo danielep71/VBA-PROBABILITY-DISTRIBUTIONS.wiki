@@ -1,63 +1,116 @@
 # Troubleshooting
 
-## Function is not available in the worksheet
+## Ambiguous name detected
 
-- confirm every production `.bas` module was imported;
-- compile the project with **Debug → Compile VBAProject**;
-- check that worksheet-facing modules retain the expected `K_STATS_*` public functions;
-- note that Core and Special Functions are intentionally hidden by `Option Private Module`.
+Cause: an old module and its replacement are both present, or duplicate procedures exist.
 
-## `#NUM!`
+Resolution:
 
-Inspect the optional `Status` argument. Common causes include:
+1. export a backup;
+2. remove the obsolete module;
+3. import the current `.bas` file;
+4. compile the entire project.
 
-- invalid probability or shape;
-- non-positive scale or standard deviation;
-- a density pole at a support boundary;
-- predictable overflow;
-- incomplete-beta/gamma non-convergence;
-- an explicit supported-domain limit;
-- F CDF/survival/inverse degrees of freedom above `100000`;
-- Binomial or Poisson CDF/inverse requests above their discrete kernel limits.
+## Sub or Function not defined
 
-## `#VALUE!`
+The modules were imported without their dependencies.
 
-This indicates an unexpected runtime path, not a normal domain rejection. Capture the inputs and `Status`, then report a reproducible issue.
-
-## Upper tail unexpectedly returns zero
-
-Use the direct survival function instead of `1 - CDF`. A zero from the direct survival function may still be the correct IEEE-754 underflow limit for an extremely remote tail.
-
-## Inverse fails near probability one
-
-Use a direct inverse-survival function where the family exposes one. `InverseCDF(1-q)` loses `q` when subtraction rounds to one.
-
-## Excel CI remains queued
-
-Confirm that a self-hosted runner is online with all labels:
+Use this order:
 
 ```text
-self-hosted
-Windows
-X64
-excel
+CORE
+SPECIALFUNCS
+NORMALFAMILY
+TFAMILY
+CONTINUOUS
+DISCRETE
+TEST
 ```
 
-## Programmatic VBA access denied
+## A function returns `#NUM!`
 
-Enable **Trust access to the VBA project object model** under the exact Windows account running the Excel runner.
+Check:
 
-## Demo link or filename
+- probability is strictly inside `(0,1)` for inverse functions;
+- shape, scale, rate, and degrees of freedom satisfy the documented domain;
+- support bounds are ordered;
+- counts are inside the distribution-specific numerical limits;
+- F degrees of freedom are inside the measured CDF/SF/inverse envelope;
+- the requested density is not at an unbounded pole;
+- the result does not mathematically overflow Double.
 
-The current workbook path is:
+Call from VBA with the optional `Status` argument for the exact reason.
+
+## A function returns `#VALUE!`
+
+This is not an ordinary domain result. It indicates an unexpected runtime path.
+
+- compile the project;
+- remove duplicate modules;
+- verify the imported files are not corrupted;
+- reproduce the call with `Status`;
+- report a minimal reproducible case.
+
+## A right-tail result is zero unexpectedly
+
+Do not calculate `1 - CDF`.
+
+Use the direct survival function. For Normal and Lognormal quantiles driven by a small exceedance probability, use inverse survival.
+
+A direct function may still return zero when the true tail is below Double representation.
+
+## PMF is zero but LogPMF is finite
+
+This is expected in a deep tail. The ordinary mass underflowed, while the logarithm remains representable.
+
+## Discrete count was changed
+
+Most count inputs are truncated toward zero by design. For example:
 
 ```text
-examples/STATS-Distributions demo.xlsm
+3.9  -> 3
+-3.9 -> -3
 ```
 
+Negative counts are then rejected where the distribution requires non-negative support.
+
+Discrete Uniform CDF and survival are different: the real threshold is evaluated with floor-based step behavior.
+
+## Discrete Uniform CDF for a negative non-integer looks different from Fix
+
+That is intentional.
+
+For `X = -1.2`:
+
+```text
+Floor(X) = -2
+Fix(X)   = -1
+```
+
+A discrete CDF uses the floor.
+
+## Macro does not appear in the Macros dialog
+
+Worksheet functions are not listed as argument-less macros. Run a public test `Sub`, such as:
+
+```vba
+Test_STATS_PROBDIST_RunAll
+```
+
+from the Macros dialog or Immediate window.
+
+## Excel CI cannot access the VBA project
+
+Enable Trust Center access to the VBA project object model for the runner account. See [Excel VBA CI](Excel-VBA-CI).
+
+## Benchmark gate is green after source changes
+
+The hosted gate checks committed observations. Regenerate the VBA observation grid in Excel for every numerical source change, then rerun the strict gate.
+
+## Wiki links are broken after deployment
+
+Preserve the exact page filenames and slugs from the documentation package. GitHub Wiki converts spaces and punctuation into page URLs, so renaming a Markdown file changes inbound links.
 
 ---
 
-[Home](Home) · [Getting Started](Getting-Started) · [Architecture](Architecture) · [API Reference](API-Reference) · [Accuracy](Numerical-Accuracy-and-Design) · [Testing](Testing-and-Regression-Harness)
-
-*Documentation aligned to repository `main` at `e77d0a75f676439514c8ca5089b46160d144d6b3`.*
+[Home](Home) · [Previous: Excel VBA CI](Excel-VBA-CI)

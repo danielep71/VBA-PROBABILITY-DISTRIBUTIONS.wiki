@@ -1,55 +1,128 @@
 # Benchmarking and Accuracy Contracts
 
-Main guide: [`benchmark/README.md`](https://github.com/danielep71/VBA-PROBABILITY-DISTRIBUTIONS/blob/main/benchmark/README.md)
+The external benchmark provides independently generated reference values and machine-readable numerical contracts.
 
-## Three-phase pipeline
+## Three-phase workflow
 
-1. **Reference generation** — Python/mpmath creates fixed grids and 50-digit references.
-2. **Observed VBA export** — an Excel macro calls the actual library and fills `observed_vba`.
-3. **Error analysis** — Python reconstructs the full Double from the exported `hi;lo` representation, computes errors, applies regime-aware contracts, and renders the summary.
+### Phase 1 — Reference generation
+
+Python and high-precision arithmetic generate:
+
+- input arguments;
+- high-precision reference values;
+- regime labels;
+- contract metadata.
+
+Primary file:
 
 ```text
-python benchmark/generate_reference_values.py
-# Import and run benchmark/M_STATS_PROBDIST_ACCURACYEXPORT.bas in Excel
-python benchmark/compute_errors.py
+benchmark/generate_reference_values.py
 ```
 
-## Main artifacts
+### Phase 2 — VBA observation export
 
-| File | Purpose |
+Excel executes the library and writes observed Double values through:
+
+```text
+benchmark/M_STATS_PROBDIST_ACCURACYEXPORT.bas
+```
+
+Observations use a two-part `hi;lo` decimal representation so the complete binary64 value can be reconstructed without reducing it to a single 15-digit text literal.
+
+### Phase 3 — Error analysis
+
+```text
+benchmark/compute_errors.py
+```
+
+- joins observations to contracts;
+- calculates Decimal errors;
+- evaluates regime-specific thresholds;
+- writes `benchmark/accuracy_summary.md`;
+- returns a non-zero process status for failed or unevaluated active contracts.
+
+## Main files
+
+| File | Role |
 |---|---|
-| `probability_accuracy_grid.csv` | Inputs, references, observed VBA values, and regimes |
-| `accuracy_contracts.csv` | Machine-readable active contracts and provenance |
-| `accuracy_summary.md` | Generated pass/fail/characterization table |
-| `numerical_limitations.csv` | Known or mitigated domain limitations |
-| `environment.txt` | Reference environment and precision |
-| `render_contract_table.py` | Synchronises contract documentation |
+| `accuracy_contracts.csv` | Authoritative machine-readable contract registry |
+| `probability_accuracy_grid.csv` | Inputs, references, regimes, and VBA observations |
+| `M_STATS_PROBDIST_ACCURACYEXPORT.bas` | Excel observation exporter |
+| `compute_errors.py` | Strict contract evaluator |
+| `accuracy_summary.md` | Generated verdict table |
+| `numerical_limitations.csv` | Registered numerical boundaries |
+| `environment.txt` | Reference environment record |
+
+## Current status
+
+At the current documentation snapshot:
+
+- active contracts: **116**;
+- FAIL: **0**;
+- KNOWN LIMITATION: **0**;
+- CHARACTERIZATION ONLY: **0**;
+- PENDING: **0**.
+
+The grid currently covers the established continuous families and five discrete families:
+
+- Binomial;
+- Poisson;
+- Geometric;
+- Negative Binomial;
+- Hypergeometric.
+
+Discrete Uniform is regression-tested in VBA but is not yet represented in the main external grid.
+
+## Strict completeness policy
+
+An active contract must have all matched grid rows observed. A partially populated active contract is reported as pending and blocks the strict gate.
+
+An unavailable reference helper also blocks active contracts that depend on it.
+
+## Evidence boundary
+
+The hosted accuracy workflow runs on a GitHub-hosted Linux runner and checks the committed grid. It does not run Excel.
+
+Consequently:
+
+- a source change may leave old committed observations untouched;
+- a green hosted gate alone does not prove that current VBA source generated those observations;
+- numerical source changes require a new Excel export;
+- release evidence should record the source SHA and the observation-generation context.
+
+A future hardening step is to bind observation manifests explicitly to source revision and module hashes.
 
 ## Dedicated studies
 
-| Directory | Question addressed |
-|---|---|
-| [`beta_f_unbalanced/`](https://github.com/danielep71/VBA-PROBABILITY-DISTRIBUTIONS/tree/main/benchmark/beta_f_unbalanced) | Unbalanced Beta/F normalization and inverse behavior |
-| [`delta_seam_study/`](https://github.com/danielep71/VBA-PROBABILITY-DISTRIBUTIONS/tree/main/benchmark/delta_seam_study) | Stable switch point for log-gamma-difference logic |
-| [`f_envelope/`](https://github.com/danielep71/VBA-PROBABILITY-DISTRIBUTIONS/tree/main/benchmark/f_envelope) | Measured F accuracy envelope, including both-large and gap sweeps |
-| [`holdout/`](https://github.com/danielep71/VBA-PROBABILITY-DISTRIBUTIONS/tree/main/benchmark/holdout) | Independent confirmation outside calibration grids |
-| [`logbeta_study/`](https://github.com/danielep71/VBA-PROBABILITY-DISTRIBUTIONS/tree/main/benchmark/logbeta_study) | LogBeta switch design and accuracy |
+The benchmark tree also contains focused numerical studies for difficult regimes, including:
 
-## Verdict states
+- unbalanced Beta and F behavior;
+- F envelope characterization;
+- log-beta switching and seams;
+- independent holdout grids.
 
-- **PASS** — measured error satisfies the active contract;
-- **FAIL** — measured error exceeds it;
-- **KNOWN LIMITATION** — an unmitigated documented defect or boundary;
-- **CHARACTERIZATION ONLY** — behavior is measured but is not a pass/fail claim;
-- **PENDING** — not yet measured in the main grid.
+Dedicated studies support design decisions but do not automatically become active main-grid contracts. Their role and provenance must be stated explicitly.
 
-## Coverage boundary
+## Regenerating the benchmark
 
-The main generated grid currently covers Special Functions, the Normal/Lognormal family, the Student t/Chi-square/F family, and the other continuous distributions. The discrete family has deterministic VBA regression coverage, but full integration into the external generated accuracy grid remains roadmap work.
+```text
+python benchmark/generate_reference_values.py
+```
 
+Open Excel, import the current production modules and exporter, then run:
+
+```vba
+Export_Accuracy_Observations
+```
+
+Finally:
+
+```text
+python benchmark/compute_errors.py
+```
+
+Review the generated summary, changed grid, environment record, and source revision together.
 
 ---
 
-[Home](Home) · [Getting Started](Getting-Started) · [Architecture](Architecture) · [API Reference](API-Reference) · [Accuracy](Numerical-Accuracy-and-Design) · [Testing](Testing-and-Regression-Harness)
-
-*Documentation aligned to repository `main` at `e77d0a75f676439514c8ca5089b46160d144d6b3`.*
+[Home](Home) · [Previous: Numerical Accuracy and Design](Numerical-Accuracy-and-Design) · [Next: Repository Structure](Repository-Structure)

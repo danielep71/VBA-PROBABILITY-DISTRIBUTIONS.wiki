@@ -1,37 +1,40 @@
 # Architecture
 
-## Layered design
+The library uses a strict one-way dependency model. Numerical primitives and special functions are separated from worksheet-facing distribution modules, and the regression harness sits above the complete production stack.
 
 ```mermaid
 flowchart TD
-    WS[Excel worksheet formulas]
-    VBA[VBA analytical models]
+    WS[Worksheet formulas]
+    VBA[VBA models]
 
     NF[M_STATS_PROBDIST_NORMALFAMILY]
     TF[M_STATS_PROBDIST_TFAMILY]
-    CN[M_STATS_PROBDIST_CONTINUOUS]
+    CT[M_STATS_PROBDIST_CONTINUOUS]
     DS[M_STATS_PROBDIST_DISCRETE]
 
     SF[M_STATS_PROBDIST_SPECIALFUNCS]
     CORE[M_STATS_PROBDIST_CORE]
     TEST[M_STATS_PROBDIST_TEST]
-    BENCH[benchmark pipeline]
-    CI[Excel/VBA CI]
+
+    EXCELCI[Excel regression workflow]
+    GRID[Committed benchmark observations]
+    ACC[Hosted accuracy gate]
 
     WS --> NF
     WS --> TF
-    WS --> CN
+    WS --> CT
     WS --> DS
+
     VBA --> NF
     VBA --> TF
-    VBA --> CN
+    VBA --> CT
     VBA --> DS
 
     NF --> CORE
     TF --> SF
     TF --> CORE
-    CN --> SF
-    CN --> CORE
+    CT --> SF
+    CT --> CORE
     DS --> SF
     DS --> CORE
     SF --> CORE
@@ -40,54 +43,112 @@ flowchart TD
     TEST --> SF
     TEST --> NF
     TEST --> TF
-    TEST --> CN
+    TEST --> CT
     TEST --> DS
 
-    CI --> TEST
-    BENCH --> NF
-    BENCH --> TF
-    BENCH --> CN
-    BENCH --> SF
+    EXCELCI --> TEST
+    ACC --> GRID
 ```
 
-## Layer responsibilities
+## Layer 1 — Core numerical infrastructure
 
-### Core numerical infrastructure
+`M_STATS_PROBDIST_CORE` owns:
 
-[`M_STATS_PROBDIST_CORE.bas`](https://github.com/danielep71/VBA-PROBABILITY-DISTRIBUTIONS/blob/main/src/M_STATS_PROBDIST_CORE.bas) owns constants, finiteness predicates, guarded arithmetic, stable elementary functions, the raw inverse-Normal seed, and diagnostics. `Option Private Module` hides this project-scoped layer from worksheet users.
+- mathematical and floating-point constants;
+- finiteness and supported-magnitude predicates;
+- guarded addition, multiplication, division, standardization, and affine reconstruction;
+- `PROB_Log1p` and `PROB_Expm1`;
+- the raw inverse-normal seed;
+- diagnostic status writing.
 
-### Reusable special functions
+It contains no distribution-specific policy.
 
-[`M_STATS_PROBDIST_SPECIALFUNCS.bas`](https://github.com/danielep71/VBA-PROBABILITY-DISTRIBUTIONS/blob/main/src/M_STATS_PROBDIST_SPECIALFUNCS.bas) owns log-gamma, log-beta, stable gamma differences, Stirling error, log-combinations, incomplete-beta/gamma kernels, and their safeguarded inverses.
+## Layer 2 — Special functions
 
-### Distribution modules
+`M_STATS_PROBDIST_SPECIALFUNCS` owns:
 
-The four worksheet-facing modules own parameterization, validation, support edges, reconstruction, direct tails, and `CVErr` mapping:
+- log-gamma and stable log-gamma differences;
+- log-beta;
+- Stirling error and log-combination;
+- regularized incomplete beta and inverse beta;
+- regularized incomplete gamma `P` and `Q`;
+- inverse regularized incomplete gamma;
+- series and continued-fraction evaluators.
+
+Every iterative kernel returns an explicit success/failure result. A partial sum is never returned as a converged answer.
+
+## Layer 3 — Distribution families
+
+The worksheet-facing modules own parameterization, support behavior, validation, public error mapping, and the `K_STATS_*` API:
 
 - `M_STATS_PROBDIST_NORMALFAMILY`
 - `M_STATS_PROBDIST_TFAMILY`
 - `M_STATS_PROBDIST_CONTINUOUS`
 - `M_STATS_PROBDIST_DISCRETE`
 
-### Regression harness
+Public wrappers call validated private scalar kernels. Distribution formulas are not duplicated in array or test code.
 
-`M_STATS_PROBDIST_TEST` owns assertions, suite orchestration, historical regression cases, and the final pass/fail verdict.
+## Layer 4 — Regression harness
 
-### External assurance
+`M_STATS_PROBDIST_TEST` owns:
 
-`benchmark/` is not part of the runtime library. It provides reproducible reference generation, Excel export macros, error computation, accuracy contracts, holdouts, seam studies, and measured operating envelopes.
+- shared counters;
+- assertion helpers;
+- suite orchestration;
+- known-value tests;
+- complement and round-trip identities;
+- edge and error-contract checks;
+- the final green-or-red verdict.
 
-## Boundary rules
+## Layer 5 — Assurance automation
 
+Two distinct workflows exist:
+
+1. **Excel regression CI** executes the current VBA source on a self-hosted Windows/Excel runner.
+2. **Hosted accuracy gate** evaluates the committed observation grid against machine-readable contracts using Python.
+
+The workflows answer different questions. A green Excel regression result confirms current-source behavior. A green hosted accuracy gate confirms that the committed evidence still meets its contracts.
+
+## Visibility model
+
+`M_STATS_PROBDIST_CORE` and `M_STATS_PROBDIST_SPECIALFUNCS` use:
+
+```vba
+Option Private Module
+```
+
+Their `PROB_*` symbols are available to sibling VBA modules but hidden from worksheet users.
+
+## Dependency rules
+
+- Core must not depend on any distribution module.
+- Special functions may depend on Core.
 - Distribution modules may depend on Core and Special Functions.
-- Special Functions may depend on Core.
-- Core must not depend on a distribution.
-- Tests and benchmark exporters may call production surfaces, but production modules must not depend on them.
-- Predictable failure is explicit; iterative kernels never return an unconverged partial result as though it were valid.
+- Distribution modules must not depend on each other unless a reviewed architectural need is established.
+- Tests may depend on every production module.
+- CI and benchmark tooling must not become production dependencies.
 
+## Planned extension layers
+
+Future random generation should use:
+
+```text
+M_STATS_RNG_CORE
+M_STATS_PROBDIST_RANDOM
+```
+
+Future range and spill-array wrappers should use:
+
+```text
+M_STATS_PROBDIST_ARRAY
+```
+
+These layers should call the existing scalar kernels and must not duplicate formulas.
+
+## Explicitly separate project
+
+Matrix algebra, decompositions, solvers, eigenvalue methods, and multivariate distributions belong in a separate `K_MAT_*` project. This repository will remain a standalone univariate probability library.
 
 ---
 
-[Home](Home) · [Getting Started](Getting-Started) · [Architecture](Architecture) · [API Reference](API-Reference) · [Accuracy](Numerical-Accuracy-and-Design) · [Testing](Testing-and-Regression-Harness)
-
-*Documentation aligned to repository `main` at `e77d0a75f676439514c8ca5089b46160d144d6b3`.*
+[Home](Home) · [Previous: Getting Started](Getting-Started) · [Next: Module Reference](Module-Reference)

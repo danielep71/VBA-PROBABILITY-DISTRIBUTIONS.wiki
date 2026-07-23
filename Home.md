@@ -1,51 +1,72 @@
-# VBA Probability Distributions Wiki
+# VBA Probability Distributions
 
-Welcome to the technical documentation for **VBA Probability Distributions**, a transparent, tail-aware numerical probability library implemented in pure Excel VBA.
+A production-oriented, univariate probability library implemented entirely in Excel VBA.
 
-> **Current documentation baseline:** repository `main` at [`e77d0a75f676439514c8ca5089b46160d144d6b3`](https://github.com/danielep71/VBA-PROBABILITY-DISTRIBUTIONS/commit/e77d0a75f676439514c8ca5089b46160d144d6b3).
+The project provides native continuous and discrete probability functions, shared special-function kernels, direct survival APIs, safeguarded inverse solvers, explicit worksheet-error contracts, a consolidated regression harness, Excel-driven CI, and a committed external accuracy framework.
 
-## What the library provides
+## Current scope
 
-- continuous and discrete probability distributions;
-- direct survival functions for numerically small upper tails;
-- direct inverse-survival functions for the Normal and Lognormal families;
-- shared incomplete-beta and incomplete-gamma kernels;
-- stable `Log1p`, `Expm1`, log-gamma, log-beta, Stirling-error, and combinatorial primitives;
-- guarded arithmetic and explicit worksheet-error contracts;
-- a consolidated VBA regression harness;
-- a self-hosted Windows/Excel GitHub Actions workflow;
-- reproducible Python/mpmath accuracy contracts and dedicated numerical studies.
-
-## Distribution families
-
-| Family | Distributions |
+| Family | Implemented distributions |
 |---|---|
 | Normal family | Standard Normal, Normal, Lognormal |
 | Test-statistic family | Student t, Chi-square, F |
 | Other continuous | Gamma, Beta, Exponential, Weibull, continuous Uniform |
-| Discrete | Binomial, Poisson, Geometric |
+| Discrete | Binomial, Poisson, Geometric, Negative Binomial, Hypergeometric, Discrete Uniform |
+
+The current source exposes **112 worksheet-callable functions** across six production modules.
+
+## Design priorities
+
+1. **Direct tails** — small right-tail probabilities are evaluated directly.
+2. **Explicit contracts** — invalid domains, unsupported magnitudes, overflow, and non-convergence are classified deliberately.
+3. **Reusable kernels** — beta, gamma, combinatorial, and elementary numerics are implemented once.
+4. **Auditability** — algorithms, parameterization, failure behavior, and limitations are visible.
+5. **Evidence-led development** — regression tests and independent accuracy contracts accompany the numerical implementation.
+6. **Simple deployment** — no add-in, DLL, COM component, or external runtime is required.
+
+## Current assurance snapshot
+
+- Consolidated VBA regression harness: **743 assertions**
+- Discrete test procedures: **25**
+- Active external accuracy contracts: **116**
+- Current generated benchmark verdict: **all active contracts PASS**
+- Discrete Uniform: covered by VBA regression tests; external accuracy-grid coverage remains planned
+
+The hosted accuracy workflow checks committed benchmark observations. A numerical source change requires a fresh Excel observation export before the benchmark evidence can be considered bound to that change.
 
 ## Start here
 
-| Page | Use it for |
-|---|---|
-| [Getting Started](Getting-Started) | Import order, compilation, first formulas, and VBA calls |
-| [Architecture](Architecture) | Layering, dependencies, and design boundaries |
-| [Module Reference](Module-Reference) | Responsibilities of every production and test module |
-| [API Reference](API-Reference) | Complete worksheet-facing function catalogue |
-| [Numerical Accuracy and Design](Numerical-Accuracy-and-Design) | Stability choices, supported domains, and provenance |
-| [Benchmarking and Accuracy Contracts](Benchmarking-and-Accuracy-Contracts) | Reproducible external evidence and dedicated studies |
-| [Testing and Regression Harness](Testing-and-Regression-Harness) | Manual and automated regression execution |
-| [Excel VBA CI](Excel-VBA-CI) | Self-hosted Windows/Excel workflow and security model |
-| [Repository Structure](Repository-Structure) | Exact current repository inventory |
+- [Getting Started](Getting-Started)
+- [API Reference](API-Reference)
+- [Architecture](Architecture)
+- [Numerical Accuracy and Design](Numerical-Accuracy-and-Design)
+- [Testing and Regression Harness](Testing-and-Regression-Harness)
+- [Benchmarking and Accuracy Contracts](Benchmarking-and-Accuracy-Contracts)
 
-## Important boundaries
+## Distribution documentation
 
-The project is **production-oriented**, but it is not an independently certified numerical package. Accuracy claims apply only to the documented function, input regime, metric, test grid, and commit. Record the release tag or commit SHA in any governed or reproducible use.
+- [Normal and Lognormal Family](Normal-and-Lognormal-Family)
+- [Student t, Chi-square, and F Family](StudentT-ChiSquare-and-F-Family)
+- [Continuous Distributions](Continuous-Distributions)
+- [Discrete Distributions](Discrete-Distributions)
 
+## Engineering documentation
+
+- [Module Reference](Module-Reference)
+- [Special Functions and Numerical Kernels](Special-Functions-and-Numerical-Kernels)
+- [Error Handling and Diagnostics](Error-Handling-and-Diagnostics)
+- [Excel VBA CI](Excel-VBA-CI)
+- [Repository Structure](Repository-Structure)
+- [Troubleshooting](Troubleshooting)
+
+## Scope boundary
+
+This repository is intentionally restricted to univariate probability distributions and scalar numerical infrastructure.
+
+Matrices, vectors, decompositions, solvers, eigenvalue routines, and multivariate distributions are reserved for a separate future project using the `K_MAT_*` namespace. The probability repository will remain independently deployable and will not require that project.
+
+Directional future work inside this repository includes random variates and array/range wrappers, implemented as separate layers rather than mixed into the deterministic scalar distribution modules.
 
 ---
 
-[Home](Home) · [Getting Started](Getting-Started) · [Architecture](Architecture) · [API Reference](API-Reference) · [Accuracy](Numerical-Accuracy-and-Design) · [Testing](Testing-and-Regression-Harness)
-
-*Documentation aligned to repository `main` at `e77d0a75f676439514c8ca5089b46160d144d6b3`.*
+[Home](Home) · [Next: Getting Started](Getting-Started)

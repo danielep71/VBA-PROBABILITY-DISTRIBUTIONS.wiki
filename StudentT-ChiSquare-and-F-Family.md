@@ -1,45 +1,101 @@
 # Student t, Chi-square, and F Family
 
-Source: [`src/M_STATS_PROBDIST_TFAMILY.bas`](https://github.com/danielep71/VBA-PROBABILITY-DISTRIBUTIONS/blob/main/src/M_STATS_PROBDIST_TFAMILY.bas)
+Implemented in:
+
+```text
+src/M_STATS_PROBDIST_TFAMILY.bas
+```
+
+All degree-of-freedom parameters are positive real numbers, not integer-only counts.
 
 ## Student t
 
-- positive real degrees of freedom;
-- exact closed forms for selected small degrees of freedom;
-- incomplete-beta transformation elsewhere;
-- direct survival for both positive and negative `X`;
-- Cornish–Fisher or beta-based seeds with safeguarded Newton/bisection inversion;
-- stable log-gamma half-difference in the density.
+Functions:
+
+```text
+K_STATS_StudentT_Density
+K_STATS_StudentT_Cumulative
+K_STATS_StudentT_Survival
+K_STATS_StudentT_InverseCumulative
+```
+
+The implementation uses:
+
+- logarithmic density evaluation;
+- stable half-step log-gamma differences;
+- exact low-degree closed forms where useful;
+- paired incomplete-beta arguments;
+- central expansions near zero;
+- safeguarded inverse iteration.
+
+The survival function accepts negative `X` and returns the mathematical right tail.
 
 ## Chi-square
 
-- positive real degrees of freedom;
-- CDF and survival through regularized incomplete gamma `P` and `Q`;
-- quantiles through the safeguarded inverse-gamma kernel;
-- density pole at `X = 0` with degrees of freedom below two returns `#NUM!`.
+Functions:
 
-## F distribution
+```text
+K_STATS_ChiSquare_Density
+K_STATS_ChiSquare_Cumulative
+K_STATS_ChiSquare_Survival
+K_STATS_ChiSquare_InverseCumulative
+```
 
-The F CDF, survival, and inverse use a log-ratio logistic pair, so neither a dangerous degree ratio nor `r = X·df1/df2` must be formed directly.
+The CDF and survival use regularized incomplete-gamma `P` and `Q` directly.
 
-### Enforced accuracy envelope
+At `X = 0`:
 
-The current public contract is deliberately stricter than the generic incomplete-beta representational domain:
+- density is unbounded for `DegreesFreedom < 2` and returns `#NUM!`;
+- the exact finite boundary behavior is returned for other degree values.
 
-- `K_STATS_F_Cumulative`: `df1 <= 100000` and `df2 <= 100000`;
-- `K_STATS_F_Survival`: same limit;
-- `K_STATS_F_InverseCumulative`: same limit;
-- `K_STATS_F_Density`: closed-form path and therefore not subject to this envelope.
+## F
 
-The limit is based on the committed [`benchmark/f_envelope/`](https://github.com/danielep71/VBA-PROBABILITY-DISTRIBUTIONS/tree/main/benchmark/f_envelope) studies. Beyond it, the continued fraction can satisfy its local convergence condition while drifting outside the accuracy contract. The public functions therefore reject the request with `#NUM!` instead of returning a silently inaccurate value.
+Functions:
 
-## Accuracy contracts
+```text
+K_STATS_F_Density
+K_STATS_F_Cumulative
+K_STATS_F_Survival
+K_STATS_F_InverseCumulative
+```
 
-Consult [`benchmark/accuracy_contracts.csv`](https://github.com/danielep71/VBA-PROBABILITY-DISTRIBUTIONS/blob/main/benchmark/accuracy_contracts.csv) and the generated [`accuracy_summary.md`](https://github.com/danielep71/VBA-PROBABILITY-DISTRIBUTIONS/blob/main/benchmark/accuracy_summary.md). The committed contract—not a single generic tolerance—defines the accepted metric and regime.
+The CDF/SF path forms the beta-transformation pair without directly forming a potentially overflowing ratio.
 
+### Measured envelope
+
+For F CDF, survival, and inverse:
+
+```text
+DegreesFreedom1 <= 100,000
+DegreesFreedom2 <= 100,000
+```
+
+Inputs beyond the measured envelope return `#NUM!` rather than a numerically plausible but uncontracted result.
+
+F density is closed form and is intentionally not restricted by the same envelope.
+
+## Density poles
+
+- Chi-square density is unbounded at zero for `df < 2`.
+- F density is unbounded at zero for numerator `df < 2`.
+
+Those cases return `#NUM!`.
+
+## Examples
+
+```excel
+=K_STATS_StudentT_Survival(2.1,12)
+=K_STATS_StudentT_InverseCumulative(0.975,30)
+=K_STATS_ChiSquare_Cumulative(18.3,10)
+=K_STATS_ChiSquare_InverseCumulative(0.99,20)
+=K_STATS_F_Survival(3.2,8,15)
+=K_STATS_F_InverseCumulative(0.95,5,20)
+```
+
+## Accuracy interpretation
+
+The source and benchmark publish function- and regime-specific thresholds. These are measured contracts, not universal guarantees for every representable input. Consult the generated accuracy summary and the numerical-limitations registry before relying on extreme parameters.
 
 ---
 
-[Home](Home) · [Getting Started](Getting-Started) · [Architecture](Architecture) · [API Reference](API-Reference) · [Accuracy](Numerical-Accuracy-and-Design) · [Testing](Testing-and-Regression-Harness)
-
-*Documentation aligned to repository `main` at `e77d0a75f676439514c8ca5089b46160d144d6b3`.*
+[Home](Home) · [Previous: Normal and Lognormal Family](Normal-and-Lognormal-Family) · [Next: Continuous Distributions](Continuous-Distributions)
