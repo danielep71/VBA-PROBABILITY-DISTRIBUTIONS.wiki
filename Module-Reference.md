@@ -1,86 +1,103 @@
-# Module Reference
+# 🧩 Module Reference
 
-## Production modules
+This page describes the role of each source module in the repository.
 
-| Module | Responsibility | Worksheet UDFs |
-|---|---|---:|
-| `M_STATS_PROBDIST_CORE` | Shared constants, predicates, guarded arithmetic, stable elementary functions, inverse-normal seed, diagnostics | Internal |
-| `M_STATS_PROBDIST_SPECIALFUNCS` | Gamma/beta/combinatorial special functions and inverses | Internal |
-| `M_STATS_PROBDIST_NORMALFAMILY` | Standard Normal, Normal, Lognormal | 23 |
-| `M_STATS_PROBDIST_TFAMILY` | Student t, Chi-square, F | 12 |
-| `M_STATS_PROBDIST_CONTINUOUS` | Gamma, Beta, Exponential, Weibull, continuous Uniform | 29 |
-| `M_STATS_PROBDIST_DISCRETE` | Binomial, Poisson, Geometric, Negative Binomial, Hypergeometric, Discrete Uniform | 48 |
+---
 
-Total current worksheet-callable surface: **112 functions**.
+## 📦 Source modules
 
-## `M_STATS_PROBDIST_CORE`
+### `M_STATS_PROBDIST_CORE.bas`
 
-Project-scoped responsibilities:
+**Role:** shared numerical foundation.
 
-- `PROB_PI`, `PROB_TWO_PI`, logarithmic constants, machine epsilon, exponent bounds;
-- true IEEE-754 finiteness checks;
-- project-supported magnitude predicates;
-- guarded arithmetic;
-- `PROB_Log1p`;
-- `PROB_Expm1`;
-- `PROB_NormalInvCDFRaw`;
-- `PROB_SetStatus`.
+**Responsibilities:**
 
-This module must remain distribution-independent.
+- constants;
+- finite and magnitude checks;
+- safeguarded arithmetic;
+- `PROB_Log1p`, `PROB_Expm1`;
+- inverse-normal seed support;
+- diagnostic helpers.
 
-## `M_STATS_PROBDIST_SPECIALFUNCS`
+**Design note:**
+This module is not a distribution family. It is infrastructure.
 
-Project-scoped responsibilities:
+---
 
-- `PROB_LogGamma`;
-- `PROB_LogGammaDelta`;
-- `PROB_LogGammaHalfDiff`;
-- `PROB_LogBeta`;
-- `PROB_StirlingError`;
-- `PROB_LogChoose`;
-- regularized incomplete beta and inverse;
-- regularized incomplete gamma `P` and `Q`;
+### `M_STATS_PROBDIST_SPECIALFUNCS.bas`
+
+**Role:** reusable special-function engine.
+
+**Responsibilities:**
+
+- log-gamma;
+- log-gamma differences;
+- log-beta;
+- incomplete beta;
+- inverse incomplete beta;
+- incomplete gamma `P` and `Q`;
 - inverse incomplete gamma;
-- converged series and continued fractions.
+- approximations and convergence helpers.
 
-Callers validate domains before entering these kernels.
+**Design note:**
+This is the mathematical bridge between raw numerics and the probability families.
 
-## `M_STATS_PROBDIST_NORMALFAMILY`
+---
 
-Public surfaces:
+### `M_STATS_PROBDIST_NORMALFAMILY.bas`
 
-- Standard Normal;
-- location-scale Normal;
-- Lognormal;
-- direct inverse survival;
-- interval probability;
-- lognormal moment conversion.
+**Role:** public Normal / Lognormal family API.
 
-The fast inverse-normal helper intentionally exposes the unrefined seed for validated performance-sensitive callers.
+**Responsibilities:**
 
-## `M_STATS_PROBDIST_TFAMILY`
+- Standard Normal density, CDF, survival, inverse CDF, inverse survival;
+- Normal wrappers with location and scale;
+- interval probabilities;
+- Z-score utilities;
+- Lognormal density, CDF, survival, inverse CDF, inverse survival;
+- Lognormal moments and parameter conversion.
 
-Public surfaces:
+**Design note:**
+This module contains the most visible examples of direct tail handling.
 
-- Student t;
-- Chi-square;
-- F.
+---
 
-Degrees of freedom are positive real numbers. F CDF/SF/inverse functions enforce a measured numerical envelope; F density is a closed-form calculation and is not subject to that envelope.
+### `M_STATS_PROBDIST_TFAMILY.bas`
 
-## `M_STATS_PROBDIST_CONTINUOUS`
+**Role:** public classical test-statistic family API.
 
-Public surfaces:
+**Responsibilities:**
 
-- Gamma, parameterized by shape and scale;
-- Beta, parameterized by positive `Alpha` and `Beta`;
-- Exponential, parameterized by rate `Lambda`;
-- Weibull, parameterized by shape and scale;
-- continuous Uniform.
+- Student t density / CDF / survival / inverse;
+- Chi-square density / CDF / survival / inverse;
+- F density / CDF / survival / inverse.
 
-## `M_STATS_PROBDIST_DISCRETE`
+**Design note:**
+This module is where incomplete-beta and incomplete-gamma reuse becomes especially visible.
 
-Public surfaces:
+---
+
+### `M_STATS_PROBDIST_CONTINUOUS.bas`
+
+**Role:** public continuous distribution family API outside the Normal / t groups.
+
+**Responsibilities:**
+
+- Gamma;
+- Beta;
+- Exponential;
+- Weibull;
+- Uniform.
+
+For each family, the module owns public validation, wrappers, support-edge behavior, and worksheet-safe returns.
+
+---
+
+### `M_STATS_PROBDIST_DISCRETE.bas`
+
+**Role:** public discrete distribution family API.
+
+**Responsibilities:**
 
 - Binomial;
 - Poisson;
@@ -89,42 +106,97 @@ Public surfaces:
 - Hypergeometric;
 - Discrete Uniform.
 
-Each family provides PMF, LogPMF, CDF, direct survival, inverse CDF, mean, variance, and standard deviation.
+The discrete layer also owns:
 
-## Test module
-
-`M_STATS_PROBDIST_TEST` is the single consolidated test harness. Its public entry points are:
-
-```vba
-Test_STATS_PROBDIST_RunAll
-Test_STATS_PROBDIST_RunCore
-Test_STATS_PROBDIST_RunNormalFamily
-Test_STATS_PROBDIST_RunTFamily
-Test_STATS_PROBDIST_RunContinuous
-Test_STATS_PROBDIST_RunDiscrete
-```
-
-## Import order
-
-```text
-CORE
-SPECIALFUNCS
-NORMALFAMILY
-TFAMILY
-CONTINUOUS
-DISCRETE
-TEST
-```
-
-## Naming rules
-
-- Worksheet API: `K_STATS_*`
-- Probability-internal API: `PROB_*`
-- Future matrix project: `K_MAT_*`
-- Test entry points: `Test_STATS_PROBDIST_*`
-
-The `K_MAT_*` namespace is intentionally not used in this repository.
+- count truncation policy;
+- exact-integer domain policy;
+- kernel-backed cumulative limits;
+- finite-population feasibility checks;
+- summation-budget rules for Hypergeometric;
+- signed-support handling for Discrete Uniform.
 
 ---
 
-[Home](Home) · [Previous: Architecture](Architecture) · [Next: API Reference](API-Reference)
+### `M_STATS_PROBDIST_TEST.bas`
+
+**Role:** deterministic regression harness.
+
+**Responsibilities:**
+
+- suite orchestration;
+- assertion helpers;
+- reference-value checks;
+- inverse round-trips;
+- cross-family identities;
+- error-policy verification;
+- regression-case preservation.
+
+---
+
+## 🧪 Benchmark support modules
+
+### `benchmark/M_STATS_PROBDIST_ACCURACYEXPORT.bas`
+
+**Role:** export VBA observations for the external benchmark pipeline.
+
+This module is not part of the public probability API. It exists to support reproducible evidence generation.
+
+---
+
+## 📁 Non-source support areas
+
+### `ci/`
+Contains the PowerShell runner used by Excel CI.
+
+### `.github/workflows/`
+Contains:
+
+- Excel regression workflow;
+- benchmark accuracy-gate workflow.
+
+### `benchmark/`
+Contains:
+
+- accuracy contracts;
+- reference-generation scripts;
+- analyzer scripts;
+- specialized numerical studies;
+- generated summaries.
+
+### `docs/`
+Contains supporting technical documentation, including CI notes.
+
+---
+
+## 🧭 How to choose where new code belongs
+
+| If you are adding... | Best home |
+|---|---|
+| constants, predicates, arithmetic guards | `CORE` |
+| log-gamma / incomplete-beta / incomplete-gamma style kernel | `SPECIALFUNCS` |
+| a new univariate continuous family | `CONTINUOUS` or a new family module if substantial |
+| a new discrete family | `DISCRETE` |
+| a test suite or regression case | `TEST` |
+| benchmark export or analysis support | `benchmark/` |
+| matrix / vector / multivariate support | separate future `K_MAT_*` project |
+
+---
+
+## 💡 Module-boundary principle
+
+A useful rule of thumb is:
+
+> Put the code where its **numerical responsibility** belongs, not where it is merely first used.
+
+Examples:
+
+- If a new function requires a reusable continued fraction, it belongs in `SPECIALFUNCS`, not hidden inside one family module.
+- If a new function only wraps an existing stable kernel with family-specific parameter validation, it belongs in the family module.
+
+---
+
+## 🔎 See also
+
+- [Architecture](Architecture)
+- [API Reference](API-Reference)
+- [Repository Structure](Repository-Structure)

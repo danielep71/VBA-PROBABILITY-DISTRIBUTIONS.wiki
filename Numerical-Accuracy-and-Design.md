@@ -1,122 +1,190 @@
-# Numerical Accuracy and Design
+# 📏 Numerical Accuracy and Design
 
-## Accuracy is regime-specific
-
-Probability software does not have one meaningful universal error number.
-
-Different outputs require different metrics:
-
-| Region or output | Useful metric |
-|---|---|
-| Central probability | Absolute or relative output error |
-| Small positive tail | Relative tail error |
-| Near-one CDF | Direct survival error |
-| Quantile | Absolute or relative quantile error |
-| Inverse verification | Forward CDF/tail residual |
-| Log-special function | Absolute error in log space |
-| Support boundary | Exact value and error classification |
-
-The repository therefore uses machine-readable, function- and regime-specific contracts.
-
-## Direct tails
-
-A small upper tail can disappear in:
-
-```text
-1 - CDF(x)
-```
-
-The library exposes direct survival functions for every distribution family and direct inverse survival for the Normal and Lognormal families.
-
-Use:
-
-```text
-Survival(x)
-InverseSurvival(q)
-```
-
-when the small upper tail itself carries the information.
-
-## Cancellation control
-
-The implementation uses:
-
-- `Log1p` for small logarithmic increments;
-- `Expm1` for small exponential differences;
-- paired incomplete-beta arguments;
-- direct incomplete-gamma `P` and `Q`;
-- stable log-gamma differences;
-- log-domain densities and moments;
-- Loader-style mass calculations;
-- convex-combination and scaled-coordinate formulas.
-
-## Overflow and underflow
-
-### Predictable overflow
-
-When the true requested result cannot be represented as a finite `Double`, the public function returns `#NUM!`.
-
-### Valid underflow
-
-When a positive probability or density is below Double representation, zero is the valid floating-point result and is returned without classifying it as a numerical error.
-
-### Unexpected runtime failure
-
-An unanticipated VBA runtime path returns `#VALUE!`.
-
-## Support edges
-
-Support boundaries are handled explicitly rather than passed blindly into generic formulas.
-
-Examples:
-
-- density below support returns zero;
-- CDF below support returns zero;
-- survival below support returns one;
-- an unbounded density pole returns `#NUM!`;
-- a one-point Discrete Uniform support has PMF one and variance zero.
-
-## Inverse contracts
-
-A discrete inverse returns the least integer satisfying the CDF target.
-
-A continuous inverse uses a safeguarded root method and must establish a valid result within its iteration and domain policy.
-
-Public inverse CDFs normally require:
-
-```text
-0 < Probability < 1
-```
-
-Endpoints are not silently clipped.
-
-## Parameter magnitude versus accuracy
-
-The core magnitude guard is a defensive representation policy, not an accuracy certificate.
-
-Some kernels have narrower convergence ranges. Some public functions, such as F CDF/SF/inverse, enforce an explicit measured envelope. Consult each module header and the benchmark contracts.
-
-## Current evidence
-
-The generated benchmark summary currently contains 116 active contracts and reports no failed, known-limitation, characterization-only, or pending verdicts.
-
-This means the committed observations meet the committed contracts. It does not mean:
-
-- every representable input is covered;
-- the result is a universal mathematical guarantee;
-- current source changes are automatically reflected in the observation grid;
-- the library has independent regulatory certification.
-
-## Numerical limitations
-
-Known domain restrictions and measured boundaries are recorded in:
-
-```text
-benchmark/numerical_limitations.csv
-```
-
-The absence of a current failing contract does not remove the obligation to review that file and the exact source revision used.
+This page explains the guiding numerical principles behind the repository.
 
 ---
 
-[Home](Home) · [Previous: Special Functions](Special-Functions-and-Numerical-Kernels) · [Next: Benchmarking](Benchmarking-and-Accuracy-Contracts)
+## 🎯 Core design philosophy
+
+The project aims for:
+
+- **transparent algorithms**;
+- **stable tails**;
+- **explicit domains**;
+- **auditable behavior**;
+- **measured rather than asserted accuracy**.
+
+It does **not** rely on broad, unqualified claims such as “machine precision everywhere.”
+
+---
+
+## 1️⃣ Why direct tails matter
+
+A mathematically true identity can still be numerically poor.
+
+### Example
+
+```text
+Survival(x) = 1 - CDF(x)
+```
+
+If `CDF(x)` has rounded to exactly `1`, then the computed survival becomes `0` even if the true upper tail is still representable.
+
+This is why the repository exposes direct survival functions for all the important families.
+
+---
+
+## 2️⃣ Why direct inverse survival matters
+
+Similarly:
+
+```text
+InverseSurvival(q) = InverseCDF(1 - q)
+```
+
+can fail when `q` is so small that `1 - q` rounds to `1`.
+
+The Normal family therefore exposes direct inverse-survival functions.
+
+---
+
+## 3️⃣ Why `Log1p` and `Expm1` matter
+
+Quantities such as:
+
+- `log(1 + x)` for very small `x`, or
+- `exp(x) - 1` for very small `x`
+
+can lose significant digits when implemented naïvely.
+
+The repository therefore uses dedicated stable helpers:
+
+- `PROB_Log1p`
+- `PROB_Expm1`
+
+These are important in:
+
+- lognormal parameter work;
+- geometric probabilities;
+- interval calculations;
+- small-increment transformations.
+
+---
+
+## 4️⃣ Log-domain design
+
+Many probability expressions are better handled in log space.
+
+Examples:
+
+- `LogPMF` for discrete probabilities;
+- log-gamma and log-beta normalization;
+- stable multiplication/division through logarithmic re-expression;
+- avoiding intermediate overflow or underflow.
+
+This does not eliminate every numerical challenge, but it moves many problems into a more controlled regime.
+
+---
+
+## 5️⃣ Loader-style mass calculations
+
+For Binomial and Poisson masses, the repository uses deviance/Stirling-error arrangements inspired by Catherine Loader’s approach.
+
+This improves stability compared with naïve factorial-based formulas, especially away from small toy examples.
+
+---
+
+## 6️⃣ Stable kernel reuse
+
+The project avoids redundant ad-hoc formulas where a stable common kernel exists.
+
+Examples:
+
+- incomplete beta reused by Beta, Student t, F, Binomial, Negative Binomial;
+- incomplete gamma reused by Gamma, Chi-square, Poisson.
+
+This improves coherence and reduces the chance that one family silently drifts away from another mathematically related one.
+
+---
+
+## 7️⃣ Honest domain policy
+
+The library distinguishes between:
+
+- mathematical validity;
+- representability in `Double`;
+- the supported operating range of the current implementation.
+
+If a request falls outside the supported implementation domain, the library returns `#NUM!` rather than pretending to support it.
+
+This is a strength, not a weakness.
+
+---
+
+## 8️⃣ Regime-aware accuracy contracts
+
+Different numerical regions require different error metrics.
+
+Examples:
+
+| Region | Appropriate metric |
+|---|---|
+| central probabilities | relative or absolute output error |
+| small tails | relative tail error |
+| inverse functions | quantile error and/or tail residual |
+| log-kernels | absolute error in log space |
+| discrete inverses | exact quantile or absolute-step correctness |
+
+A single tolerance across every family and every region is not a serious way to assess probability software.
+
+---
+
+## 9️⃣ Public error policy as numerical design
+
+The error-return contract is part of the numerical design.
+
+The project distinguishes:
+
+- invalid domain;
+- unsupported magnitude;
+- predictable numerical overflow;
+- non-convergence;
+- unexpected runtime failure.
+
+These are not all the same thing, and the code is designed to communicate that clearly.
+
+---
+
+## 🔟 Practical design stance
+
+The project is not trying to outdo highly optimized compiled libraries in breadth or raw performance.
+
+Its distinctive value is different:
+
+- Excel/VBA-native deployment;
+- transparent algorithms;
+- explicit contracts;
+- reproducible evidence;
+- maintainability inside governed spreadsheet environments.
+
+---
+
+## 🧪 Evidence, not adjectives
+
+A trustworthy numerical library should be supported by:
+
+- regression tests;
+- independent reference values;
+- measured benchmark contracts;
+- documented boundaries;
+- visible failure policy.
+
+That is the standard this repository aims to meet.
+
+---
+
+## 🔎 Related pages
+
+- [Benchmarking and Accuracy Contracts](Benchmarking-and-Accuracy-Contracts)
+- [Error Handling and Diagnostics](Error-Handling-and-Diagnostics)
+- [Testing and Regression Harness](Testing-and-Regression-Harness)

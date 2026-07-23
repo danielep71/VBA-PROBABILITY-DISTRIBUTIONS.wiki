@@ -1,72 +1,197 @@
-# VBA Probability Distributions
+# 📊 VBA Probability Distributions
 
-A production-oriented, univariate probability library implemented entirely in Excel VBA.
+> ### A premium, transparent, tail-aware numerical probability library for pure Excel VBA
+>
+> **Native special-function kernels · Stable probability algorithms · Direct survival functions · Safeguarded inverses · Continuous and discrete distributions · Regression and accuracy contracts**
 
-The project provides native continuous and discrete probability functions, shared special-function kernels, direct survival APIs, safeguarded inverse solvers, explicit worksheet-error contracts, a consolidated regression harness, Excel-driven CI, and a committed external accuracy framework.
+<div align="center">
 
-## Current scope
+[![Excel VBA](https://img.shields.io/badge/Excel_VBA-32%20%2F%2064--bit-217346?style=for-the-badge&logo=microsoft-excel&logoColor=white)](https://github.com/danielep71/VBA-PROBABILITY-DISTRIBUTIONS)
+[![Pure VBA](https://img.shields.io/badge/Implementation-Pure_VBA-00599C?style=for-the-badge)](https://github.com/danielep71/VBA-PROBABILITY-DISTRIBUTIONS)
+[![Tail API](https://img.shields.io/badge/Tail_API-Direct_Survival-c2185b?style=for-the-badge)](https://github.com/danielep71/VBA-PROBABILITY-DISTRIBUTIONS/wiki/Numerical-Accuracy-and-Design)
+[![Excel CI](https://img.shields.io/badge/Excel_Regression-CI_Workflow_Included-d97706?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/danielep71/VBA-PROBABILITY-DISTRIBUTIONS/wiki/Excel-VBA-CI)
+[![Accuracy Gate](https://img.shields.io/badge/Accuracy-Regime_Aware-6f42c1?style=for-the-badge)](https://github.com/danielep71/VBA-PROBABILITY-DISTRIBUTIONS/wiki/Benchmarking-and-Accuracy-Contracts)
 
-| Family | Implemented distributions |
-|---|---|
-| Normal family | Standard Normal, Normal, Lognormal |
-| Test-statistic family | Student t, Chi-square, F |
-| Other continuous | Gamma, Beta, Exponential, Weibull, continuous Uniform |
-| Discrete | Binomial, Poisson, Geometric, Negative Binomial, Hypergeometric, Discrete Uniform |
-
-The current source exposes **112 worksheet-callable functions** across six production modules.
-
-## Design priorities
-
-1. **Direct tails** — small right-tail probabilities are evaluated directly.
-2. **Explicit contracts** — invalid domains, unsupported magnitudes, overflow, and non-convergence are classified deliberately.
-3. **Reusable kernels** — beta, gamma, combinatorial, and elementary numerics are implemented once.
-4. **Auditability** — algorithms, parameterization, failure behavior, and limitations are visible.
-5. **Evidence-led development** — regression tests and independent accuracy contracts accompany the numerical implementation.
-6. **Simple deployment** — no add-in, DLL, COM component, or external runtime is required.
-
-## Current assurance snapshot
-
-- Consolidated VBA regression harness: **743 assertions**
-- Discrete test procedures: **25**
-- Active external accuracy contracts: **116**
-- Current generated benchmark verdict: **all active contracts PASS**
-- Discrete Uniform: covered by VBA regression tests; external accuracy-grid coverage remains planned
-
-The hosted accuracy workflow checks committed benchmark observations. A numerical source change requires a fresh Excel observation export before the benchmark evidence can be considered bound to that change.
-
-## Start here
-
-- [Getting Started](Getting-Started)
-- [API Reference](API-Reference)
-- [Architecture](Architecture)
-- [Numerical Accuracy and Design](Numerical-Accuracy-and-Design)
-- [Testing and Regression Harness](Testing-and-Regression-Harness)
-- [Benchmarking and Accuracy Contracts](Benchmarking-and-Accuracy-Contracts)
-
-## Distribution documentation
-
-- [Normal and Lognormal Family](Normal-and-Lognormal-Family)
-- [Student t, Chi-square, and F Family](StudentT-ChiSquare-and-F-Family)
-- [Continuous Distributions](Continuous-Distributions)
-- [Discrete Distributions](Discrete-Distributions)
-
-## Engineering documentation
-
-- [Module Reference](Module-Reference)
-- [Special Functions and Numerical Kernels](Special-Functions-and-Numerical-Kernels)
-- [Error Handling and Diagnostics](Error-Handling-and-Diagnostics)
-- [Excel VBA CI](Excel-VBA-CI)
-- [Repository Structure](Repository-Structure)
-- [Troubleshooting](Troubleshooting)
-
-## Scope boundary
-
-This repository is intentionally restricted to univariate probability distributions and scalar numerical infrastructure.
-
-Matrices, vectors, decompositions, solvers, eigenvalue routines, and multivariate distributions are reserved for a separate future project using the `K_MAT_*` namespace. The probability repository will remain independently deployable and will not require that project.
-
-Directional future work inside this repository includes random variates and array/range wrappers, implemented as separate layers rather than mixed into the deterministic scalar distribution modules.
+</div>
 
 ---
 
-[Home](Home) · [Next: Getting Started](Getting-Started)
+## ✨ What this Wiki covers
+
+This Wiki is the **technical reference companion** to the repository.
+
+It documents:
+
+- the **public `K_STATS_*` worksheet and VBA API**;
+- the **internal module architecture**;
+- the **numerical methods** used in each family;
+- the **supported domains and failure contracts**;
+- the **regression harness and Excel CI workflow**;
+- the **external benchmark and accuracy-contract system**;
+- the **project boundaries**, roadmap, and contribution expectations.
+
+> [!IMPORTANT]
+> This is not a thin wrapper over Excel's statistical worksheet functions.
+>
+> The project implements its own reusable numerical stack: elementary safeguards, special functions, direct tails, inverse solvers, error classification, test coverage, and independent accuracy evidence.
+
+---
+
+## 🧭 Start here
+
+### 👋 New to the repository?
+
+1. Read **[Getting Started](Getting-Started)**
+2. Review **[Architecture](Architecture)**
+3. Browse **[API Reference](API-Reference)**
+4. Run **[Testing and Regression Harness](Testing-and-Regression-Harness)**
+
+### 🧠 Interested in the numerical internals?
+
+- **[Special Functions and Numerical Kernels](Special-Functions-and-Numerical-Kernels)**
+- **[Numerical Accuracy and Design](Numerical-Accuracy-and-Design)**
+- **[Benchmarking and Accuracy Contracts](Benchmarking-and-Accuracy-Contracts)**
+
+### 📦 Need family-specific documentation?
+
+- **[Normal and Lognormal Family](Normal-and-Lognormal-Family)**
+- **[Student t, Chi-square, and F Family](StudentT-ChiSquare-and-F-Family)**
+- **[Continuous Distributions](Continuous-Distributions)**
+- **[Discrete Distributions](Discrete-Distributions)**
+
+---
+
+## 🏗️ Library map
+
+```mermaid
+flowchart TD
+    classDef entry fill:#217346,color:#ffffff,stroke:#185c37,stroke-width:2px
+    classDef family fill:#eaf6ef,color:#172b1f,stroke:#217346,stroke-width:1.5px
+    classDef kernel fill:#f5efff,color:#2d1b4e,stroke:#6f42c1,stroke-width:1.5px
+    classDef core fill:#eef5ff,color:#102a43,stroke:#0969da,stroke-width:1.5px
+    classDef test fill:#fff4e5,color:#4b2e00,stroke:#d97706,stroke-width:1.5px
+    classDef assurance fill:#fff0f3,color:#4a1020,stroke:#c2185b,stroke-width:1.5px
+
+    WS[Excel worksheet formulas]:::entry
+    VBA[VBA analytical models]:::entry
+
+    NF[M_STATS_PROBDIST_NORMALFAMILY]:::family
+    TF[M_STATS_PROBDIST_TFAMILY]:::family
+    CT[M_STATS_PROBDIST_CONTINUOUS]:::family
+    DS[M_STATS_PROBDIST_DISCRETE]:::family
+
+    SF[M_STATS_PROBDIST_SPECIALFUNCS]:::kernel
+    CORE[M_STATS_PROBDIST_CORE]:::core
+    TEST[M_STATS_PROBDIST_TEST]:::test
+
+    CI[Windows + Excel regression workflow]:::assurance
+    BENCH[External benchmark and accuracy contracts]:::assurance
+
+    WS --> NF
+    WS --> TF
+    WS --> CT
+    WS --> DS
+
+    VBA --> NF
+    VBA --> TF
+    VBA --> CT
+    VBA --> DS
+
+    NF --> CORE
+    TF --> SF
+    TF --> CORE
+    CT --> SF
+    CT --> CORE
+    DS --> SF
+    DS --> CORE
+    SF --> CORE
+
+    TEST --> CORE
+    TEST --> SF
+    TEST --> NF
+    TEST --> TF
+    TEST --> CT
+    TEST --> DS
+
+    CI --> TEST
+    BENCH --> NF
+    BENCH --> TF
+    BENCH --> CT
+    BENCH --> DS
+    BENCH --> SF
+```
+
+---
+
+## 🌟 What makes the project distinctive
+
+| Capability | Typical VBA helper set | This project |
+|---|:---:|:---:|
+| Native probability kernels | Rare | ✅ |
+| Reusable incomplete-beta / incomplete-gamma | Rare | ✅ |
+| Direct survival functions | Rare | ✅ |
+| Direct inverse-survival functions | Rare | ✅ |
+| Safeguarded inverse solvers | Rare | ✅ |
+| Explicit supported-domain policy | Rare | ✅ |
+| Worksheet-safe error mapping | Varies | ✅ |
+| Diagnostic status text | Rare | ✅ |
+| Consolidated deterministic test harness | Rare | ✅ |
+| Excel-driven CI workflow | Rare | ✅ |
+| Independent benchmark and accuracy contracts | Rare | ✅ |
+| No dependency on WorksheetFunction runtime | Rare | ✅ |
+
+---
+
+## 📚 Wiki index
+
+| Page | Purpose |
+|---|---|
+| [Getting Started](Getting-Started) | Installation, import order, first calls |
+| [Architecture](Architecture) | Layering, module boundaries, design intent |
+| [Module Reference](Module-Reference) | Responsibilities of each source module |
+| [API Reference](API-Reference) | Public `K_STATS_*` catalogue |
+| [Normal and Lognormal Family](Normal-and-Lognormal-Family) | Gaussian-family API and methods |
+| [Student t, Chi-square, and F Family](StudentT-ChiSquare-and-F-Family) | Test-statistic distributions |
+| [Continuous Distributions](Continuous-Distributions) | Gamma, Beta, Exponential, Weibull, Uniform |
+| [Discrete Distributions](Discrete-Distributions) | Binomial, Poisson, Geometric, Negative Binomial, Hypergeometric, Discrete Uniform |
+| [Special Functions and Numerical Kernels](Special-Functions-and-Numerical-Kernels) | Internal mathematical engine |
+| [Numerical Accuracy and Design](Numerical-Accuracy-and-Design) | Stability strategies and design choices |
+| [Benchmarking and Accuracy Contracts](Benchmarking-and-Accuracy-Contracts) | External evidence and measured thresholds |
+| [Repository Structure](Repository-Structure) | Repository layout and artifact roles |
+| [Error Handling and Diagnostics](Error-Handling-and-Diagnostics) | `CVErr` policy and `Status` conventions |
+| [Testing and Regression Harness](Testing-and-Regression-Harness) | Manual and automated regression layers |
+| [Excel VBA CI](Excel-VBA-CI) | Self-hosted runner workflow |
+| [Troubleshooting](Troubleshooting) | Common issues and practical remedies |
+
+---
+
+## 🎯 Scope
+
+The project intentionally focuses on **univariate probability distributions and the scalar numerical kernels needed to support them**.
+
+Included:
+
+- continuous distributions;
+- discrete distributions;
+- direct tails and inverse functions;
+- reusable special functions;
+- deterministic testing and benchmark evidence.
+
+Explicitly out of scope for this repository:
+
+- multivariate distributions;
+- matrix and vector algebra;
+- decompositions and linear solvers;
+- covariance-matrix infrastructure;
+- general linear-algebra utilities.
+
+Those are a better fit for a separate future `K_MAT_*` project.
+
+---
+
+## 🚀 Next recommended pages
+
+- **First-time setup** → [Getting Started](Getting-Started)
+- **Public functions** → [API Reference](API-Reference)
+- **Numerical engine** → [Special Functions and Numerical Kernels](Special-Functions-and-Numerical-Kernels)
+- **Validation evidence** → [Benchmarking and Accuracy Contracts](Benchmarking-and-Accuracy-Contracts)

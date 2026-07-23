@@ -1,15 +1,32 @@
-# Testing and Regression Harness
+# 🧪 Testing and Regression Harness
 
-The authoritative regression module is:
+Module: `tests/M_STATS_PROBDIST_TEST.bas`
 
-```text
-tests/M_STATS_PROBDIST_TEST.bas
-```
+This page documents the in-VBA test framework.
 
-## Public entry points
+---
+
+## 🎯 Purpose
+
+The regression harness is the primary answer to the question:
+
+> “Can I change the code and know whether I broke something important?”
+
+It is deterministic, explicit, and intentionally broad.
+
+---
+
+## ▶️ Main entry points
+
+Run the full suite:
 
 ```vba
 Test_STATS_PROBDIST_RunAll
+```
+
+Run a specific layer:
+
+```vba
 Test_STATS_PROBDIST_RunCore
 Test_STATS_PROBDIST_RunNormalFamily
 Test_STATS_PROBDIST_RunTFamily
@@ -17,92 +34,97 @@ Test_STATS_PROBDIST_RunContinuous
 Test_STATS_PROBDIST_RunDiscrete
 ```
 
-## Suite order
+---
 
-`RunAll` executes in dependency order:
+## 🧱 Suite order
 
-1. Core and reusable special functions
-2. Normal and Lognormal
-3. Student t, Chi-square, and F
-4. Gamma, Beta, Exponential, Weibull, continuous Uniform
-5. Binomial, Poisson, Geometric, Negative Binomial, Hypergeometric, Discrete Uniform
+The full run executes in dependency order:
 
-## Current snapshot
+1. Core + special functions
+2. Normal / Lognormal family
+3. Student t / Chi-square / F family
+4. Continuous family
+5. Discrete family
 
-- Assertions: **743**
-- Discrete test procedures: **25**
-- Discrete Uniform public functions covered: **8**
-- Shared consolidated counters: one authoritative result
+This order is useful because it helps localize failures.
 
-These counts are a snapshot, not a compatibility promise.
+---
 
-## What is tested
+## ✅ What is tested
 
-- known values;
+The harness includes checks for:
+
 - exact constants;
+- known values;
 - support edges;
-- density and mass identities;
-- CDF/SF complements;
-- direct-tail behavior;
-- inverse-CDF minimality;
-- inverse round-trips;
-- cross-family identities;
-- moment formulas;
-- extreme parameters;
-- full finite-range Uniform cases;
-- valid underflow;
-- guarded overflow;
-- `#NUM!` versus `#VALUE!`;
-- `Status` clearing and population;
-- named historical regressions.
+- symmetry identities;
+- complement identities;
+- round-trips of inverse functions;
+- direct inverse-survival behavior where available;
+- moments;
+- underflow and overflow contracts;
+- invalid-domain handling;
+- `#NUM!` versus `#VALUE!` classification;
+- previously fixed regressions.
 
-## Assertion policy
+The discrete suite additionally covers:
 
-- exact equality for intentionally exact binary results;
-- absolute tolerance for order-one values and support boundaries;
-- relative tolerance for tails and values across many orders of magnitude;
-- explicit worksheet-error-code assertions;
-- no weakening of tolerances merely to make a failing implementation pass.
+- PMF and LogPMF consistency;
+- integer truncation policy;
+- inverse minimality;
+- finite-population feasibility in Hypergeometric;
+- signed-support and step-threshold behavior in Discrete Uniform.
 
-## Running the complete suite
+---
 
-```vba
-Test_STATS_PROBDIST_RunAll
-```
+## 🧭 Why the harness matters
 
-Expected final line:
+The test harness protects more than numerical outputs. It also protects:
+
+- API conventions;
+- edge behavior;
+- public failure semantics;
+- historical bug fixes.
+
+That is exactly what a serious regression layer should do.
+
+---
+
+## 📋 Interpreting outcomes
+
+A successful full run ends with:
 
 ```text
 RESULT: ALL TESTS PASSED
 ```
 
-Passing assertions are silent. Failures print detailed lines and contribute to the consolidated summary.
-
-## Adding a distribution test
-
-A new distribution should add:
-
-1. known-value PMF/PDF cases;
-2. CDF and survival values;
-3. complement identities;
-4. inverse minimality or round-trip tests;
-5. support-edge behavior;
-6. moments;
-7. invalid-domain checks;
-8. exact error-code checks;
-9. `Status` behavior;
-10. historical regressions for any corrected defect.
-
-The suite driver must call every new test procedure. An unregistered private test is dead code.
-
-## Test tier versus accuracy tier
-
-The VBA suite is a deterministic regression and public-contract harness. It does not replace the high-precision benchmark.
-
-- VBA tests answer: did current behavior regress?
-- Accuracy contracts answer: how close are committed observations to independent references?
-- Excel CI answers: does the current source compile and pass in desktop Excel?
+A failing run provides suite and test-case context so the broken behavior can be localized quickly.
 
 ---
 
-[Home](Home) · [Previous: Error Handling](Error-Handling-and-Diagnostics) · [Next: Excel VBA CI](Excel-VBA-CI)
+## 🛠️ Best practice when editing source
+
+Whenever source changes affect numerics or public wrappers:
+
+1. compile the VBA project;
+2. run the full regression suite;
+3. fix any behavioral regressions;
+4. only then consider the benchmark layer.
+
+The regression suite should remain the first gate, not the last.
+
+---
+
+## 🤝 Relationship to CI
+
+The Excel CI workflow automates this same harness through desktop Excel and COM.
+
+That means the manual and automated regression layers are aligned rather than independent reimplementations.
+
+---
+
+## 🔎 Related pages
+
+- [Excel VBA CI](Excel-VBA-CI)
+- [Benchmarking and Accuracy Contracts](Benchmarking-and-Accuracy-Contracts)
+- [Troubleshooting](Troubleshooting)

@@ -1,154 +1,251 @@
-# Architecture
+# 🏗️ Architecture
 
-The library uses a strict one-way dependency model. Numerical primitives and special functions are separated from worksheet-facing distribution modules, and the regression harness sits above the complete production stack.
+The repository is structured as a **layered numerical system**, not as an arbitrary collection of worksheet wrappers.
+
+---
+
+## 🎯 Design goals
+
+The architecture is designed to achieve the following simultaneously:
+
+- numerical transparency;
+- explicit and reusable kernels;
+- stable tail behavior;
+- clean public/private separation;
+- consistent error policy;
+- deterministic validation;
+- maintainable expansion of the public API.
+
+---
+
+## 🧱 Layer model
 
 ```mermaid
-flowchart TD
-    WS[Worksheet formulas]
-    VBA[VBA models]
-
-    NF[M_STATS_PROBDIST_NORMALFAMILY]
-    TF[M_STATS_PROBDIST_TFAMILY]
-    CT[M_STATS_PROBDIST_CONTINUOUS]
-    DS[M_STATS_PROBDIST_DISCRETE]
-
-    SF[M_STATS_PROBDIST_SPECIALFUNCS]
-    CORE[M_STATS_PROBDIST_CORE]
-    TEST[M_STATS_PROBDIST_TEST]
-
-    EXCELCI[Excel regression workflow]
-    GRID[Committed benchmark observations]
-    ACC[Hosted accuracy gate]
-
-    WS --> NF
-    WS --> TF
-    WS --> CT
-    WS --> DS
-
-    VBA --> NF
-    VBA --> TF
-    VBA --> CT
-    VBA --> DS
-
-    NF --> CORE
-    TF --> SF
-    TF --> CORE
-    CT --> SF
-    CT --> CORE
-    DS --> SF
-    DS --> CORE
-    SF --> CORE
-
-    TEST --> CORE
-    TEST --> SF
-    TEST --> NF
-    TEST --> TF
-    TEST --> CT
-    TEST --> DS
-
-    EXCELCI --> TEST
-    ACC --> GRID
+flowchart TB
+    A[Layer 1<br/>Core numerical infrastructure] --> B[Layer 2<br/>Special functions]
+    B --> C1[Layer 3A<br/>Normal family]
+    B --> C2[Layer 3B<br/>t / Chi-square / F family]
+    B --> C3[Layer 3C<br/>Continuous family]
+    B --> C4[Layer 3D<br/>Discrete family]
+    C1 --> D[Layer 4<br/>Regression harness]
+    C2 --> D
+    C3 --> D
+    C4 --> D
+    D --> E[Layer 5A<br/>Excel CI]
+    C1 --> F[Layer 5B<br/>External benchmark]
+    C2 --> F
+    C3 --> F
+    C4 --> F
 ```
 
-## Layer 1 — Core numerical infrastructure
+---
 
-`M_STATS_PROBDIST_CORE` owns:
+## 1️⃣ Layer 1 — Core numerical infrastructure
 
-- mathematical and floating-point constants;
-- finiteness and supported-magnitude predicates;
-- guarded addition, multiplication, division, standardization, and affine reconstruction;
-- `PROB_Log1p` and `PROB_Expm1`;
-- the raw inverse-normal seed;
-- diagnostic status writing.
+Module: `M_STATS_PROBDIST_CORE`
 
-It contains no distribution-specific policy.
+This is the foundation.
 
-## Layer 2 — Special functions
+It provides:
 
-`M_STATS_PROBDIST_SPECIALFUNCS` owns:
+- mathematical constants;
+- finite-value predicates;
+- supported-magnitude predicates;
+- guarded arithmetic (`TryAdd`, `TryMultiply`, `TryDivide`, etc.);
+- stable elementary helpers such as `PROB_Log1p` and `PROB_Expm1`;
+- the shared inverse-normal raw seed;
+- diagnostic-status helpers.
 
-- log-gamma and stable log-gamma differences;
+### Why this layer matters
+
+It gives every higher module a common contract for:
+
+- overflow detection;
+- underflow policy;
+- finiteness rules;
+- status reporting;
+- consistent edge handling.
+
+Without this layer, each family module would need to re-solve the same engineering problems independently.
+
+---
+
+## 2️⃣ Layer 2 — Special functions
+
+Module: `M_STATS_PROBDIST_SPECIALFUNCS`
+
+This layer contains the reusable mathematical kernels.
+
+Examples:
+
+- log-gamma;
+- stable half-step log-gamma differences;
 - log-beta;
-- Stirling error and log-combination;
-- regularized incomplete beta and inverse beta;
+- regularized incomplete beta;
+- inverse regularized incomplete beta;
 - regularized incomplete gamma `P` and `Q`;
 - inverse regularized incomplete gamma;
-- series and continued-fraction evaluators.
+- supporting approximations such as Stirling error.
 
-Every iterative kernel returns an explicit success/failure result. A partial sum is never returned as a converged answer.
+### Why this layer matters
 
-## Layer 3 — Distribution families
+Many apparently different probability distributions are built from the same deeper primitives.
 
-The worksheet-facing modules own parameterization, support behavior, validation, public error mapping, and the `K_STATS_*` API:
+Examples:
+
+- Student t, F, Beta, and Binomial all depend on incomplete-beta structures.
+- Gamma, Chi-square, Poisson, and Exponential depend on incomplete-gamma structures.
+
+This layer therefore prevents duplication and keeps numerical improvements reusable.
+
+---
+
+## 3️⃣ Layer 3 — Distribution families
+
+These are the public worksheet-facing modules:
 
 - `M_STATS_PROBDIST_NORMALFAMILY`
 - `M_STATS_PROBDIST_TFAMILY`
 - `M_STATS_PROBDIST_CONTINUOUS`
 - `M_STATS_PROBDIST_DISCRETE`
 
-Public wrappers call validated private scalar kernels. Distribution formulas are not duplicated in array or test code.
+They are responsible for:
 
-## Layer 4 — Regression harness
+- public parameter validation;
+- support-edge logic;
+- direct-tail construction;
+- inverse wrappers;
+- public naming and API consistency;
+- mapping numerical outcomes to worksheet-safe `CVErr` results.
 
-`M_STATS_PROBDIST_TEST` owns:
+### Separation by family
 
-- shared counters;
-- assertion helpers;
-- suite orchestration;
-- known-value tests;
-- complement and round-trip identities;
-- edge and error-contract checks;
-- the final green-or-red verdict.
+#### Normal family
+Handles:
 
-## Layer 5 — Assurance automation
+- Standard Normal;
+- Normal;
+- Lognormal.
 
-Two distinct workflows exist:
+#### t-family
+Handles:
 
-1. **Excel regression CI** executes the current VBA source on a self-hosted Windows/Excel runner.
-2. **Hosted accuracy gate** evaluates the committed observation grid against machine-readable contracts using Python.
+- Student t;
+- Chi-square;
+- F.
 
-The workflows answer different questions. A green Excel regression result confirms current-source behavior. A green hosted accuracy gate confirms that the committed evidence still meets its contracts.
+#### Continuous family
+Handles:
 
-## Visibility model
+- Gamma;
+- Beta;
+- Exponential;
+- Weibull;
+- Uniform.
 
-`M_STATS_PROBDIST_CORE` and `M_STATS_PROBDIST_SPECIALFUNCS` use:
+#### Discrete family
+Handles:
 
-```vba
-Option Private Module
-```
-
-Their `PROB_*` symbols are available to sibling VBA modules but hidden from worksheet users.
-
-## Dependency rules
-
-- Core must not depend on any distribution module.
-- Special functions may depend on Core.
-- Distribution modules may depend on Core and Special Functions.
-- Distribution modules must not depend on each other unless a reviewed architectural need is established.
-- Tests may depend on every production module.
-- CI and benchmark tooling must not become production dependencies.
-
-## Planned extension layers
-
-Future random generation should use:
-
-```text
-M_STATS_RNG_CORE
-M_STATS_PROBDIST_RANDOM
-```
-
-Future range and spill-array wrappers should use:
-
-```text
-M_STATS_PROBDIST_ARRAY
-```
-
-These layers should call the existing scalar kernels and must not duplicate formulas.
-
-## Explicitly separate project
-
-Matrix algebra, decompositions, solvers, eigenvalue methods, and multivariate distributions belong in a separate `K_MAT_*` project. This repository will remain a standalone univariate probability library.
+- Binomial;
+- Poisson;
+- Geometric;
+- Negative Binomial;
+- Hypergeometric;
+- Discrete Uniform.
 
 ---
 
-[Home](Home) · [Previous: Getting Started](Getting-Started) · [Next: Module Reference](Module-Reference)
+## 4️⃣ Layer 4 — Regression harness
+
+Module: `M_STATS_PROBDIST_TEST`
+
+This is the authoritative VBA validation layer.
+
+It covers:
+
+- known-value checks;
+- exact constants;
+- identity checks;
+- symmetry and complement tests;
+- inverse round-trips;
+- support boundaries;
+- error-code contracts;
+- named regressions for fixed defects.
+
+It is designed to answer a practical question:
+
+> “If I change the code, what behavior can I prove still works?”
+
+---
+
+## 5️⃣ Layer 5 — Assurance infrastructure
+
+There are two separate assurance channels beyond the VBA tests.
+
+### A. Excel CI
+
+A self-hosted Windows runner imports the modules into desktop Excel and runs the regression harness automatically.
+
+### B. External benchmark and accuracy contracts
+
+A separate benchmark system compares exported VBA results with independently generated high-precision references and evaluates them against regime-aware thresholds.
+
+---
+
+## 🧠 Public/private philosophy
+
+### Public surface
+
+The public surface is the `K_STATS_*` API.
+
+This surface is intended to be:
+
+- stable;
+- explicit;
+- documented;
+- worksheet-safe.
+
+### Internal helpers
+
+The `PROB_*` helpers are project-internal numerical infrastructure.
+
+They are intended to be:
+
+- reusable;
+- auditable;
+- isolated from worksheet exposure;
+- improvable without breaking the public API unnecessarily.
+
+---
+
+## 🛠️ Why the architecture is strong
+
+| Architectural trait | Benefit |
+|---|---|
+| Shared core layer | consistent arithmetic and diagnostic behavior |
+| Reusable special functions | less duplication, easier maintenance |
+| Family modules | clear ownership of parameterization and wrappers |
+| Separate tests | easier regression protection |
+| Separate benchmark pipeline | independent numerical evidence |
+| CI isolation | repeatability in a real Excel environment |
+
+---
+
+## 🚫 Explicit non-goals
+
+This repository does **not** try to become:
+
+- a full scientific-computing ecosystem;
+- a matrix-algebra package;
+- a multivariate statistics framework;
+- an arbitrary-precision engine.
+
+Those directions would change the architecture significantly and are intentionally kept outside the current scope.
+
+---
+
+## 🔎 See also
+
+- [Module Reference](Module-Reference)
+- [Special Functions and Numerical Kernels](Special-Functions-and-Numerical-Kernels)
+- [Numerical Accuracy and Design](Numerical-Accuracy-and-Design)

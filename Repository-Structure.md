@@ -1,87 +1,122 @@
-# Repository Structure
+# 📁 Repository Structure
+
+This page explains the role of the major repository directories and files.
+
+---
+
+## 🗂️ Top-level structure
 
 ```text
 VBA-PROBABILITY-DISTRIBUTIONS/
 ├─ .github/
-│  ├─ ISSUE_TEMPLATE/
-│  ├─ workflows/
-│  │  ├─ accuracy-gate.yml
-│  │  └─ excel-vba-regression.yml
-│  └─ PULL_REQUEST_TEMPLATE.md
 ├─ assets/
 ├─ benchmark/
-│  ├─ accuracy_contracts.csv
-│  ├─ accuracy_summary.md
-│  ├─ compute_errors.py
-│  ├─ environment.txt
-│  ├─ generate_reference_values.py
-│  ├─ M_STATS_PROBDIST_ACCURACYEXPORT.bas
-│  ├─ numerical_limitations.csv
-│  ├─ probability_accuracy_grid.csv
-│  └─ dedicated study directories/
 ├─ ci/
-│  └─ Run-ExcelVbaTests.ps1
 ├─ docs/
-│  ├─ EXCEL_VBA_CI.md
-│  └─ review and engineering notes/
 ├─ examples/
-│  └─ STATS-Distributions demo.xlsm
 ├─ src/
-│  ├─ M_STATS_PROBDIST_CORE.bas
-│  ├─ M_STATS_PROBDIST_SPECIALFUNCS.bas
-│  ├─ M_STATS_PROBDIST_NORMALFAMILY.bas
-│  ├─ M_STATS_PROBDIST_TFAMILY.bas
-│  ├─ M_STATS_PROBDIST_CONTINUOUS.bas
-│  └─ M_STATS_PROBDIST_DISCRETE.bas
 ├─ tests/
-│  └─ M_STATS_PROBDIST_TEST.bas
-├─ CODE_OF_CONDUCT.md
+├─ README.md
 ├─ CONTRIBUTING.md
 ├─ LICENSE
-├─ README.md
-└─ SECURITY.md
+├─ SECURITY.md
+└─ CODE_OF_CONDUCT.md
 ```
-
-## `src/`
-
-Contains only production VBA modules.
-
-No test module, benchmark exporter, or CI bridge should be imported as a production dependency.
-
-## `tests/`
-
-Contains the single consolidated deterministic regression harness.
-
-## `benchmark/`
-
-Contains high-precision reference generation, the committed observation grid, contract metadata, generated summaries, numerical limitations, and focused studies.
-
-Generated caches such as `__pycache__` are not authoritative project assets and should not be committed.
-
-## `ci/`
-
-Contains the PowerShell/COM runner that creates an isolated workbook, imports the current modules, executes the regression harness, and maps VBA assertion counters to process status.
-
-## `.github/workflows/`
-
-### `excel-vba-regression.yml`
-
-Runs on a configured self-hosted Windows/Excel runner.
-
-### `accuracy-gate.yml`
-
-Runs the strict Python contract evaluator on a GitHub-hosted runner.
-
-## `docs/`
-
-Contains CI operating instructions, independent reviews, design notes, and other repository-managed documentation.
-
-## Wiki
-
-GitHub Wiki pages are stored in GitHub's separate Wiki Git repository, not in the main source tree.
-
-The documentation package accompanying this update provides replacement Markdown files using the established page slugs.
 
 ---
 
-[Home](Home) · [Previous: Benchmarking](Benchmarking-and-Accuracy-Contracts) · [Next: Error Handling](Error-Handling-and-Diagnostics)
+## `src/`
+
+This is the production source area.
+
+Contains:
+
+- `M_STATS_PROBDIST_CORE.bas`
+- `M_STATS_PROBDIST_SPECIALFUNCS.bas`
+- `M_STATS_PROBDIST_NORMALFAMILY.bas`
+- `M_STATS_PROBDIST_TFAMILY.bas`
+- `M_STATS_PROBDIST_CONTINUOUS.bas`
+- `M_STATS_PROBDIST_DISCRETE.bas`
+
+---
+
+## `tests/`
+
+Contains the deterministic regression harness:
+
+- `M_STATS_PROBDIST_TEST.bas`
+
+This is the authoritative in-VBA validation surface.
+
+---
+
+## `benchmark/`
+
+Contains the external evidence system.
+
+Typical contents include:
+
+- contract definitions;
+- benchmark grids;
+- reference-generation scripts;
+- analyzers;
+- numerical studies;
+- generated summaries;
+- export support modules.
+
+---
+
+## `.github/workflows/`
+
+Contains automation definitions.
+
+Typical workflow roles:
+
+- Excel regression through a self-hosted runner;
+- hosted accuracy-gate checks for committed benchmark artifacts.
+
+---
+
+## `ci/`
+
+Contains the PowerShell support used to drive Excel through COM during the regression workflow.
+
+---
+
+## `examples/`
+
+Contains the demo workbook and example materials.
+
+---
+
+## `assets/`
+
+Contains repository graphics such as banners and social images.
+
+---
+
+## `docs/`
+
+Contains supporting technical documentation such as the CI guide.
+
+---
+
+## 🎯 Why the structure is useful
+
+The layout separates:
+
+- production code;
+- VBA regression tests;
+- benchmark evidence;
+- CI support;
+- user-facing documentation.
+
+That makes the repository easier to understand and easier to evolve without mixing unrelated concerns.
+
+---
+
+## 🔎 Related pages
+
+- [Architecture](Architecture)
+- [Module Reference](Module-Reference)
+- [Testing and Regression Harness](Testing-and-Regression-Harness)

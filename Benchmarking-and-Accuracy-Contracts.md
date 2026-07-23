@@ -1,128 +1,162 @@
-# Benchmarking and Accuracy Contracts
+# 📈 Benchmarking and Accuracy Contracts
 
-The external benchmark provides independently generated reference values and machine-readable numerical contracts.
-
-## Three-phase workflow
-
-### Phase 1 — Reference generation
-
-Python and high-precision arithmetic generate:
-
-- input arguments;
-- high-precision reference values;
-- regime labels;
-- contract metadata.
-
-Primary file:
-
-```text
-benchmark/generate_reference_values.py
-```
-
-### Phase 2 — VBA observation export
-
-Excel executes the library and writes observed Double values through:
-
-```text
-benchmark/M_STATS_PROBDIST_ACCURACYEXPORT.bas
-```
-
-Observations use a two-part `hi;lo` decimal representation so the complete binary64 value can be reconstructed without reducing it to a single 15-digit text literal.
-
-### Phase 3 — Error analysis
-
-```text
-benchmark/compute_errors.py
-```
-
-- joins observations to contracts;
-- calculates Decimal errors;
-- evaluates regime-specific thresholds;
-- writes `benchmark/accuracy_summary.md`;
-- returns a non-zero process status for failed or unevaluated active contracts.
-
-## Main files
-
-| File | Role |
-|---|---|
-| `accuracy_contracts.csv` | Authoritative machine-readable contract registry |
-| `probability_accuracy_grid.csv` | Inputs, references, regimes, and VBA observations |
-| `M_STATS_PROBDIST_ACCURACYEXPORT.bas` | Excel observation exporter |
-| `compute_errors.py` | Strict contract evaluator |
-| `accuracy_summary.md` | Generated verdict table |
-| `numerical_limitations.csv` | Registered numerical boundaries |
-| `environment.txt` | Reference environment record |
-
-## Current status
-
-At the current documentation snapshot:
-
-- active contracts: **116**;
-- FAIL: **0**;
-- KNOWN LIMITATION: **0**;
-- CHARACTERIZATION ONLY: **0**;
-- PENDING: **0**.
-
-The grid currently covers the established continuous families and five discrete families:
-
-- Binomial;
-- Poisson;
-- Geometric;
-- Negative Binomial;
-- Hypergeometric.
-
-Discrete Uniform is regression-tested in VBA but is not yet represented in the main external grid.
-
-## Strict completeness policy
-
-An active contract must have all matched grid rows observed. A partially populated active contract is reported as pending and blocks the strict gate.
-
-An unavailable reference helper also blocks active contracts that depend on it.
-
-## Evidence boundary
-
-The hosted accuracy workflow runs on a GitHub-hosted Linux runner and checks the committed grid. It does not run Excel.
-
-Consequently:
-
-- a source change may leave old committed observations untouched;
-- a green hosted gate alone does not prove that current VBA source generated those observations;
-- numerical source changes require a new Excel export;
-- release evidence should record the source SHA and the observation-generation context.
-
-A future hardening step is to bind observation manifests explicitly to source revision and module hashes.
-
-## Dedicated studies
-
-The benchmark tree also contains focused numerical studies for difficult regimes, including:
-
-- unbalanced Beta and F behavior;
-- F envelope characterization;
-- log-beta switching and seams;
-- independent holdout grids.
-
-Dedicated studies support design decisions but do not automatically become active main-grid contracts. Their role and provenance must be stated explicitly.
-
-## Regenerating the benchmark
-
-```text
-python benchmark/generate_reference_values.py
-```
-
-Open Excel, import the current production modules and exporter, then run:
-
-```vba
-Export_Accuracy_Observations
-```
-
-Finally:
-
-```text
-python benchmark/compute_errors.py
-```
-
-Review the generated summary, changed grid, environment record, and source revision together.
+This page describes the repository’s external numerical-evidence layer.
 
 ---
 
-[Home](Home) · [Previous: Numerical Accuracy and Design](Numerical-Accuracy-and-Design) · [Next: Repository Structure](Repository-Structure)
+## 🎯 Purpose
+
+The VBA regression harness protects behavior.
+
+The benchmark system answers a different question:
+
+> “How accurate is the current implementation against independently generated references, in explicitly defined regimes?”
+
+Both layers are necessary.
+
+---
+
+## 🧱 Main benchmark artifacts
+
+Located under `benchmark/`:
+
+- `accuracy_contracts.csv`
+- `probability_accuracy_grid.csv`
+- `compute_errors.py`
+- `accuracy_summary.md`
+- `numerical_limitations.csv`
+- specialized study folders such as:
+  - `logbeta_study/`
+  - `delta_seam_study/`
+  - `beta_f_unbalanced/`
+  - `f_envelope/`
+  - `holdout/`
+
+---
+
+## 🧠 Core ideas
+
+### 1. Regime-aware contracts
+
+Each contract defines:
+
+- the function or kernel;
+- the numerical regime;
+- the measured quantity;
+- the error metric;
+- the threshold;
+- the expected evaluator.
+
+### 2. Independent references
+
+References are generated independently from the VBA implementation.
+
+### 3. Measured verdicts
+
+The benchmark does not merely print raw differences. It computes a verdict against the stated contract.
+
+### 4. Specialized studies
+
+When a numerical issue deserves deeper investigation, it is studied separately rather than being buried in a broad catch-all table.
+
+---
+
+## ✅ Typical verdict categories
+
+| Verdict | Meaning |
+|---|---|
+| `PASS` | measured error is within the stated threshold |
+| `FAIL` | measured error exceeds the threshold |
+| `KNOWN LIMITATION` | a documented limitation is being carried explicitly |
+| `CHARACTERIZATION ONLY` | behavior is measured but not currently used as a pass/fail release claim |
+| `PENDING` | a contract exists but the required observation/evaluator set is incomplete |
+
+---
+
+## 🛡️ Strict gate philosophy
+
+The benchmark gate is intentionally strict.
+
+It does **not** treat a partially populated contract as a valid pass.
+
+If required observations are missing, or a required evaluator is unavailable, the contract should not quietly pass on a subset. That prevents false confidence.
+
+---
+
+## 🧪 Why family-specific regimes matter
+
+A few examples:
+
+- balanced and unbalanced Beta behavior are different enough to justify separate contracts;
+- direct tail accuracy is not meaningfully summarized by the same metric as a central probability;
+- inverse functions should often be measured by both quantile error and reconstructed tail residual;
+- discrete inverses may be best described in exact-step terms rather than floating relative error.
+
+---
+
+## 📂 Specialized numerical studies
+
+### `logbeta_study/`
+Used to investigate stable `LogBeta` behavior and seam decisions.
+
+### `delta_seam_study/`
+Used to study log-gamma-difference seam behavior and support a measured design decision.
+
+### `beta_f_unbalanced/`
+Used to characterize the effect of unbalanced Beta normalization and its downstream impact.
+
+### `f_envelope/`
+Used to understand F-family envelope behavior in sensitive regimes.
+
+### `holdout/`
+Used to check whether the claimed behavior generalizes beyond the main contract points.
+
+---
+
+## 🔄 Relationship to Excel CI
+
+The hosted accuracy gate and the Excel regression workflow are related but distinct.
+
+### Excel CI
+
+- executes VBA code through desktop Excel;
+- validates the regression harness on current imported modules.
+
+### Accuracy gate
+
+- evaluates committed benchmark observations and contract definitions;
+- does not itself run desktop Excel;
+- requires fresh exports when numerical source changes affect measured functions.
+
+This distinction is important.
+
+---
+
+## 📉 What this system prevents
+
+The benchmark layer is designed to prevent several common documentation failures:
+
+- claiming one tolerance for every regime;
+- hiding known limitations inside a single blended “worst error” number;
+- silently accepting partial evidence;
+- confusing behavior tests with accuracy evidence;
+- treating source-code changes as benchmark evidence without regenerating observations.
+
+---
+
+## 🧭 How to work with the benchmark system
+
+1. modify source only with a clear numerical reason;
+2. run the VBA regression suite;
+3. regenerate any affected benchmark exports;
+4. recompute benchmark errors;
+5. inspect `accuracy_summary.md`;
+6. update documentation if the validated contract has changed.
+
+---
+
+## 🔎 Related pages
+
+- [Testing and Regression Harness](Testing-and-Regression-Harness)
+- [Excel VBA CI](Excel-VBA-CI)
+- [Numerical Accuracy and Design](Numerical-Accuracy-and-Design)

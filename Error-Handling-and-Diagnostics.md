@@ -1,33 +1,56 @@
-# Error Handling and Diagnostics
+# 🛡️ Error Handling and Diagnostics
 
-## Public return contract
+This page documents the public numerical-failure contract.
 
-Most worksheet-facing functions return `Variant`.
+---
 
-| Outcome | Return |
-|---|---|
-| Valid calculation | `Double` |
-| Invalid domain | `CVErr(xlErrNum)` |
-| Unsupported magnitude | `CVErr(xlErrNum)` |
-| Predictable overflow | `CVErr(xlErrNum)` |
-| Density pole | `CVErr(xlErrNum)` |
-| Non-convergence | `CVErr(xlErrNum)` |
-| Unexpected runtime failure | `CVErr(xlErrValue)` |
-| Valid floating-point underflow | `0` |
+## 🎯 Principle
 
-## Why `#NUM!` and `#VALUE!` are different
+Probability software should not hide every bad outcome behind the same generic error.
 
-`#NUM!` means the request or numerical result is outside the documented mathematical or implementation contract.
+This repository therefore uses a deliberate worksheet-facing error policy.
 
-`#VALUE!` means an unexpected runtime path occurred. It should be treated as a defect or integration problem rather than an ordinary invalid parameter.
+---
 
-## Optional `Status`
+## 📦 Public return model
 
-Most public functions accept:
+Most worksheet-facing functions return `Variant` so they can return either:
+
+- a valid `Double`, or
+- a worksheet error such as `CVErr(xlErrNum)` or `CVErr(xlErrValue)`.
+
+---
+
+## ✅ Normal successful outcomes
+
+A successful calculation returns a finite `Double`.
+
+Valid underflow to zero is also treated as a legitimate numerical result when appropriate.
+
+---
+
+## ❌ Public failure classes
+
+| Situation | Public result | Meaning |
+|---|---|---|
+| invalid mathematical domain | `#NUM!` | request violates the function’s documented domain |
+| unsupported magnitude / supported-domain breach | `#NUM!` | mathematically valid request outside the tested implementation range |
+| predictable numerical overflow | `#NUM!` | result or required intermediate cannot be represented safely |
+| non-representable density pole | `#NUM!` | density diverges at a support boundary |
+| iteration / convergence failure | `#NUM!` | solver or kernel did not establish a reliable result |
+| unexpected runtime failure | `#VALUE!` | unanticipated execution-path failure |
+
+---
+
+## 💬 Diagnostic `Status`
+
+Many public functions support:
 
 ```vba
 Optional ByRef Status As String = ""
 ```
+
+This allows the function to preserve a standard worksheet result while also reporting a readable internal explanation to VBA callers.
 
 Example:
 
@@ -35,65 +58,56 @@ Example:
 Dim Result As Variant
 Dim Status As String
 
-Result = K_STATS_DiscreteUniform_PMF(2#, 5#, -5#, Status)
+Result = K_STATS_Poisson_Cumulative(12#, 8.5, Status)
 
 If IsError(Result) Then
     Debug.Print Status
 End If
 ```
 
-The function returns `#NUM!`, while `Status` explains that the lower bound exceeds the upper bound after truncation.
+---
 
-`Status` is cleared on success.
+## 🎯 Why this matters
 
-## Worksheet use
+This design gives users three important benefits:
 
-A worksheet formula normally uses only the returned value:
-
-```excel
-=K_STATS_Beta_Cumulative(A2,B2,C2)
-```
-
-The optional diagnostic is primarily for VBA callers and test code.
-
-## No modal UI
-
-Production numerical functions do not call `MsgBox`.
-
-Modal UI is inappropriate for:
-
-- worksheet recalculation;
-- large filled ranges;
-- automated tests;
-- CI execution;
-- numerical loops.
-
-## Underflow is not automatically an error
-
-A far-tail mass may be positive mathematically but below the smallest representable Double. Returning zero is then the correct floating-point result.
-
-Use LogPMF for discrete cases where the ordinary PMF underflows but the logarithm remains informative.
-
-## Common `#NUM!` causes
-
-- probability not strictly inside `(0,1)` for an inverse;
-- non-positive scale or shape;
-- reversed support bounds;
-- count outside a family-specific domain;
-- F degrees of freedom beyond the measured envelope;
-- density requested at an unbounded support pole;
-- result would overflow Double;
-- iterative kernel did not converge.
-
-## Common `#VALUE!` causes
-
-- unexpected runtime error;
-- duplicate or inconsistent modules causing an unanticipated call path;
-- corrupted imported code;
-- a defect not covered by the predictable numerical contract.
-
-A reproducible `#VALUE!` from valid documented input should be reported as a bug.
+1. worksheet formulas behave like normal spreadsheet functions;
+2. VBA callers can diagnose problems precisely;
+3. numerical limitations are made visible rather than silently producing misleading numbers.
 
 ---
 
-[Home](Home) · [Previous: Repository Structure](Repository-Structure) · [Next: Testing](Testing-and-Regression-Harness)
+## 🧠 Underflow policy
+
+Not every tiny result is an error.
+
+If a mathematically valid quantity underflows to zero as a legitimate floating-point limit, the public result is zero.
+
+That differs from cases where an algorithm fails to compute a valid result.
+
+---
+
+## 🧪 Error policy as a test target
+
+The regression harness explicitly tests public error behavior.
+
+This is important because error classification is part of the project’s public contract, not merely an implementation side effect.
+
+---
+
+## 🚫 What the library avoids
+
+The numerical UDFs are designed to avoid:
+
+- modal UI prompts;
+- hidden `MsgBox` interactions;
+- silent clipping of invalid parameters;
+- arbitrary output on non-convergent paths.
+
+---
+
+## 🔎 Related pages
+
+- [Testing and Regression Harness](Testing-and-Regression-Harness)
+- [Numerical Accuracy and Design](Numerical-Accuracy-and-Design)
+- [Troubleshooting](Troubleshooting)

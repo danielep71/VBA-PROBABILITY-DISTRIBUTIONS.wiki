@@ -1,135 +1,153 @@
-# Normal and Lognormal Family
+# 🔔 Normal and Lognormal Family
 
-Implemented in:
+This module provides the public API for the Standard Normal, Normal, and Lognormal families.
 
-```text
-src/M_STATS_PROBDIST_NORMALFAMILY.bas
-```
-
-## Standard Normal
-
-The Standard Normal surface provides:
-
-- density;
-- CDF;
-- direct survival;
-- inverse CDF;
-- direct inverse survival;
-- stable interval probability;
-- a fast raw inverse helper.
-
-### Direct tails
-
-For large positive `Z`, do not calculate:
-
-```text
-1 - K_STATS_NormalStandard_Cumulative(Z)
-```
-
-Use:
-
-```excel
-=K_STATS_NormalStandard_Survival(Z)
-```
-
-For a small exceedance probability `q`, do not form `1 - q` before inversion. Use:
-
-```excel
-=K_STATS_NormalStandard_InverseSurvival(q)
-```
-
-### Interval probability
-
-```excel
-=K_STATS_NormalStandard_IntervalProbability(LowerZ,UpperZ)
-```
-
-The implementation chooses a stable arrangement based on the positions of the two bounds, avoiding cancellation when both lie in the same tail.
-
-## General Normal
-
-Parameterization:
-
-```text
-X ~ Normal(Mean, StdDev)
-StdDev > 0
-```
-
-Available operations:
-
-- density;
-- CDF;
-- direct survival;
-- inverse CDF;
-- direct inverse survival;
-- Z-score;
-- stable interval probability.
-
-All standardization and reconstruction arithmetic uses guarded helpers so predictable overflow is returned as `#NUM!`.
-
-## Lognormal
-
-Parameterization:
-
-```text
-Log(X) ~ Normal(MeanLog, StdDevLog)
-StdDevLog > 0
-```
-
-`MeanLog` and `StdDevLog` are not the arithmetic mean and standard deviation of `X`.
-
-Available operations:
-
-- density;
-- CDF;
-- direct survival;
-- inverse CDF;
-- direct inverse survival;
-- arithmetic mean;
-- arithmetic variance;
-- arithmetic standard deviation;
-- conversion from arithmetic mean and standard deviation.
-
-### Parameter conversion
-
-```excel
-=K_STATS_Lognormal_ParametersFromMeanStdDev(ArithmeticMean,ArithmeticStdDev)
-```
-
-This returns a `1 x 2` spill array:
-
-```text
-[ MeanLog | StdDevLog ]
-```
-
-A zero arithmetic standard deviation is accepted by the conversion routine and returns a degenerate log-space pair. Distribution evaluation routines still require `StdDevLog > 0`.
-
-## Numerical design
-
-- Standard Normal CDF and survival use tail-aware rational/continued-fraction arrangements.
-- The inverse uses an Acklam seed with guarded refinement.
-- Tail underflow returns zero only where the true probability is below Double representation.
-- Lognormal moments are reconstructed in log space.
-- Tiny variance expressions use `Expm1` and `Log1p`.
-- Predictable exponential overflow returns `#NUM!`.
-- Valid exponential underflow returns zero.
-
-## Examples
-
-```excel
-=K_STATS_NormalStandard_Density(0)
-=K_STATS_Normal_InverseCumulative(0.99,100,15)
-=K_STATS_Normal_IntervalProbability(90,110,100,15)
-=K_STATS_Lognormal_Survival(10,1.2,0.5)
-=K_STATS_Lognormal_Mean(1.2,0.5)
-```
-
-## Validation notes
-
-- General Normal arguments are subject to the documented supported-magnitude policy.
-- Lognormal evaluation requires `X > 0` for density interior calculations; support edges are handled explicitly.
-- Every accuracy statement applies only to its tested regime and benchmark contract.
+Module: `M_STATS_PROBDIST_NORMALFAMILY`
 
 ---
 
-[Home](Home) · [Previous: API Reference](API-Reference) · [Next: Student t, Chi-square, and F](StudentT-ChiSquare-and-F-Family)
+## 🌟 Why this family matters
+
+The Gaussian family is central to:
+
+- finance and risk analytics;
+- z-score standardization;
+- simulation and inverse-transform methods;
+- hypothesis testing;
+- teaching numerical stability;
+- modeling lognormal quantities such as positive prices or severities.
+
+It is also where the numerical importance of **direct tails** is easiest to demonstrate.
+
+---
+
+## 📘 Public functions
+
+### Standard Normal
+
+| Function | Purpose |
+|---|---|
+| `K_STATS_NormalStandard_Density(z)` | standard normal PDF |
+| `K_STATS_NormalStandard_Cumulative(z)` | standard normal CDF |
+| `K_STATS_NormalStandard_Survival(z)` | direct upper-tail probability |
+| `K_STATS_NormalStandard_InverseCumulative(p)` | standard normal quantile |
+| `K_STATS_NormalStandard_InverseSurvival(q)` | direct upper-tail quantile |
+| `K_STATS_NormalStandard_IntervalProbability(a,b)` | stable `P(a ≤ Z ≤ b)` |
+| `K_STATS_NormalStandard_InverseCumulativeFast(p)` | fast lower-accuracy inverse helper |
+
+### General Normal
+
+| Function | Purpose |
+|---|---|
+| `K_STATS_Normal_Density(x, Mean, StdDev)` | Normal PDF |
+| `K_STATS_Normal_Cumulative(x, Mean, StdDev)` | Normal CDF |
+| `K_STATS_Normal_Survival(x, Mean, StdDev)` | direct upper-tail probability |
+| `K_STATS_Normal_InverseCumulative(p, Mean, StdDev)` | Normal quantile |
+| `K_STATS_Normal_InverseSurvival(q, Mean, StdDev)` | direct upper-tail quantile |
+| `K_STATS_Normal_IntervalProbability(a,b,Mean,StdDev)` | stable interval probability |
+| `K_STATS_Normal_ZScore(x, Mean, StdDev)` | standardized z-score |
+
+### Lognormal
+
+| Function | Purpose |
+|---|---|
+| `K_STATS_Lognormal_Density(x, MeanLog, StdDevLog)` | Lognormal PDF |
+| `K_STATS_Lognormal_Cumulative(x, MeanLog, StdDevLog)` | Lognormal CDF |
+| `K_STATS_Lognormal_Survival(x, MeanLog, StdDevLog)` | direct upper-tail probability |
+| `K_STATS_Lognormal_InverseCumulative(p, MeanLog, StdDevLog)` | Lognormal quantile |
+| `K_STATS_Lognormal_InverseSurvival(q, MeanLog, StdDevLog)` | direct upper-tail quantile |
+| `K_STATS_Lognormal_Mean(MeanLog, StdDevLog)` | arithmetic mean |
+| `K_STATS_Lognormal_Variance(MeanLog, StdDevLog)` | variance |
+| `K_STATS_Lognormal_StdDev(MeanLog, StdDevLog)` | standard deviation |
+| `K_STATS_Lognormal_ParametersFromMeanStdDev(Mean, StdDev, ...)` | recover log-space parameters |
+
+---
+
+## 🧠 Numerical methods
+
+### Standard Normal CDF
+
+Implemented through a stable approximation strategy with explicit tail orientation. The implementation avoids naïve use of a central formula everywhere.
+
+### Standard Normal survival
+
+Implemented directly, not as:
+
+```text
+1 - Φ(z)
+```
+
+This prevents catastrophic cancellation in far-right tails.
+
+### Standard Normal inverse
+
+Uses an Acklam-style seed with controlled refinement.
+
+### Interval probabilities
+
+The public interval helpers avoid unstable direct subtraction when there is a better branch.
+
+### Lognormal stability
+
+Lognormal formulas use stable `Log1p` / `Expm1`-aware paths where relevant so that arithmetic transformations do not lose precision unnecessarily.
+
+---
+
+## 🎯 Why direct survival and inverse survival matter
+
+### Forward direction
+
+The identity:
+
+```text
+Survival(z) = 1 - CDF(z)
+```
+
+is mathematically true but can be numerically disastrous when the CDF rounds to one.
+
+### Reverse direction
+
+The identity:
+
+```text
+InverseSurvival(q) = InverseCDF(1 - q)
+```
+
+can fail when `q` is so small that `1 - q` rounds to exactly `1`.
+
+This family therefore exposes **both** direct survival and direct inverse-survival functions.
+
+---
+
+## 📐 Parameterization
+
+### Normal
+
+- `Mean` is the location parameter.
+- `StdDev` is the standard deviation and must be strictly positive.
+
+### Lognormal
+
+- `MeanLog` and `StdDevLog` refer to the Normal distribution of `Log(X)`.
+- They are **not** the arithmetic mean and standard deviation of `X`.
+
+This distinction is crucial in practical work.
+
+---
+
+## 🧪 Typical use cases
+
+- value-at-risk approximations;
+- z-score transformations;
+- simulation via inverse CDF;
+- Black-style pedagogical examples;
+- tail-threshold calculations;
+- teaching the numerical difference between CDF subtraction and direct survival.
+
+---
+
+## 🔎 Related pages
+
+- [Numerical Accuracy and Design](Numerical-Accuracy-and-Design)
+- [Benchmarking and Accuracy Contracts](Benchmarking-and-Accuracy-Contracts)
+- [API Reference](API-Reference)
