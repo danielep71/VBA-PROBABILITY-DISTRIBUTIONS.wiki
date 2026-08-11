@@ -23,16 +23,16 @@ The architecture is designed to achieve the following simultaneously:
 ```mermaid
 flowchart TB
     A[Layer 1<br/>Core numerical infrastructure] --> B[Layer 2<br/>Special functions]
-    B --> C1[Layer 3A<br/>Normal family]
-    B --> C2[Layer 3B<br/>t / Chi-square / F family]
-    B --> C3[Layer 3C<br/>Continuous family]
-    B --> C4[Layer 3D<br/>Discrete family]
-    C1 --> D[Layer 4<br/>Regression harness]
+    B --> C1[Layer 3A<br/> Normal family]
+    B --> C2[Layer 3B<br/> t / Chi-square / F family]
+    B --> C3[Layer 3C<br/> Continuous family]
+    B --> C4[Layer 3D<br/> Discrete family]
+    C1 --> D[Layer 4<br/> Regression harness]
     C2 --> D
     C3 --> D
     C4 --> D
-    D --> E[Layer 5A<br/>Excel CI]
-    C1 --> F[Layer 5B<br/>External benchmark]
+    D --> E[Layer 5A<br/> Excel CI]
+    C1 --> F[Layer 5B<br/> External benchmark]
     C2 --> F
     C3 --> F
     C4 --> F
