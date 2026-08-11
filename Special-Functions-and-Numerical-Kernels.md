@@ -140,3 +140,15 @@ That is a more trustworthy engineering standard for spreadsheet-hosted numerics.
 - [Numerical Accuracy and Design](Numerical-Accuracy-and-Design)
 - [Benchmarking and Accuracy Contracts](Benchmarking-and-Accuracy-Contracts)
 - [Architecture](Architecture)
+
+---
+
+## 🔗 Why these kernels are shared
+
+The Loader deviance and Stirling-error helpers are not merely convenient: they
+are the single source of truth that four densities and both incomplete functions
+reuse. That arrangement is what allowed two P1 cancellation defects to be closed
+by changing a primitive rather than patching six public functions independently.
+
+See [🩺 Numerical Defects and Remediations](Numerical-Defects-and-Remediations)
+for the measurements and the reasoning.

@@ -17,7 +17,14 @@
 
 - [🧠 Special Functions and Numerical Kernels](Special-Functions-and-Numerical-Kernels)
 - [📏 Numerical Accuracy and Design](Numerical-Accuracy-and-Design)
+- [🚧 Accuracy Envelopes and Validated Domains](Accuracy-Envelopes-and-Validated-Domains)
+- [🩺 Numerical Defects and Remediations](Numerical-Defects-and-Remediations)
+
+### Evidence and assurance
+
 - [📈 Benchmarking and Accuracy Contracts](Benchmarking-and-Accuracy-Contracts)
+- [🔍 Evidence and Provenance](Evidence-and-Provenance)
+- [🆚 Excel Comparison](Excel-Comparison)
 
 ### Engineering and operations
 

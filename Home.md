@@ -11,6 +11,25 @@
 [![Tail API](https://img.shields.io/badge/Tail_API-Direct_Survival-c2185b?style=for-the-badge)](https://github.com/danielep71/VBA-PROBABILITY-DISTRIBUTIONS/wiki/Numerical-Accuracy-and-Design)
 [![Excel CI](https://img.shields.io/badge/Excel_Regression-CI_Workflow_Included-d97706?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/danielep71/VBA-PROBABILITY-DISTRIBUTIONS/wiki/Excel-VBA-CI)
 [![Accuracy Gate](https://img.shields.io/badge/Accuracy-Regime_Aware-6f42c1?style=for-the-badge)](https://github.com/danielep71/VBA-PROBABILITY-DISTRIBUTIONS/wiki/Benchmarking-and-Accuracy-Contracts)
+[![Contracts](https://img.shields.io/badge/Accuracy_Contracts-161_Measured-0f766e?style=for-the-badge)](https://github.com/danielep71/VBA-PROBABILITY-DISTRIBUTIONS/wiki/Evidence-and-Provenance)
+[![Holdout](https://img.shields.io/badge/Holdout-80_Validated-4c1d95?style=for-the-badge)](https://github.com/danielep71/VBA-PROBABILITY-DISTRIBUTIONS/wiki/Evidence-and-Provenance)
+
+</div>
+
+---
+
+<div align="center">
+
+### 📐 Assurance at a glance
+
+| | |
+|---:|:---|
+| **112** | worksheet-facing `K_STATS_` functions across **17** distribution surfaces |
+| **835** | deterministic VBA assertions, executed in Excel on every push |
+| **161** | active accuracy contracts against 50-digit references |
+| **80** | of those additionally validated on an **independent holdout** |
+| **1 905** | observation rows bound to source by SHA-256 |
+| **0** | failing contracts, pending contracts, or known silent-wrong paths |
 
 </div>
 
@@ -48,9 +67,16 @@ It documents:
 
 ### 🧠 Interested in the numerical internals?
 
-- **[Special Functions and Numerical Kernels](Special-Functions-and-Numerical-Kernels)**
-- **[Numerical Accuracy and Design](Numerical-Accuracy-and-Design)**
-- **[Benchmarking and Accuracy Contracts](Benchmarking-and-Accuracy-Contracts)**
+- **[Special Functions and Numerical Kernels](Special-Functions-and-Numerical-Kernels)** — the shared kernels every family reuses
+- **[Numerical Accuracy and Design](Numerical-Accuracy-and-Design)** — why the algorithms are arranged the way they are
+- **[Accuracy Envelopes and Validated Domains](Accuracy-Envelopes-and-Validated-Domains)** — where each function is *proven* accurate, and what happens beyond
+- **[Numerical Defects and Remediations](Numerical-Defects-and-Remediations)** — what independent review found, and how it was fixed
+
+### 🔍 Assessing whether to trust the library?
+
+- **[Evidence and Provenance](Evidence-and-Provenance)** — how a measurement becomes a contract, and how it stays honest
+- **[Benchmarking and Accuracy Contracts](Benchmarking-and-Accuracy-Contracts)** — contract structure, metrics and regimes
+- **[Excel Comparison](Excel-Comparison)** — measured head-to-head against Excel's native functions
 
 ### 📦 Need family-specific documentation?
 

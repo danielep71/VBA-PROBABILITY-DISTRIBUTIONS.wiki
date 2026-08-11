@@ -160,3 +160,16 @@ The benchmark layer is designed to prevent several common documentation failures
 - [Testing and Regression Harness](Testing-and-Regression-Harness)
 - [Excel VBA CI](Excel-VBA-CI)
 - [Numerical Accuracy and Design](Numerical-Accuracy-and-Design)
+
+---
+
+## 🔗 Where the rest of the story lives
+
+This page describes **contract structure**. Three companion pages cover the
+surrounding machinery:
+
+| Page | Covers |
+|---|---|
+| [🔍 Evidence and Provenance](Evidence-and-Provenance) | SHA-256 source binding, the independent holdout, the strict gate, self-testing CI, and the mandatory regeneration order |
+| [🚧 Accuracy Envelopes and Validated Domains](Accuracy-Envelopes-and-Validated-Domains) | how a measured cap is set, why one moved five orders of magnitude, and the difference between an accuracy limit and an iteration-budget limit |
+| [🆚 Excel Comparison](Excel-Comparison) | measured head-to-head against Excel's native functions, with the grading criteria |

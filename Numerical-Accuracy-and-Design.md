@@ -188,3 +188,13 @@ That is the standard this repository aims to meet.
 - [Benchmarking and Accuracy Contracts](Benchmarking-and-Accuracy-Contracts)
 - [Error Handling and Diagnostics](Error-Handling-and-Diagnostics)
 - [Testing and Regression Harness](Testing-and-Regression-Harness)
+
+---
+
+## 🔗 Further reading
+
+| Page | Covers |
+|---|---|
+| [🩺 Numerical Defects and Remediations](Numerical-Defects-and-Remediations) | the cancellation defects independent review found in this library, with measurements, root causes and remedies |
+| [🚧 Accuracy Envelopes and Validated Domains](Accuracy-Envelopes-and-Validated-Domains) | the strict validated-domain policy and how each cap was measured |
+| [🆚 Excel Comparison](Excel-Comparison) | what the design choices buy in practice, measured against Excel |
