@@ -6,12 +6,12 @@
 
 <div align="center">
 
-[![Excel VBA](https://img.shields.io/badge/Excel_VBA-32%20%2F%2064--bit-217346?style=for-the-badge&logo=microsoft-excel&logoColor=white)](https://github.com/danielep71/VBA-PROBABILITY-DISTRIBUTIONS)
+[![Excel VBA](https://img.shields.io/badge/Excel_VBA-Pure_VBA-217346?style=for-the-badge&logo=microsoft-excel&logoColor=white)](https://github.com/danielep71/VBA-PROBABILITY-DISTRIBUTIONS)
 [![Pure VBA](https://img.shields.io/badge/Implementation-Pure_VBA-00599C?style=for-the-badge)](https://github.com/danielep71/VBA-PROBABILITY-DISTRIBUTIONS)
 [![Tail API](https://img.shields.io/badge/Tail_API-Direct_Survival-c2185b?style=for-the-badge)](https://github.com/danielep71/VBA-PROBABILITY-DISTRIBUTIONS/wiki/Numerical-Accuracy-and-Design)
 [![Excel CI](https://img.shields.io/badge/Excel_Regression-CI_Workflow_Included-d97706?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/danielep71/VBA-PROBABILITY-DISTRIBUTIONS/wiki/Excel-VBA-CI)
 [![Accuracy Gate](https://img.shields.io/badge/Accuracy-Regime_Aware-6f42c1?style=for-the-badge)](https://github.com/danielep71/VBA-PROBABILITY-DISTRIBUTIONS/wiki/Benchmarking-and-Accuracy-Contracts)
-[![Contracts](https://img.shields.io/badge/Accuracy_Contracts-161_Measured-0f766e?style=for-the-badge)](https://github.com/danielep71/VBA-PROBABILITY-DISTRIBUTIONS/wiki/Evidence-and-Provenance)
+[![Contracts](https://img.shields.io/badge/Accuracy_Contracts-165_Active-0f766e?style=for-the-badge)](https://github.com/danielep71/VBA-PROBABILITY-DISTRIBUTIONS/wiki/Evidence-and-Provenance)
 [![Holdout](https://img.shields.io/badge/Holdout-80_Validated-4c1d95?style=for-the-badge)](https://github.com/danielep71/VBA-PROBABILITY-DISTRIBUTIONS/wiki/Evidence-and-Provenance)
 
 </div>
@@ -25,15 +25,19 @@
 | | |
 |---:|:---|
 | **112** | worksheet-facing `K_STATS_` functions across **17** distribution surfaces |
-| **835** | deterministic VBA assertions, executed in Excel on every push |
-| **161** | active accuracy contracts against 50-digit references |
+| **909** | deterministic VBA assertions passed in the retained exact-source Excel runtime result |
+| **165** | active accuracy contracts against 50-digit references (166 registry rows) |
 | **80** | of those additionally validated on an **independent holdout** |
-| **1 905** | observation rows bound to source by SHA-256 |
-| **0** | failing contracts, pending contracts, or known silent-wrong paths |
+| **2,088** | rows in the accuracy grid; the separate holdout contains 559 rows |
+| **[#31](https://github.com/danielep71/VBA-PROBABILITY-DISTRIBUTIONS/issues/31)** | tracker for open numerical and assurance release blockers |
 
 </div>
 
 ---
+
+**Evidence snapshot — 2026-09-30, source baseline `d2e1592`.** The latest retained Excel runtime result is 909/909 PASS on candidate `74041b3` (Excel 16.0 build 20228, 64-bit); the certified VBA bytes remain unchanged. This is not a new Excel run on the documentation commit. Main and holdout manifests are source-bound, but release export certification is incomplete: [#47](https://github.com/danielep71/VBA-PROBABILITY-DISTRIBUTIONS/issues/47) tracks the retained main-grid digest mismatch and [#29](https://github.com/danielep71/VBA-PROBABILITY-DISTRIBUTIONS/issues/29) tracks holdout export certification. The numerical gate is green with 36 unclaimed main-grid rows tracked by [#22](https://github.com/danielep71/VBA-PROBABILITY-DISTRIBUTIONS/issues/22). No stable release has been published; [#31](https://github.com/danielep71/VBA-PROBABILITY-DISTRIBUTIONS/issues/31) tracks readiness.
+
+The retained runtime evidence covers 64-bit Office; pure VBA is not certification of an untested 32-bit environment.
 
 ## ✨ What this Wiki covers
 
@@ -69,7 +73,7 @@ It documents:
 
 - **[Special Functions and Numerical Kernels](Special-Functions-and-Numerical-Kernels)** — the shared kernels every family reuses
 - **[Numerical Accuracy and Design](Numerical-Accuracy-and-Design)** — why the algorithms are arranged the way they are
-- **[Accuracy Envelopes and Validated Domains](Accuracy-Envelopes-and-Validated-Domains)** — where each function is *proven* accurate, and what happens beyond
+- **[Accuracy Envelopes and Validated Domains](Accuracy-Envelopes-and-Validated-Domains)** — measured regimes, runtime limits, and outstanding coverage work
 - **[Numerical Defects and Remediations](Numerical-Defects-and-Remediations)** — what independent review found, and how it was fixed
 
 ### 🔍 Assessing whether to trust the library?
