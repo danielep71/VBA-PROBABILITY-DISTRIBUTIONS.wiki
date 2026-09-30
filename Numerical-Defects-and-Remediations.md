@@ -6,7 +6,7 @@
 
 <div align="center">
 
-[![Findings](https://img.shields.io/badge/P1_Findings-Closed-16a34a?style=for-the-badge)](Numerical-Defects-and-Remediations)
+[![Findings](https://img.shields.io/badge/Selected_Historical_Fixes-Documented-16a34a?style=for-the-badge)](Numerical-Defects-and-Remediations)
 [![Method](https://img.shields.io/badge/Every_fix-Measured-0f766e?style=for-the-badge)](Evidence-and-Provenance)
 [![Protection](https://img.shields.io/badge/Each_defect-Contract_Frozen-4c1d95?style=for-the-badge)](Benchmarking-and-Accuracy-Contracts)
 
@@ -21,7 +21,9 @@ because the failures are more instructive than the successes — and because a
 reader assessing whether to trust the library learns more from how defects were
 found and closed than from a list of features.
 
-Every defect below was a **silent wrong answer inside the accepted domain**: no
+These are selected historical case studies, not an all-clear for the current library. Open accepted-domain defects remain under [the release tracker](https://github.com/danielep71/VBA-PROBABILITY-DISTRIBUTIONS/issues/31), including #11, #13, #14, #23, #24, #26, #34 and #35.
+
+The defects discussed below include **silent wrong answers inside the accepted domain**: no
 error, no warning, a plausible-looking number that was incorrect.
 
 ---
@@ -195,7 +197,7 @@ The most notable: **Student t survival at very large df**. The incomplete-beta
 continued fraction is ill-conditioned when `A ≫ B` and `X → 1`; every Lentz step
 computes `d = 1 + aa·d` with `aa ≈ −1`. At `t = 2, df = 1E7` the library returns
 10 correct digits where Excel returns full precision. Below reference grade,
-adequate for any reported statistic, and recorded rather than omitted from the
+above this comparison study's six-digit reporting threshold, but not a guarantee for every application; it is recorded in the
 [Excel comparison](Excel-Comparison).
 
 ---
