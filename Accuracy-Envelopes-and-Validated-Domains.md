@@ -1,8 +1,8 @@
 # 🚧 Accuracy Envelopes and Validated Domains
 
-> ### Where each function is *proven* accurate — and what happens beyond that point
+> ### Measured regimes, runtime boundaries, and outstanding validation
 >
-> **Measured boundaries · Clean rejection · No silent wrong answers · Every cap traceable to a study**
+> **Measured boundaries · Runtime guards · Explicit limitations · Traceable studies**
 
 <div align="center">
 
@@ -13,6 +13,8 @@
 </div>
 
 ---
+
+An accepted runtime domain is not a proof of uniform accuracy. [#22](https://github.com/danielep71/VBA-PROBABILITY-DISTRIBUTIONS/issues/22) tracks 36 unclaimed main-grid rows and domain/contract reconciliation; open accepted-domain numerical defects remain under [#31](https://github.com/danielep71/VBA-PROBABILITY-DISTRIBUTIONS/issues/31). The policies below describe the intended validation discipline, not closure of those issues.
 
 ## 🎯 The problem an envelope solves
 
@@ -79,7 +81,7 @@ because a restated number is how documentation drifts out of step with code.
 | Chi-square CDF / survival / inverse | `PROB_CHI_MAX_DF` | incomplete gamma series iteration budget |
 | F CDF / survival / inverse | `PROB_F_MAX_DF` | incomplete beta convergence |
 | Gamma, Chi-square, Beta, F **densities** | `PROB_DENSITY_SHAPE_MAX` | Loader deviance accuracy at large shape |
-| Student t **density** | *(none — deliberately)* | measured accurate across the full range |
+| Student t **density** | *(none — deliberately)* | studied at selected points through df `1E20`; no claim over every Double input |
 
 > [!NOTE]
 > `StudentT_Density` carries **no** envelope, and that is a measured decision
@@ -173,8 +175,8 @@ accuracy-validated beyond this range
 
 | Situation | Recommended approach |
 |---|---|
-| Parameter comfortably inside the cap | Use the function directly |
-| Parameter beyond the cap | Consider the limiting distribution — at very large df the t and chi-square converge to the normal to Double precision |
+| Parameter inside the cap | Check the matching measured contract regime and open numerical issues |
+| Parameter beyond the cap | Use an independently validated method; a limiting approximation needs an error bound for the requested parameters and tail |
 | You need the wider domain validated | Open an issue; a study can extend the measured range, which is how every current cap was set |
 | You want to know *why* a cap sits where it does | Read the matching row in `numerical_limitations.csv`, which cites the study |
 
