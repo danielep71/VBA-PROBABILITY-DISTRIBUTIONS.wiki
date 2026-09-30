@@ -16,21 +16,9 @@
 
 ## 🎯 What is and is not being claimed
 
-**Excel's statistical functions are good.** Across the range most users work in
-they are accurate to full Double precision, and this page is not a list of Excel
-bugs. Several cases in the grid are chosen specifically because Excel should — and
-does — match this library exactly.
+This page compares the listed formulas and committed observations. It does not benchmark all equivalent Excel formulations, establish uniform accuracy, or certify the current source.
 
-The real difference is **not accuracy. It is API surface.**
-
-> [!IMPORTANT]
-> Of the fifteen distribution families implemented here, only **three** have a
-> direct upper-tail function in Excel: `T.DIST.RT`, `CHISQ.DIST.RT`, `F.DIST.RT`.
->
-> For the other twelve, the tail must be written `1 - CDF` — and that subtraction
-> is what fails.
-
----
+The `1 - CDF` expressions below can lose the requested tail. They are not always necessary: normal symmetry gives `NORM.S.DIST(-z,TRUE)`, while Exponential and Weibull tails have direct elementary formulas. The library provides a consistent direct-tail API.
 
 ## 💥 The structural failure: `1 - CDF`
 
@@ -62,39 +50,28 @@ tail is gone. This is not a rounding difference; it is total loss of the result.
 | Discrete uniform | *(none)* | `K_STATS_DiscreteUniform_Cumulative(x, a, b)` |
 | Log-mass for discrete families | *(none)* | `K_STATS_Binomial_LogPMF(k, n, p)` |
 
-Log-mass matters more than it looks: `BINOM.DIST(900,1000,0.5,FALSE)` underflows
-to `0`, while the log-mass is a perfectly ordinary `-371.23`.
+Log-mass remains useful when a probability would underflow. The committed binomial example `k=900, n=1000, p=0.5` has log-mass about `-371.23`; its probability is representable, so it is not an underflow example.
 
 ---
 
 ## ⚖️ How results are graded
 
-An earlier version of this study printed a single verdict column and a win/loss
-tally. It was discarded, because it gave the same weight to
-
-```text
-1.8E-14  vs  1.8E-16      both correct to 14+ digits; nobody can use the difference
-1.0E+00  vs  1.6E-16      one side has NO correct digits at all
-```
-
-and reported a roughly even contest when the real picture is *never meaningfully
-behind, occasionally far ahead*. **A comparison that cannot distinguish a rounding
-difference from a wrong answer is worse than no comparison.**
+The study separates closeness to the reference from two chosen digit thresholds. Neither column alone establishes suitability for downstream calculations; conditioning, tail requirements and accumulated error matter.
 
 The analyzer therefore reports two independent columns:
 
 | Column | Question |
 |---|---|
 | **Closer** | which implementation is nearer the reference — often true and meaningless |
-| **Fit for use** | whether each side clears an absolute bar — the column that should drive decisions |
+| **Fit for use** | whether each side clears the study's stated digit threshold |
 
 with a two-level bar, stated so a reader can disagree with the numbers rather than
 having to infer them:
 
 | Grade | Correct digits | Meaning |
 |---|:---:|---|
-| **reference** | ≥ 12 | safe as a **building block** — can be fed into iteration, root-finding or accumulation without its error becoming visible. The standard this library's own contracts are written to |
-| **report** | ≥ 6 | safe as a **directly reported** statistic — no published p-value or critical value carries more than about six significant figures |
+| **reference** | ≥ 12 | study threshold; downstream accuracy depends on conditioning and use |
+| **report** | ≥ 6 | study threshold; suitability depends on the application |
 | **inadequate** | < 6 | could change what a user reports |
 | **wrong** | 0 | not an approximation of the answer at all |
 
@@ -106,9 +83,10 @@ Across 29 cases spanning all 15 families:
 
 | Outcome | Count |
 |---|---:|
-| Both **reference grade** — difference immaterial | 16 |
-| **Excel cannot serve, library can** | 12 |
-| Library measurably behind but still usable | 1 |
+| Both **reference grade** | 15 |
+| Listed Excel formula unavailable/unusable; library usable | 12 |
+| Both usable; Beta survival favours the library grade | 1 |
+| Both usable; large-df Student t favours Excel grade | 1 |
 
 The twelve break down as **8 cases returning zero correct digits** (all `1 - CDF`
 deep tails) and **4 where Excel has no function at all**.
@@ -119,15 +97,9 @@ deep tails) and **4 where Excel has no function at all**.
 
 It is reported rather than omitted. The cause is diagnosed: the incomplete-beta
 continued fraction is ill-conditioned when `A ≫ B` and `X → 1`. Ten digits remains
-adequate for any reported statistic and is below the reference bar this library
-sets for itself; see [Numerical Defects and Remediations](Numerical-Defects-and-Remediations).
+above the study's reporting threshold but below its reference threshold; suitability still depends on the application; see [Numerical Defects and Remediations](Numerical-Defects-and-Remediations).
 
-> [!NOTE]
-> Where Excel wins on the **Closer** column — seven cases — both sides are
-> reference grade and the difference is unusable. That is reported plainly rather
-> than filtered out.
-
----
+The 2026-09-30 audit reproduced these counts by rerunning the analyzer on the committed observations, not by running a fresh Excel export. In the closeness column, Excel leads in eight cases: seven have both sides at reference grade, and the ninth is the large-df Student t case above.
 
 ## 🔬 Method
 
@@ -152,7 +124,7 @@ Reproduce it:
 
 ```bash
 cd benchmark/excel_comparison
-python generate_excel_comparison.py     # references
+python generate_excel_comparison.py     # rewrites grid: use a disposable checkout
 # import M_STATS_PROBDIST_XLCMP.bas, run Export_ExcelComparison
 python analyze_excel_comparison.py      # emits the table above
 ```
@@ -166,11 +138,11 @@ Stated plainly, because a comparison that never concedes anything is not credibl
 | Situation | Use |
 |---|---|
 | A t-test at df 20, a chi-square at df 5, ordinary central probabilities | **Excel** — simpler, no import, equally accurate |
-| A deep tail, or any `1 - CDF` construction | **This library** |
+| A deep tail | Use a direct-tail method; compare the library with stable Excel alternatives where available |
 | A quantile from a small exceedance probability | **This library** — Excel has no inverse survival |
 | Log-mass, uniform, or discrete-uniform surfaces | **This library** — Excel has no function |
-| Extreme shape or degree-of-freedom parameters | **This library**, within its measured envelopes |
-| You need a stated, testable error bound | **This library** — 161 measured contracts |
+| Extreme shape or degree-of-freedom parameters | Compare validated methods for the exact regime and check open #34/#35 and other release blockers |
+| You need a stated, testable error bound | Review the 165 active contracts, their measured regimes and open defects |
 
 ---
 
