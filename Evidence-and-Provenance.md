@@ -33,43 +33,11 @@ defends against it mechanically.
 
 ## 🔐 Layer 1 — Observations bound to source
 
-[`benchmark/observation_manifest.json`](https://github.com/danielep71/VBA-PROBABILITY-DISTRIBUTIONS/blob/main/benchmark/observation_manifest.json)
-records a **SHA-256 of every `.bas` module** in the repository, plus content
-hashes of the observation grid and the contract registry, plus the Excel version,
-build and bitness that produced the measurements.
+The [main manifest](https://github.com/danielep71/VBA-PROBABILITY-DISTRIBUTIONS/blob/main/benchmark/observation_manifest.json) and [holdout manifest](https://github.com/danielep71/VBA-PROBABILITY-DISTRIBUTIONS/blob/main/benchmark/holdout/holdout_manifest.json) independently bind their observation grids to source, registry and environment. The main manifest covers the tracked VBA inventory; the holdout covers production modules and its exporter. The gate recomputes these bindings and blocks stale or missing evidence. Even a comment-only `.bas` edit can invalidate source provenance.
 
-```jsonc
-{
-  "generated_utc":  "…",
-  "commit_sha":     "…",                 // read from .git, no git executable needed
-  "environment":    { "excel_version": "16.0", "excel_build": "…",
-                      "office_bitness": "64" },
-  "observation_grid_sha256":  "sha256:…",
-  "contract_registry_sha256": "sha256:…",
-  "source_binding": { "src/M_STATS_PROBDIST_CORE.bas": "sha256:…", … }
-}
-```
+A separate [canonical Excel record](https://github.com/danielep71/VBA-PROBABILITY-DISTRIBUTIONS/blob/main/docs/EXCEL_CERTIFICATION.md) binds the actual runtime candidate, exact imported-source hashes, assertion totals, host and cleanup. A regression-only record cannot establish that a numerical grid was exported.
 
-The gate recomputes every hash and **hard-fails** on drift:
-
-```text
-gate FAILED (exit 1): STALE EVIDENCE - the committed observations are not
-bound to the checked-out source (1 mismatch(es)); re-export and re-run
-write_manifest.py:
-    - src/M_STATS_PROBDIST_TFAMILY.bas: source changed since observations
-      were generated
-```
-
-Note what this catches: **a comment-only edit to a `.bas` file invalidates the
-evidence.** That is deliberate. The manifest cannot know whether an edit changed
-behaviour, so it refuses to guess.
-
-> [!CAUTION]
-> The manifest binds the **main** observation grid. It does **not** currently
-> bind the independent holdout grid — a gap that allowed exactly one real defect,
-> described below.
-
----
+**Evidence snapshot — 2026-09-30, source baseline `d2e1592`.** The latest retained Excel runtime result is 909/909 PASS on candidate `74041b3` (Excel 16.0 build 20228, 64-bit); the certified VBA bytes remain unchanged. This is not a new Excel run on the documentation commit. Main and holdout manifests are source-bound, but release export certification is incomplete: [#47](https://github.com/danielep71/VBA-PROBABILITY-DISTRIBUTIONS/issues/47) tracks the retained main-grid digest mismatch and [#29](https://github.com/danielep71/VBA-PROBABILITY-DISTRIBUTIONS/issues/29) tracks holdout export certification. The numerical gate is green with 36 unclaimed main-grid rows tracked by [#22](https://github.com/danielep71/VBA-PROBABILITY-DISTRIBUTIONS/issues/22). No stable release has been published; [#31](https://github.com/danielep71/VBA-PROBABILITY-DISTRIBUTIONS/issues/31) tracks readiness.
 
 ## 🎲 Layer 2 — The independent holdout
 
@@ -110,7 +78,7 @@ than just a failed threshold:
 | ✅ **PASS** | — | meets the contract |
 | ❌ **FAIL** | ✅ | measured error exceeds the threshold |
 | ⏳ **PENDING** | ✅ | active contract that could not be evaluated |
-| ⚠️ **KNOWN LIMITATION** | — | documented defect, deliberately not a pass claim |
+| ⚠️ **KNOWN LIMITATION** | ✅ | blocks strict mode; only the explicit development flag permits it |
 | 🧪 **CHARACTERIZATION ONLY** | — | measured, not held to a pass/fail claim |
 
 **`PENDING` blocking is the important one.** An active contract whose observation
@@ -123,31 +91,9 @@ silently downgrading affected contracts to non-blocking.
 
 ## 🤖 Layer 4 — Self-testing CI
 
-The hosted **Accuracy Gate** runs on every push and validates its own tooling
-before it validates the library:
+The hosted [Accuracy Gate workflow](https://github.com/danielep71/VBA-PROBABILITY-DISTRIBUTIONS/blob/main/.github/workflows/accuracy-gate.yml) runs on configured events and paths, including unfiltered pull requests to `main`. It runs evaluator, manifest and evidence-tool proofs before the numerical verdict, then checks source claims, generated artifacts and the independent holdout. The [verification-depth contract](https://github.com/danielep71/VBA-PROBABILITY-DISTRIBUTIONS/blob/main/docs/VERIFICATION_DEPTH.md) covers 14 mandatory controls at the audited baseline.
 
-```text
-1  test_contract_eval.py          evaluator semantics
-2  test_manifest.py               manifest hashing
-   ── the two above run FIRST: a broken evaluator makes every
-      verdict below meaningless rather than merely wrong ──
-3  compute_errors.py (strict)     main grid vs registry
-4  regenerate + diff  accuracy_summary.md
-5  test_gate_degradation.py       gate blocks when references are unavailable
-6  regenerate + diff  benchmark/README.md
-7  check_source_thresholds.py     source claims vs registries
-8  test_analyze_holdout.py        holdout analyzer semantics
-9  analyze_holdout.py + diff      independent holdout vs current registry
-```
-
-Steps 4, 6 and 9 regenerate a committed artifact and fail on any diff, so a
-stale generated file cannot survive a push.
-
-A separate **Excel VBA Regression** workflow runs the full deterministic harness
-inside real Excel on a self-hosted Windows runner, importing the production
-modules into an isolated workbook.
-
----
+A separate self-hosted Windows/Excel workflow imports exact source into an isolated workbook and runs the deterministic regression harness. It does not export the accuracy grids. Green portable fixtures and green numerical summaries do not themselves validate a retained live export certificate (#47).
 
 ## 🧪 Why the layers are not redundant
 
@@ -161,16 +107,14 @@ thresholds it still carried in its own table.
 
 **Why nothing caught it:**
 
-- the manifest does not bind the holdout grid;
+- the manifest did not then bind the holdout grid;
 - CI did not run the holdout analyzer;
 - the summary was internally consistent, so a diff check would have passed too.
 
 Rerunning the analyzer against the current registry would have failed two
 contracts by 12.9× and 550×. It was found by an external reviewer.
 
-**What changed as a result:** CI now runs `analyze_holdout.py` against the
-current registry on every push — step 9 above — and this was verified by
-deliberately reintroducing the condition and confirming the gate blocks.
+**What changed as a result:** CI evaluates the holdout against the current registry and checks the regenerated summary. A separate holdout source/grid manifest now blocks stale evidence. The remaining export-certification work is tracked by #29; historical threshold fitting on holdout observations is recorded above and must not be presented as untouched validation of those fitted thresholds.
 
 > [!TIP]
 > The general lesson: a check that has never been observed to fail is not yet a
@@ -180,21 +124,15 @@ deliberately reintroducing the condition and confirming the gate blocks.
 
 ## 📐 The mandatory evidence order
 
-Because the summary embeds the manifest's commit SHA and timestamp, regeneration
-order is not cosmetic:
+Follow the repository's [fresh-export procedure](https://github.com/danielep71/VBA-PROBABILITY-DISTRIBUTIONS/blob/main/benchmark/PROVENANCE.md) and [exact-SHA validation commands](https://github.com/danielep71/VBA-PROBABILITY-DISTRIBUTIONS/blob/main/docs/EXCEL_CERTIFICATION.md):
 
-```bash
-# 1. re-export observations from Excel   (the measurement)
-# 2. python write_manifest.py            (bind them to source)
-# 3. python compute_errors.py --out accuracy_summary.md
-# 4. commit source, grid, manifest and summary together
-```
+1. Certify the exact source candidate in Excel and retain the runtime record and log.
+2. Really export the selected grids and refresh the Excel environment record.
+3. Finalize only the grids exported, then bind their corresponding manifests.
+4. Regenerate summaries after the manifests.
+5. Commit the evidence together and validate both export claims against committed grid bytes.
 
-Generating the summary before the manifest leaves it stale. Rebinding the
-manifest *without* re-exporting is worse: it certifies old measurements as
-belonging to new code — precisely what the manifest exists to prevent.
-
----
+A bare `write_manifest.py` invocation now refuses. A byte-identical export requires independent canonical certification; neither a flag nor an unchanged CSV proves that Excel ran. The current #47 digest mismatch blocks final certification and must not be repaired by hand-editing a record to force PASS.
 
 ## 🔗 Related pages
 
