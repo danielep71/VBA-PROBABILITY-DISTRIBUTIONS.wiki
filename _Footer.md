@@ -7,6 +7,6 @@
 [Repository](https://github.com/danielep71/VBA-PROBABILITY-DISTRIBUTIONS) ·
 [README](https://github.com/danielep71/VBA-PROBABILITY-DISTRIBUTIONS/blob/main/README.md) ·
 [Issues](https://github.com/danielep71/VBA-PROBABILITY-DISTRIBUTIONS/issues) ·
-[Discussions](https://github.com/danielep71/VBA-PROBABILITY-DISTRIBUTIONS/discussions)
+[Contributing](https://github.com/danielep71/VBA-PROBABILITY-DISTRIBUTIONS/blob/main/CONTRIBUTING.md)
 
 </div>
