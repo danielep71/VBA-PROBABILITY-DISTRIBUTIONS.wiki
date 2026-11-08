@@ -3,6 +3,7 @@
 - [🏠 Home](Home)
 - [⚡ Getting Started](Getting-Started)
 - [📊 Probability functions](Probability-functions)
+- [🧭 Choosing a distribution](Choosing-a-distribution)
 - [🏗️ Architecture](Architecture)
 - [🧩 Module Reference](Module-Reference)
 - [📘 API Reference](API-Reference)
