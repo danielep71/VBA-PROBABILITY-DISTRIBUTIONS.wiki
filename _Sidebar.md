@@ -2,6 +2,7 @@
 
 - [🏠 Home](Home)
 - [⚡ Getting Started](Getting-Started)
+- [📊 Probability functions](Probability-functions)
 - [🏗️ Architecture](Architecture)
 - [🧩 Module Reference](Module-Reference)
 - [📘 API Reference](API-Reference)
