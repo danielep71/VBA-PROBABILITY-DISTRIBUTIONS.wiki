@@ -33,7 +33,7 @@ What does one observation measure, and what values can it take? Distinguish fixe
 | Sum of independent squared standard Normals | Chi-square | Nonnegative; degrees of freedom from the construction. |
 | Ratio of independent scaled chi-squares | F | Nonnegative; divide each chi-square by its own degrees of freedom. |
 
-All 17 API surfaces are implemented pre-release capabilities, consistent with the Distribution Map. Standard Normal and Normal belong to one mathematical family. Planned noncentral distributions and dependence extensions are outside this guide.
+All 17 API surfaces are released in v1.0.0, consistent with the Distribution Map. Standard Normal and Normal belong to one mathematical family. Planned noncentral distributions and dependence extensions are outside this guide.
 
 ## 3. Check assumptions and fit
 

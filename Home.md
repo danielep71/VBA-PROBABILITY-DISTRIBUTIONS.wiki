@@ -11,8 +11,9 @@
 [![Tail API](https://img.shields.io/badge/Tail_API-Direct_Survival-c2185b?style=for-the-badge)](https://github.com/danielep71/VBA-PROBABILITY-DISTRIBUTIONS/wiki/Numerical-Accuracy-and-Design)
 [![Excel CI](https://img.shields.io/badge/Excel_Regression-CI_Workflow_Included-d97706?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/danielep71/VBA-PROBABILITY-DISTRIBUTIONS/wiki/Excel-VBA-CI)
 [![Accuracy Gate](https://img.shields.io/badge/Accuracy-Regime_Aware-6f42c1?style=for-the-badge)](https://github.com/danielep71/VBA-PROBABILITY-DISTRIBUTIONS/wiki/Benchmarking-and-Accuracy-Contracts)
-[![Contracts](https://img.shields.io/badge/Accuracy_Contracts-165_Active-0f766e?style=for-the-badge)](https://github.com/danielep71/VBA-PROBABILITY-DISTRIBUTIONS/wiki/Evidence-and-Provenance)
-[![Holdout](https://img.shields.io/badge/Holdout-80_Validated-4c1d95?style=for-the-badge)](https://github.com/danielep71/VBA-PROBABILITY-DISTRIBUTIONS/wiki/Evidence-and-Provenance)
+[![Release](https://img.shields.io/badge/Release-v1.0.0-0f766e?style=for-the-badge)](https://github.com/danielep71/VBA-PROBABILITY-DISTRIBUTIONS/releases/tag/v1.0.0)
+[![Contracts](https://img.shields.io/badge/Accuracy_Contracts-Gated-0f766e?style=for-the-badge)](https://github.com/danielep71/VBA-PROBABILITY-DISTRIBUTIONS/wiki/Evidence-and-Provenance)
+[![Holdout](https://img.shields.io/badge/Holdout-Independent-4c1d95?style=for-the-badge)](https://github.com/danielep71/VBA-PROBABILITY-DISTRIBUTIONS/wiki/Evidence-and-Provenance)
 
 </div>
 
@@ -25,21 +26,16 @@
 | | |
 |---:|:---|
 | **112** | worksheet-facing `K_STATS_` functions across **17** distribution surfaces |
-| **909** | deterministic VBA assertions passed in the retained exact-source Excel runtime result |
-| **165** | active accuracy contracts against 50-digit references (166 registry rows) |
-| **80** | of those additionally validated on an **independent holdout** |
-| **2,088** | rows in the accuracy grid; the separate holdout contains 559 rows |
-| **[#31](https://github.com/danielep71/VBA-PROBABILITY-DISTRIBUTIONS/issues/31)** | tracker for open numerical and assurance release blockers |
+| **v1.0.0** | [released on 2026-11-15](https://github.com/danielep71/VBA-PROBABILITY-DISTRIBUTIONS/releases/tag/v1.0.0), certified in Excel on its exact source |
+| **Two tiers** | every accuracy contract has a guarantee that gates the release and a measured target that is reported |
+| **Holdout** | contracts are also checked on an independent holdout that the fitting never saw |
+| **[Live figures](https://github.com/danielep71/VBA-PROBABILITY-DISTRIBUTIONS#assurance-at-a-glance)** | assertions, contracts, holdout and coverage, generated from committed records |
 
 </div>
 
 ---
 
-**Evidence snapshot — 2026-09-30, source baseline `d2e1592`.** The latest retained Excel runtime result is 909/909 PASS on candidate `74041b3` (Excel 16.0 build 20228, 64-bit); the certified VBA bytes remain unchanged. This is not a new Excel run on the documentation commit. Main and holdout manifests are source-bound, but release export certification is incomplete: [#47](https://github.com/danielep71/VBA-PROBABILITY-DISTRIBUTIONS/issues/47) tracks the retained main-grid digest mismatch and [#29](https://github.com/danielep71/VBA-PROBABILITY-DISTRIBUTIONS/issues/29) tracks holdout export certification. The numerical gate is green with 36 unclaimed main-grid rows tracked by [#22](https://github.com/danielep71/VBA-PROBABILITY-DISTRIBUTIONS/issues/22). No stable release has been published; [#31](https://github.com/danielep71/VBA-PROBABILITY-DISTRIBUTIONS/issues/31) tracks readiness.
-
-**Maintenance update — 2026-10-29, main `7c4afe8`.** The dated snapshot above is historical. [PR #67](https://github.com/danielep71/VBA-PROBABILITY-DISTRIBUTIONS/pull/67) repaired #47 by preserving the raw export digest and separately binding committed LF bytes; the retained main-grid certificate now validates. Holdout export certification (#29), exact-release binding (#76), the 36-row coverage debt (#22) and the numerical/release work in #31 remain open. The 909/909 runtime result still belongs to candidate `74041b3`; no new Excel execution or final-release certification is claimed. Use the [generated current assurance block](https://github.com/danielep71/VBA-PROBABILITY-DISTRIBUTIONS#assurance-at-a-glance) for live evidence status.
-
-The retained runtime evidence covers 64-bit Office; pure VBA is not certification of an untested 32-bit environment.
+**Status — v1.0.0, released on 2026-11-15.** The release is certified on its exact source: tag [`v1.0.0`](https://github.com/danielep71/VBA-PROBABILITY-DISTRIBUTIONS/releases/tag/v1.0.0), with the source bundle, its checksum and attestation, and the user manual as a PDF. The current figures (functions, regression assertions, accuracy contracts, holdout, grid coverage) and the Excel environment of the retained run are generated from committed records in the [README assurance block](https://github.com/danielep71/VBA-PROBABILITY-DISTRIBUTIONS#assurance-at-a-glance); this Wiki does not restate them. The retained runtime evidence covers 64-bit Office on Windows; pure VBA is not certification of an untested 32-bit environment.
 
 ## ✨ What this Wiki covers
 

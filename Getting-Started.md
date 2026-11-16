@@ -2,6 +2,9 @@
 
 This page is the practical entry point for installing, compiling, testing, and using the library.
 
+> [!NOTE]
+> The current release is **[v1.0.0](https://github.com/danielep71/VBA-PROBABILITY-DISTRIBUTIONS/releases/tag/v1.0.0)**. Download `VBA-Probability-Distributions-1.0.0.zip` from that page, verify it with `SHA256SUMS`, and import the modules it contains. The same page carries the user manual as a PDF. The `main` branch is development source.
+
 ---
 
 ## 📦 Import order

@@ -5,11 +5,9 @@ This page documents the repository’s Excel-based regression workflow.
 ---
 
 
-**Evidence snapshot — 2026-09-30, source baseline `d2e1592`.** The latest retained Excel runtime result is 909/909 PASS on candidate `74041b3` (Excel 16.0 build 20228, 64-bit); the certified VBA bytes remain unchanged. This is not a new Excel run on the documentation commit. Main and holdout manifests are source-bound, but release export certification is incomplete: [#47](https://github.com/danielep71/VBA-PROBABILITY-DISTRIBUTIONS/issues/47) tracks the retained main-grid digest mismatch and [#29](https://github.com/danielep71/VBA-PROBABILITY-DISTRIBUTIONS/issues/29) tracks holdout export certification. The numerical gate is green with 36 unclaimed main-grid rows tracked by [#22](https://github.com/danielep71/VBA-PROBABILITY-DISTRIBUTIONS/issues/22). No stable release has been published; [#31](https://github.com/danielep71/VBA-PROBABILITY-DISTRIBUTIONS/issues/31) tracks readiness.
+**Status — v1.0.0, released on 2026-11-15.** The release is certified on its exact source: tag [`v1.0.0`](https://github.com/danielep71/VBA-PROBABILITY-DISTRIBUTIONS/releases/tag/v1.0.0), with the source bundle, its checksum and attestation, and the user manual as a PDF. The current figures (functions, regression assertions, accuracy contracts, holdout, grid coverage) and the Excel environment of the retained run are generated from committed records in the [README assurance block](https://github.com/danielep71/VBA-PROBABILITY-DISTRIBUTIONS#assurance-at-a-glance); this Wiki does not restate them. The retained runtime evidence covers 64-bit Office on Windows; pure VBA is not certification of an untested 32-bit environment.
 
-**Maintenance update — 2026-10-29, main `7c4afe8`.** The dated snapshot above is historical. [PR #67](https://github.com/danielep71/VBA-PROBABILITY-DISTRIBUTIONS/pull/67) repaired #47 by preserving the raw export digest and separately binding committed LF bytes; the retained main-grid certificate now validates. Holdout export certification (#29), exact-release binding (#76), the 36-row coverage debt (#22) and the numerical/release work in #31 remain open. The 909/909 runtime result still belongs to candidate `74041b3`; no new Excel execution or final-release certification is claimed. Use the [generated current assurance block](https://github.com/danielep71/VBA-PROBABILITY-DISTRIBUTIONS#assurance-at-a-glance) for live evidence status.
-
-See [the canonical certification contract](https://github.com/danielep71/VBA-PROBABILITY-DISTRIBUTIONS/blob/main/docs/EXCEL_CERTIFICATION.md) for exact-candidate records. The regression workflow does not export grids. **Enforcement checked on 2026-10-29:** the active `Protect main` ruleset requires pull requests and up-to-date `Repository integrity (static, no Excel)` and `Strict accuracy gate (pure Python, no Excel)` checks, blocks deletion and force pushes, and has no bypass actors. Required approvals remain zero; conversation resolution is not mandatory. This supersedes the earlier statement that PR/check enforcement was absent. See [the merge convention](https://github.com/danielep71/VBA-PROBABILITY-DISTRIBUTIONS/blob/main/RELEASING.md#merge-convention).
+See [the canonical certification contract](https://github.com/danielep71/VBA-PROBABILITY-DISTRIBUTIONS/blob/main/docs/EXCEL_CERTIFICATION.md) for exact-candidate records, and [Excel/VBA CI](https://github.com/danielep71/VBA-PROBABILITY-DISTRIBUTIONS/blob/main/docs/EXCEL_VBA_CI.md) in the repository for the full reference: the two suite levels, the unattended grid export, the runners and the hardened set-up. The `Protect main` ruleset requires pull requests and up-to-date `Repository integrity (static, no Excel)` and `Strict accuracy gate (pure Python, no Excel)` checks. The Excel job is not a required check on pull requests; Excel certification of the exact commit is enforced when a release is tagged.
 
 ## 🎯 Purpose
 
@@ -58,6 +56,8 @@ At a high level, the regression workflow:
 5. runs the regression suites;
 6. captures the final result and failure count;
 7. exits with a failing process code if the test run fails.
+
+A manual run of the same workflow can also export the accuracy grids from the workbook it has just tested, so that the evidence and the regression come from the same Excel session.
 
 ---
 

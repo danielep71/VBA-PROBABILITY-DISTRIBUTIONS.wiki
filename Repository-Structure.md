@@ -13,7 +13,6 @@ VBA-PROBABILITY-DISTRIBUTIONS/
 ├─ benchmark/
 ├─ ci/
 ├─ docs/
-├─ examples/
 ├─ src/
 ├─ tests/
 ├─ README.md
@@ -80,12 +79,6 @@ Typical workflow roles:
 ## `ci/`
 
 Contains the PowerShell support used to drive Excel through COM during the regression workflow.
-
----
-
-## `examples/`
-
-Contains the demo workbook and example materials.
 
 ---
 
