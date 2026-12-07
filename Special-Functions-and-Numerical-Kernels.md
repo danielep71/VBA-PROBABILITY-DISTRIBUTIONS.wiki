@@ -64,6 +64,17 @@ Used by:
 
 Used to support inverse cumulative functions across several families.
 
+### Standard-normal upper tail
+
+`PROB_NormalUpperTail` returns `Q(Z) = P(N(0,1) > Z)` without subtracting from one, to full relative precision wherever the result is a normal `Double`. The Normal and Lognormal families call it (#72), and so does the Student t large-degrees-of-freedom route (#34).
+
+### Kernels added since the first design
+
+- `PROB_TryLogGamma1p` returns `Log(Gamma(1 + X))` without forming `1 + X`, which rounds to one for very small `X`.
+- The routed incomplete-gamma tails (#314) use the binary64 route where its directly computed tail can be trusted and the double-double entry point elsewhere.
+- `PROB_TryBetaLowerNearOne` gives the lower incomplete-beta tail at an argument near one from its complement (#213).
+- The beta inverse is reconstructed from a pair of tail members rather than from one rounded value.
+
 ---
 
 ## 🔧 Supporting numerical pieces

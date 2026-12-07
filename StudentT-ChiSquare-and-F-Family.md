@@ -92,9 +92,11 @@ The degrees of freedom are not restricted to integers. They are treated as posit
 
 The far tails and very small degrees of freedom deserve special care. The module includes explicit handling for these regimes.
 
+The cumulative, survival and inverse functions have a validated envelope for the degrees of freedom and return `#NUM!` beyond it. At large degrees of freedom a dedicated route serves part of the domain; where the incomplete-beta route serves the rest, the limitations register records what is characterized rather than guaranteed, including the seams between the routes. See [Accuracy Envelopes and Validated Domains](Accuracy-Envelopes-and-Validated-Domains) and the [numerical limitations register](https://github.com/danielep71/VBA-PROBABILITY-DISTRIBUTIONS/blob/v1.0.0/benchmark/numerical_limitations.csv).
+
 ### Chi-square
 
-Large degrees of freedom are supported through stable gamma-based constructions rather than through unstable direct formulas.
+Large degrees of freedom are supported through stable gamma-based constructions rather than through unstable direct formulas, up to the validated envelope; beyond it the function returns `#NUM!`.
 
 ### F
 

@@ -21,6 +21,7 @@ Both layers are necessary.
 Located under `benchmark/`:
 
 - `accuracy_contracts.csv`
+- `accuracy_guarantees.csv`
 - `probability_accuracy_grid.csv`
 - `compute_errors.py`
 - `accuracy_summary.md`
@@ -29,7 +30,7 @@ Located under `benchmark/`:
   - `logbeta_study/`
   - `delta_seam_study/`
   - `beta_f_unbalanced/`
-  - `f_envelope/`
+  - `f_envelope/` (superseded; kept as the record of the pre-repair behaviour)
   - `holdout/`
 
 ---
@@ -44,8 +45,12 @@ Each contract defines:
 - the numerical regime;
 - the measured quantity;
 - the error metric;
-- the threshold;
+- the threshold, which is the measured target;
 - the expected evaluator.
+
+### Two tiers
+
+Each contract has a measured target and a guarantee. The guarantee gates the release; the target is reported. [`accuracy_guarantees.csv`](https://github.com/danielep71/VBA-PROBABILITY-DISTRIBUTIONS/blob/v1.0.0/benchmark/accuracy_guarantees.csv) lists both for every contract, with the basis of the guarantee, and is generated from the contracts by `benchmark/accuracy_tiers.py`. This page does not restate the figures.
 
 ### 2. Independent references
 
@@ -106,7 +111,7 @@ Used to study log-gamma-difference seam behavior and support a measured design d
 Used to characterize the effect of unbalanced Beta normalization and its downstream impact.
 
 ### `f_envelope/`
-Used to understand F-family envelope behavior in sensitive regimes.
+Used to understand F-family envelope behavior in sensitive regimes. Superseded by `envelope_probe/` after the incomplete-beta prefactor repair; see [Accuracy Envelopes and Validated Domains](Accuracy-Envelopes-and-Validated-Domains).
 
 ### `holdout/`
 Used to check whether the claimed behavior generalizes beyond the main contract points.

@@ -54,7 +54,7 @@ The discrete layer follows several explicit design rules:
 ### Notes
 
 - PMF and moments allow `ProbSuccess` in `[0,1]`.
-- inverse CDF follows the usual open-probability convention `0 < p < 1`.
+- inverse CDF follows the usual open-probability convention `0 < p < 1`, and, as `BINOM.INV`, requires `ProbSuccess` in `(0, 1)`.
 - cumulative and survival functions rely on incomplete-beta identities.
 - PMF and LogPMF use a Loader-style deviance/Stirling arrangement for stability.
 
@@ -92,7 +92,7 @@ So support starts at `0`.
 
 ### Notes
 
-- PMF = `p * (1-p)^k`
+- PMF = `p * (1-p)^k`, with `ProbSuccess` in `(0, 1]`
 - CDF and survival use stable `Log1p` / `Expm1` formulations.
 
 ---
@@ -111,7 +111,7 @@ This library uses the convention:
 
 ### Notes
 
-- `NumberSuccesses >= 1`
+- `NumberSuccesses >= 1`, and `ProbSuccess` in `(0, 1]`
 - PMF / LogPMF reuse stable combinatorial structures
 - CDF / survival reuse incomplete-beta kernels
 

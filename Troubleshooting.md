@@ -116,7 +116,7 @@ The workflow requires an online self-hosted Windows runner with desktop Excel in
 
 - new univariate discrete distribution → `M_STATS_PROBDIST_DISCRETE`
 - new reusable special-function kernel → `M_STATS_PROBDIST_SPECIALFUNCS`
-- new matrix/multivariate support → separate future `K_MAT_*` project
+- new matrix/multivariate support → out of scope here; it belongs in a separate project
 
 ---
 

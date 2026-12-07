@@ -125,6 +125,7 @@ flowchart TD
     VBA --> CT
     VBA --> DS
 
+    NF --> SF
     NF --> CORE
     TF --> SF
     TF --> CORE
@@ -190,6 +191,12 @@ flowchart TD
 | [Testing and Regression Harness](Testing-and-Regression-Harness) | Manual and automated regression layers |
 | [Excel VBA CI](Excel-VBA-CI) | Self-hosted runner workflow |
 | [Troubleshooting](Troubleshooting) | Common issues and practical remedies |
+| [Probability functions](Probability-functions) | Density, cumulative, survival and quantile read through one example |
+| [Choosing a distribution](Choosing-a-distribution) | Candidate families by variable type, support and assumptions |
+| [Accuracy Envelopes and Validated Domains](Accuracy-Envelopes-and-Validated-Domains) | Measured regimes, runtime limits and recorded limitations |
+| [Numerical Defects and Remediations](Numerical-Defects-and-Remediations) | What independent review found and how it was fixed |
+| [Evidence and Provenance](Evidence-and-Provenance) | How a measurement becomes a contract |
+| [Excel Comparison](Excel-Comparison) | Measured head-to-head against Excel's native functions |
 
 ---
 
@@ -213,7 +220,7 @@ Explicitly out of scope for this repository:
 - covariance-matrix infrastructure;
 - general linear-algebra utilities.
 
-Those are a better fit for a separate future `K_MAT_*` project.
+Those belong in a separate project.
 
 ---
 

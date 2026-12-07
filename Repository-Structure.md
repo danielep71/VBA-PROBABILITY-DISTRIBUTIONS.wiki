@@ -15,11 +15,17 @@ VBA-PROBABILITY-DISTRIBUTIONS/
 ├─ docs/
 ├─ src/
 ├─ tests/
+├─ tools/
 ├─ README.md
+├─ INSTALLATION.md
 ├─ CONTRIBUTING.md
-├─ LICENSE
+├─ RELEASING.md
+├─ CHANGELOG.md
 ├─ SECURITY.md
-└─ CODE_OF_CONDUCT.md
+├─ CODE_OF_CONDUCT.md
+├─ LICENSE
+├─ VERSION
+└─ index.html
 ```
 
 ---
@@ -46,6 +52,12 @@ Contains the deterministic regression harness:
 - `M_STATS_PROBDIST_TEST.bas`
 
 This is the authoritative in-VBA validation surface.
+
+---
+
+## `tools/`
+
+Contains the repository's static checks and release tooling. See `tools/README.md`.
 
 ---
 
@@ -84,13 +96,13 @@ Contains the PowerShell support used to drive Excel through COM during the regre
 
 ## `assets/`
 
-Contains repository graphics such as banners and social images.
+Contains repository graphics (banners and social images), the calculated visual guides as editable SVG with matching PNG, and the files of the project page.
 
 ---
 
 ## `docs/`
 
-Contains supporting technical documentation such as the CI guide.
+Contains supporting technical documentation: the CI guide, the Excel certification contract, the public API listing, the user manual and the visual guides.
 
 ---
 

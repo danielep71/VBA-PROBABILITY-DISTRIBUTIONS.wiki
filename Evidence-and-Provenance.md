@@ -91,9 +91,9 @@ silently downgrading affected contracts to non-blocking.
 
 ## 🤖 Layer 4 — Self-testing CI
 
-The hosted [Accuracy Gate workflow](https://github.com/danielep71/VBA-PROBABILITY-DISTRIBUTIONS/blob/main/.github/workflows/accuracy-gate.yml) runs on every pull request and push to `main`, without path filters. It runs evaluator, manifest and evidence-tool proofs before the numerical verdict, then checks source claims, generated artifacts and the independent holdout. The [verification-depth contract](https://github.com/danielep71/VBA-PROBABILITY-DISTRIBUTIONS/blob/main/docs/VERIFICATION_DEPTH.md) covered 14 mandatory controls at the 2026-09-30 baseline; the 2026-10-29 check at `7c4afe8` passes with 18 controls.
+The hosted [Accuracy Gate workflow](https://github.com/danielep71/VBA-PROBABILITY-DISTRIBUTIONS/blob/main/.github/workflows/accuracy-gate.yml) runs on every pull request and every push to `main` or a `release/**` branch, without path filters. It runs evaluator, manifest and evidence-tool proofs before the numerical verdict, then checks source claims, generated artifacts and the independent holdout. The [verification-depth contract](https://github.com/danielep71/VBA-PROBABILITY-DISTRIBUTIONS/blob/main/docs/VERIFICATION_DEPTH.md) lists every control that can block or certify release evidence; its inventory is [`verification_depth.json`](https://github.com/danielep71/VBA-PROBABILITY-DISTRIBUTIONS/blob/v1.0.0/benchmark/verification_depth.json).
 
-A separate self-hosted Windows/Excel workflow imports exact source into an isolated workbook and runs the deterministic regression harness. It does not export the accuracy grids. Green portable fixtures and green numerical summaries do not themselves validate a retained live export certificate. Since #67, the Accuracy Gate also validates the retained record explicitly with `check_excel_certification.py --record excel_regression_record.json --require-pass`; final release-candidate binding remains a separate requirement (#76).
+A separate self-hosted Windows/Excel workflow imports exact source into an isolated workbook and runs the deterministic regression harness. It does not export the accuracy grids. Green portable fixtures and green numerical summaries do not themselves validate a retained live export certificate. Since #67, the Accuracy Gate also validates the retained record explicitly with `check_excel_certification.py --record excel_regression_record.json --require-pass`; the binding of the release certification to the exact tagged commit was completed in #76.
 
 ## 🧪 Why the layers are not redundant
 
@@ -114,7 +114,7 @@ thresholds it still carried in its own table.
 Rerunning the analyzer against the current registry would have failed two
 contracts by 12.9× and 550×. It was found by an external reviewer.
 
-**What changed as a result:** CI evaluates the holdout against the current registry and checks the regenerated summary. A separate holdout source/grid manifest now blocks stale evidence. The remaining export-certification work is tracked by #29; historical threshold fitting on holdout observations is recorded above and must not be presented as untouched validation of those fitted thresholds.
+**What changed as a result:** CI evaluates the holdout against the current registry and checks the regenerated summary. A separate holdout source/grid manifest now blocks stale evidence. The export-certification work of #29 is closed; historical threshold fitting on holdout observations is recorded above and must not be presented as untouched validation of those fitted thresholds.
 
 > [!TIP]
 > The general lesson: a check that has never been observed to fail is not yet a
@@ -132,7 +132,7 @@ Follow the repository's [fresh-export procedure](https://github.com/danielep71/V
 4. Regenerate summaries after the manifests.
 5. Commit the evidence together and validate both export claims against committed grid bytes.
 
-A bare `write_manifest.py` invocation now refuses. A byte-identical export requires independent canonical certification; neither a flag nor an unchanged CSV proves that Excel ran. **Correction — 2026-10-29:** the earlier #47 digest mismatch was repaired in #67 with an evidence-backed correction trail, without changing observations, run counts or timestamps. Do not hand-edit a record to manufacture PASS; holdout export certification (#29) and exact release-candidate binding (#76) remain outstanding.
+A bare `write_manifest.py` invocation now refuses. A byte-identical export requires independent canonical certification; neither a flag nor an unchanged CSV proves that Excel ran. **Correction — 2026-10-29:** the earlier #47 digest mismatch was repaired in #67 with an evidence-backed correction trail, without changing observations, run counts or timestamps. Do not hand-edit a record to manufacture PASS; holdout export certification (#29) and the exact release binding (#76) were completed before v1.0.0.
 
 ## 🔗 Related pages
 

@@ -38,6 +38,8 @@ Valid underflow to zero is also treated as a legitimate numerical result when ap
 | predictable numerical overflow | `#NUM!` | result or required intermediate cannot be represented safely |
 | non-representable density pole | `#NUM!` | density diverges at a support boundary |
 | iteration / convergence failure | `#NUM!` | solver or kernel did not establish a reliable result |
+| result beyond the `Double` range | `#NUM!` | a quantile or moment larger than the largest `Double` |
+| undefined logarithm | `#NUM!` | `LogPMF` of an outcome with probability zero |
 | unexpected runtime failure | `#VALUE!` | unanticipated execution-path failure |
 
 ---
@@ -101,7 +103,7 @@ The numerical UDFs are designed to avoid:
 
 - modal UI prompts;
 - hidden `MsgBox` interactions;
-- silent clipping of invalid parameters;
+- silent clipping of invalid parameters (the one exception is `K_STATS_NormalStandard_InverseCumulativeFast`, which moves a probability at or below 0 or at or above 1 slightly inside the interval, has no `Status` argument and never returns an error value);
 - arbitrary output on non-convergent paths.
 
 ---

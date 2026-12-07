@@ -34,6 +34,12 @@ Test_STATS_PROBDIST_RunContinuous
 Test_STATS_PROBDIST_RunDiscrete
 ```
 
+The slow study batteries are kept apart from the pull-request regression and run with a separate entry point:
+
+```vba
+Test_STATS_PROBDIST_RunStudies
+```
+
 ---
 
 ## 🧱 Suite order

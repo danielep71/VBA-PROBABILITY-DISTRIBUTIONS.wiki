@@ -67,7 +67,7 @@ It is also where the numerical importance of **direct tails** is easiest to demo
 
 ### Standard Normal CDF
 
-Implemented through a stable approximation strategy with explicit tail orientation. The implementation avoids naïve use of a central formula everywhere.
+Implemented through a stable approximation strategy with explicit tail orientation. The CDF and survival use the shared upper-tail kernel `PROB_NormalUpperTail`, which returns the tail to full relative precision wherever it is a normal `Double` (#72). The implementation avoids naïve use of a central formula everywhere.
 
 ### Standard Normal survival
 
@@ -82,6 +82,8 @@ This prevents catastrophic cancellation in far-right tails.
 ### Standard Normal inverse
 
 Uses an Acklam-style seed with controlled refinement.
+
+`K_STATS_NormalStandard_InverseCumulativeFast` uses the raw, unrefined Acklam kernel for speed. It returns a `Double`, has no `Status` argument and never returns an error value: a probability at or below 0 or at or above 1 is moved slightly inside the interval. It is less accurate than the refined inverse; use it only when the probability has already been validated.
 
 ### Interval probabilities
 

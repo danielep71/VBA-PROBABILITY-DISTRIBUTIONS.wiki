@@ -86,20 +86,22 @@ Across 29 cases spanning all 15 families:
 | Both **reference grade** | 15 |
 | Listed Excel formula unavailable/unusable; library usable | 12 |
 | Both usable; Beta survival favours the library grade | 1 |
-| Both usable; large-df Student t favours Excel grade | 1 |
+| Both usable; large-df Student t favours Excel grade (committed observation, before #34) | 1 |
 
 The twelve break down as **8 cases returning zero correct digits** (all `1 - CDF`
 deep tails) and **4 where Excel has no function at all**.
 
 ### The one case where the library is behind
 
-`T.DIST.RT(2, 1E7)` — Excel full precision, library 10 correct digits.
+`T.DIST.RT(2, 1E7)` — Excel full precision, library 10 correct digits in the committed observation.
 
-It is reported rather than omitted. The cause is diagnosed: the incomplete-beta
+That observation predates the large-df route of #34. The point is now served by that route, whose contract is `StudentT_Survival.envelope_domain.output_rel`, so the recorded library result and this grade will change at the next export of the grid. The comparison record still holds the earlier value.
+
+It is reported rather than omitted. The cause of the recorded result was diagnosed: the incomplete-beta
 continued fraction is ill-conditioned when `A ≫ B` and `X → 1`. Ten digits remains
 above the study's reporting threshold but below its reference threshold; suitability still depends on the application; see [Numerical Defects and Remediations](Numerical-Defects-and-Remediations).
 
-The 2026-09-30 audit reproduced these counts by rerunning the analyzer on the committed observations, not by running a fresh Excel export. In the closeness column, Excel leads in eight cases: seven have both sides at reference grade, and the ninth is the large-df Student t case above.
+The 2026-09-30 audit reproduced these counts by rerunning the analyzer on the committed observations, not by running a fresh Excel export. In the closeness column, Excel leads in eight cases: seven have both sides at reference grade, and the eighth is the large-df Student t case above.
 
 ## 🔬 Method
 

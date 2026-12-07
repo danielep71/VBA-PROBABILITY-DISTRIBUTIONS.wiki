@@ -193,12 +193,13 @@ Documented rather than hidden; see
 [`benchmark/numerical_limitations.csv`](https://github.com/danielep71/VBA-PROBABILITY-DISTRIBUTIONS/blob/main/benchmark/numerical_limitations.csv)
 for the authoritative register.
 
-The most notable: **Student t survival at very large df**. The incomplete-beta
-continued fraction is ill-conditioned when `A ≫ B` and `X → 1`; every Lentz step
-computes `d = 1 + aa·d` with `aa ≈ −1`. At `t = 2, df = 1E7` the library returns
-10 correct digits where Excel returns full precision. Below reference grade,
-above this comparison study's six-digit reporting threshold, but not a guarantee for every application; it is recorded in the
-[Excel comparison](Excel-Comparison).
+The register records, among others:
+
+- the Student t tail just below the large-degrees-of-freedom route and at the seams between routes, where the incomplete-beta continued fraction is less accurate and the result is not monotone across a seam (characterized; measured in Excel; measurement and decision planned for v1.0.2);
+- the interior quantile of the Beta and F inverses when the shapes are tiny, a representability limit and not a solver failure;
+- the far-side tiny-probability pair member of the beta inverse (characterized; not measured in Excel).
+
+The earlier failure of the Student t survival at `t = 2`, `df = 1E7` belongs to the route that the large-degrees-of-freedom work of #34 and #213 replaced for that region. The committed observation of that point in the [Excel comparison](Excel-Comparison) predates #34.
 
 ---
 

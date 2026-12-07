@@ -37,6 +37,10 @@ This module is not a distribution family. It is infrastructure.
 - inverse incomplete beta;
 - incomplete gamma `P` and `Q`;
 - inverse incomplete gamma;
+- the shared standard-normal upper-tail kernel `PROB_NormalUpperTail`;
+- `Log(Gamma(1 + X))` for small `X` without forming `1 + X` (`PROB_TryLogGamma1p`);
+- the routed incomplete-gamma tails and the double-double entry points behind them;
+- the near-one incomplete-beta tail and the pair reconstruction of the beta inverse;
 - approximations and convergence helpers.
 
 **Design note:**
@@ -58,7 +62,7 @@ This is the mathematical bridge between raw numerics and the probability familie
 - Lognormal moments and parameter conversion.
 
 **Design note:**
-This module contains the most visible examples of direct tail handling.
+This module contains the most visible examples of direct tail handling. Its CDF, survival and Lognormal paths call the shared tail kernel `PROB_NormalUpperTail` in `SPECIALFUNCS`.
 
 ---
 
@@ -152,7 +156,8 @@ Contains the PowerShell runner used by Excel CI.
 Contains:
 
 - Excel regression workflow;
-- benchmark accuracy-gate workflow.
+- benchmark accuracy-gate workflow;
+- the static checks, CodeQL, link check, release and study workflows.
 
 ### `benchmark/`
 Contains:
@@ -164,7 +169,10 @@ Contains:
 - generated summaries.
 
 ### `docs/`
-Contains supporting technical documentation, including CI notes.
+Contains supporting technical documentation: CI notes, the Excel certification contract, the public API listing, the user manual and the visual guides.
+
+### `tools/`
+Contains the repository's static checks and release tooling; see `tools/README.md`.
 
 ---
 
@@ -178,7 +186,7 @@ Contains supporting technical documentation, including CI notes.
 | a new discrete family | `DISCRETE` |
 | a test suite or regression case | `TEST` |
 | benchmark export or analysis support | `benchmark/` |
-| matrix / vector / multivariate support | separate future `K_MAT_*` project |
+| matrix / vector / multivariate support | a separate project; out of scope here |
 
 ---
 

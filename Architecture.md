@@ -94,7 +94,7 @@ Many apparently different probability distributions are built from the same deep
 Examples:
 
 - Student t, F, Beta, and Binomial all depend on incomplete-beta structures.
-- Gamma, Chi-square, Poisson, and Exponential depend on incomplete-gamma structures.
+- Gamma, Chi-square, and Poisson depend on incomplete-gamma structures.
 
 This layer therefore prevents duplication and keeps numerical improvements reusable.
 
