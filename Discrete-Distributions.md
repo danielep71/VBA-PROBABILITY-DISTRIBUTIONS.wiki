@@ -195,6 +195,14 @@ Discrete PMFs can underflow to zero even when the mathematical probability is no
 
 ---
 
+## 🖼️ In the demo workbook
+
+The Discrete sheet of the demo workbook reads one threshold of a Binomial count five ways, exactly, at most, fewer than, at least and more than k, each with its formula, and shows that discrete quantiles are steps.
+
+![Discrete sheet: a Binomial with n = 100 and p = 0.02, the probability of exactly, at most, fewer than, at least and more than k = 5 defaults with each formula, the quantile at q = 0.99, and bar charts of the mass and the cumulative steps.](https://raw.githubusercontent.com/danielep71/VBA-PROBABILITY-DISTRIBUTIONS/main/assets/demo-discrete.png)
+
+Desktop Excel 16.0 build 20729, default inputs. [All demo screenshots, provenance and regeneration](https://github.com/danielep71/VBA-PROBABILITY-DISTRIBUTIONS/blob/main/docs/visuals/demo-screenshots.md) · [Demo workbook](https://github.com/danielep71/VBA-PROBABILITY-DISTRIBUTIONS/blob/main/examples/demo/README.md)
+
 ## 🔎 Related pages
 
 - [Testing and Regression Harness](Testing-and-Regression-Harness)

@@ -45,6 +45,14 @@ Geometric and Negative Binomial count **failures**, not trials. The Negative Bin
 
 Consult the public API, accuracy contracts and numerical limitations linked in the companion. Mathematical support does not guarantee numerical accuracy over the full parameter domain. This guide adds no fitting algorithm, executable VBA change or Excel certification.
 
+## 🖼️ See how a parameter changes the shape
+
+The Parameters sheet of the demo workbook varies one parameter over four values with the others fixed, and tabulates mean, standard deviation, skewness and a tail probability for each curve.
+
+![Parameter Effects sheet: the Normal standard deviation varied over 0.5, 1, 1.5 and 2 with the mean fixed at 0, a table of mean, standard deviation, skewness and P(X > mean + 3 sd) for each curve, and the four density and cumulative curves.](https://raw.githubusercontent.com/danielep71/VBA-PROBABILITY-DISTRIBUTIONS/main/assets/demo-parameters.png)
+
+Desktop Excel 16.0 build 20729, default inputs. [All demo screenshots, provenance and regeneration](https://github.com/danielep71/VBA-PROBABILITY-DISTRIBUTIONS/blob/main/docs/visuals/demo-screenshots.md) · [Demo workbook](https://github.com/danielep71/VBA-PROBABILITY-DISTRIBUTIONS/blob/main/examples/demo/README.md)
+
 ## 📚 Background and provenance
 
 [NIST/SEMATECH: Probability distributions](https://www.itl.nist.gov/div898/handbook/eda/section3/eda36.htm) provides methodological background. The repository manifest and validators remain authoritative for implemented conventions.

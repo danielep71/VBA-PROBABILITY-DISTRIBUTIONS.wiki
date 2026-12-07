@@ -86,6 +86,14 @@ The degrees of freedom are not restricted to integers. They are treated as posit
 
 ---
 
+## 🖼️ Student t in the demo workbook
+
+The Risk sheet of the demo workbook compares value at risk and expected shortfall under a Normal and a Student t with 4 degrees of freedom at the same variance: the heavier t tail moves both measures.
+
+![Risk sheet: value at risk and expected shortfall of a 1,000,000 position over 10 days at 99%, Normal against Student t with 4 degrees of freedom at the same variance, the loss densities with both VaR lines, and P(L > x) on a log scale.](https://raw.githubusercontent.com/danielep71/VBA-PROBABILITY-DISTRIBUTIONS/main/assets/demo-risk.png)
+
+Desktop Excel 16.0 build 20729, default inputs. [All demo screenshots, provenance and regeneration](https://github.com/danielep71/VBA-PROBABILITY-DISTRIBUTIONS/blob/main/docs/visuals/demo-screenshots.md) · [Demo workbook](https://github.com/danielep71/VBA-PROBABILITY-DISTRIBUTIONS/blob/main/examples/demo/README.md)
+
 ## ⚠️ Numerical notes
 
 ### Student t

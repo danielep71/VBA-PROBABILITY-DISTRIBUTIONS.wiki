@@ -34,6 +34,14 @@ This is why the repository exposes direct survival functions for all the importa
 
 ---
 
+## 🖼️ Direct tails in the demo workbook
+
+The Tails sheet of the demo workbook sets the direct survival path against `1 - CDF` for the Standard Normal from z = 1 to 40: the first keeps about 16 correct digits, the second falls to 0 near depth 16.
+
+![Extreme Tails sheet: the Standard Normal upper tail from z = 1 to 40, correct digits of the direct survival path staying near 16 while 1 - CDF falls to 0 near depth 16, and the log10 of the values down to the Double range limit 2.2E-308.](https://raw.githubusercontent.com/danielep71/VBA-PROBABILITY-DISTRIBUTIONS/main/assets/demo-tails.png)
+
+Desktop Excel 16.0 build 20729, default inputs. [All demo screenshots, provenance and regeneration](https://github.com/danielep71/VBA-PROBABILITY-DISTRIBUTIONS/blob/main/docs/visuals/demo-screenshots.md) · [Demo workbook](https://github.com/danielep71/VBA-PROBABILITY-DISTRIBUTIONS/blob/main/examples/demo/README.md)
+
 ## 2️⃣ Why direct inverse survival matters
 
 Similarly:

@@ -89,6 +89,18 @@ It documents:
 
 ---
 
+## 🖼️ The demo workbook
+
+The demo workbook shows the library at work in desktop Excel: its results come from `K_STATS_` worksheet formulas. The Home sheet lists what it shows and needs; the Explorer sheet computes any distribution from editable inputs.
+
+![Home sheet of the demo workbook: the navigation bar on the left, then three tables, what the workbook shows, what it needs (Excel 365 or 2024 for Windows, macros enabled) and how to use it.](https://raw.githubusercontent.com/danielep71/VBA-PROBABILITY-DISTRIBUTIONS/main/assets/demo-home.png)
+
+![Distribution Explorer sheet: editable inputs for a Normal distribution with mean 0 and standard deviation 1, the input status with macros enabled, single-point results, the start of a spilled grid of density, survival and cumulative values, and density and cumulative charts from -4 to 4.](https://raw.githubusercontent.com/danielep71/VBA-PROBABILITY-DISTRIBUTIONS/main/assets/demo-explorer.png)
+
+Desktop Excel 16.0 build 20729, default inputs. [All demo screenshots, provenance and regeneration](https://github.com/danielep71/VBA-PROBABILITY-DISTRIBUTIONS/blob/main/docs/visuals/demo-screenshots.md) · [Demo workbook](https://github.com/danielep71/VBA-PROBABILITY-DISTRIBUTIONS/blob/main/examples/demo/README.md)
+
+---
+
 ## 🏗️ Library map
 
 ```mermaid

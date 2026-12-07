@@ -237,6 +237,14 @@ This avoids loss of precision when the central probability is extremely close to
 
 ---
 
+## 🖼️ Try it in the demo workbook
+
+The Explorer sheet of the demo workbook calls the same functions from editable inputs: choose a distribution and its parameters, and the single-point results, a spilled grid and the charts update.
+
+![Distribution Explorer sheet: editable inputs for a Normal distribution with mean 0 and standard deviation 1, the input status with macros enabled, single-point results, the start of a spilled grid of density, survival and cumulative values, and density and cumulative charts from -4 to 4.](https://raw.githubusercontent.com/danielep71/VBA-PROBABILITY-DISTRIBUTIONS/main/assets/demo-explorer.png)
+
+Desktop Excel 16.0 build 20729, default inputs. [All demo screenshots, provenance and regeneration](https://github.com/danielep71/VBA-PROBABILITY-DISTRIBUTIONS/blob/main/docs/visuals/demo-screenshots.md) · [Demo workbook](https://github.com/danielep71/VBA-PROBABILITY-DISTRIBUTIONS/blob/main/examples/demo/README.md)
+
 ## 🔎 What to read next
 
 - [Architecture](Architecture)

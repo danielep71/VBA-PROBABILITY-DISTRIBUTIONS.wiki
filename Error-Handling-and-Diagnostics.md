@@ -69,6 +69,14 @@ End If
 
 ---
 
+## 🖼️ In the demo workbook
+
+The Diagnostics sheet of the demo workbook shows what one function returns on valid input, at the edge of its support and on input it refuses, with the `Status` it reports and a sweep that returns `#NUM!` where the domain ends.
+
+![Errors and Diagnostics sheet: K_STATS_Gamma_InverseCumulative(0.95, 2, 1.5) returning 7.1158 with an empty Status, what the result means, the domain of the function, a sweep of the probability from 0 to 1 with 99 numbers and 2 #NUM!, and the chart of the returned values.](https://raw.githubusercontent.com/danielep71/VBA-PROBABILITY-DISTRIBUTIONS/main/assets/demo-diagnostics.png)
+
+Desktop Excel 16.0 build 20729, default inputs. [All demo screenshots, provenance and regeneration](https://github.com/danielep71/VBA-PROBABILITY-DISTRIBUTIONS/blob/main/docs/visuals/demo-screenshots.md) · [Demo workbook](https://github.com/danielep71/VBA-PROBABILITY-DISTRIBUTIONS/blob/main/examples/demo/README.md)
+
 ## 🎯 Why this matters
 
 This design gives users three important benefits:

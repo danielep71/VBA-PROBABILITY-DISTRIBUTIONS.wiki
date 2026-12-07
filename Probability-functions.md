@@ -37,6 +37,14 @@ Import the production modules according to Getting Started, then enter:
 
 Format cells to six decimals if desired; do not replace B4 with the rounded label 0.841345. Survival is mathematically 1 − F, but direct Survival avoids loss from subtracting a rounded CDF near one. Direct inverse survival is available for Standard Normal, Normal and Lognormal; availability differs across families.
 
+## 🖼️ In the demo workbook
+
+The Probabilities sheet of the demo workbook reads the same four quantities for two points: lower, upper and interval probabilities, and the quantile that inverts them, with its round-trip check.
+
+![Probabilities and Quantiles sheet: a Normal(0, 1) with points a = -1.2 and b = 1.2, the lower, upper and interval probabilities, the quantile at p = 0.95 with its round-trip check, and the density with P(X <= a) and P(a < X <= b) shaded.](https://raw.githubusercontent.com/danielep71/VBA-PROBABILITY-DISTRIBUTIONS/main/assets/demo-probabilities.png)
+
+Desktop Excel 16.0 build 20729, default inputs. [All demo screenshots, provenance and regeneration](https://github.com/danielep71/VBA-PROBABILITY-DISTRIBUTIONS/blob/main/docs/visuals/demo-screenshots.md) · [Demo workbook](https://github.com/danielep71/VBA-PROBABILITY-DISTRIBUTIONS/blob/main/examples/demo/README.md)
+
 ## 🧪 Scope and provenance
 
 The curves and annotations are reproducible mathematical illustrations, not new Excel execution or release certification. The committed generator checks API names and independently verifies the reference values with mpmath at 80 decimal digits. The companion documents regeneration and numerical tolerances.

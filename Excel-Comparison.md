@@ -125,6 +125,14 @@ The demo workbook's Comparison sheet adds a third implementation to the same 29 
 
 These are 29 selected cases, chosen to show difficult tails, with one value each: not a systematic study of SciPy. Near 16 digits a difference of one or two digits rarely matters in use; the gap that matters is the one with the `1 - CDF` formulas above. The digits come from one recorded Distribution Explorer run (47860207443, Excel 16.0 build 20729), kept in [`benchmark/excel_comparison/scipy_comparison_47860207443.json`](https://github.com/danielep71/VBA-PROBABILITY-DISTRIBUTIONS/blob/release/1.0.1/benchmark/excel_comparison/scipy_comparison_47860207443.json).
 
+## 🖼️ The Comparison sheet
+
+The demo workbook's Comparison sheet reads one case four ways, Excel's own function, the library and SciPy against the 50-digit reference, and charts the correct digits of every case.
+
+![Comparison sheet: the case normal survival at z = 8 read four ways, Excel's 1-NORM.S.DIST(8,TRUE) giving 0 correct digits, the library 15.8 and SciPy 14.2 against a 50-digit mpmath reference, and a bar chart of correct digits for every case.](https://raw.githubusercontent.com/danielep71/VBA-PROBABILITY-DISTRIBUTIONS/main/assets/demo-comparison.png)
+
+Desktop Excel 16.0 build 20729, default inputs. [All demo screenshots, provenance and regeneration](https://github.com/danielep71/VBA-PROBABILITY-DISTRIBUTIONS/blob/main/docs/visuals/demo-screenshots.md) · [Demo workbook](https://github.com/danielep71/VBA-PROBABILITY-DISTRIBUTIONS/blob/main/examples/demo/README.md)
+
 ## 🔬 Method
 
 Both columns are evaluated through `Application.Evaluate`, so each is exercised
