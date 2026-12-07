@@ -103,6 +103,28 @@ above the study's reporting threshold but below its reference threshold; suitabi
 
 The 2026-09-30 audit reproduced these counts by rerunning the analyzer on the committed observations, not by running a fresh Excel export. In the closeness column, Excel leads in eight cases: seven have both sides at reference grade, and the eighth is the large-df Student t case above.
 
+## 🐍 And against SciPy, on the same cases
+
+The demo workbook's Comparison sheet adds a third implementation to the same 29 cases: SciPy 1.17.1, graded against the same 50-digit mpmath reference. SciPy is compared, not used as the reference. Counting a difference of one correct digit or more:
+
+| Outcome | Cases |
+|---|---:|
+| Library and SciPy within one digit | 22 |
+| Library ahead | 5 |
+| SciPy ahead | 2 |
+
+| Case | Library digits | SciPy digits |
+|---|---:|---:|
+| Standard normal survival, `z = 8` | 15.8 | 14.2 |
+| Standard normal survival, `z = 15` | 16.0 | 13.8 |
+| Chi-square survival, deep tail | 16.0 | 14.2 |
+| Gamma survival, deep | 16.0 | 14.9 |
+| Poisson survival, deep | 15.4 | 13.5 |
+| Weibull survival, deep | 13.4 | 16.0 |
+| Binomial survival, deep | 14.6 | 15.9 |
+
+These are 29 selected cases, chosen to show difficult tails, with one value each: not a systematic study of SciPy. Near 16 digits a difference of one or two digits rarely matters in use; the gap that matters is the one with the `1 - CDF` formulas above. The digits come from one recorded Distribution Explorer run (47860207443, Excel 16.0 build 20729), kept in [`benchmark/excel_comparison/scipy_comparison_47860207443.json`](https://github.com/danielep71/VBA-PROBABILITY-DISTRIBUTIONS/blob/release/1.0.1/benchmark/excel_comparison/scipy_comparison_47860207443.json).
+
 ## 🔬 Method
 
 Both columns are evaluated through `Application.Evaluate`, so each is exercised
