@@ -123,7 +123,7 @@ The demo workbook's Comparison sheet adds a third implementation to the same 29 
 | Weibull survival, deep | 13.4 | 16.0 |
 | Binomial survival, deep | 14.6 | 15.9 |
 
-These are 29 selected cases, chosen to show difficult tails, with one value each: not a systematic study of SciPy. Near 16 digits a difference of one or two digits rarely matters in use; the gap that matters is the one with the `1 - CDF` formulas above. The digits come from one recorded Distribution Explorer run (47860207443, Excel 16.0 build 20729), kept in [`benchmark/excel_comparison/scipy_comparison_47860207443.json`](https://github.com/danielep71/VBA-PROBABILITY-DISTRIBUTIONS/blob/release/1.0.1/benchmark/excel_comparison/scipy_comparison_47860207443.json).
+These are 29 selected cases, chosen to show difficult tails, with one value each: not a systematic study of SciPy. Near 16 digits a difference of one or two digits rarely matters in use; the gap that matters is the one with the `1 - CDF` formulas above. The digits come from one recorded Distribution Explorer run (47860207443, Excel 16.0 build 20729), kept in [`benchmark/excel_comparison/scipy_comparison_47860207443.json`](https://github.com/danielep71/VBA-PROBABILITY-DISTRIBUTIONS/blob/caef732253535d69f7ee48924ba086a9477206b1/benchmark/excel_comparison/scipy_comparison_47860207443.json).
 
 ## 🖼️ The Comparison sheet
 
