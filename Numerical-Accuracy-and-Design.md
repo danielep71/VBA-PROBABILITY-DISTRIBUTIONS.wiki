@@ -32,6 +32,12 @@ If `CDF(x)` has rounded to exactly `1`, then the computed survival becomes `0` e
 
 This is why the repository exposes direct survival functions for all the important families.
 
+![Relative error of 1 − F(z) and of direct Survival for the Standard Normal upper tail, z from 0 to 40, against an 80-digit reference. 1 − F(z) loses accuracy as z grows and rounds to zero at z = 8.3; direct Survival stays below 2e-13 up to z = 37, loses digits in the subnormal range from about z = 37.5 and is zero from z = 38.5. A table gives four worked values and a panel shows a Poisson log-probability that stays representable when the probability underflows.](https://raw.githubusercontent.com/danielep71/VBA-PROBABILITY-DISTRIBUTIONS/011b5e2cc40fad01d34a5825e6945e89e17af8a2/assets/tail-aware.png)
+
+Subtracting a rounded cumulative probability from one loses the upper tail long before it leaves the Double range; computing the tail directly keeps it until it truly underflows. Illustration in binary64, not a certified result.
+
+[Editable SVG](https://github.com/danielep71/VBA-PROBABILITY-DISTRIBUTIONS/blob/011b5e2cc40fad01d34a5825e6945e89e17af8a2/assets/tail-aware.svg) · [Accessible explanation, worked values and generator](https://github.com/danielep71/VBA-PROBABILITY-DISTRIBUTIONS/blob/011b5e2cc40fad01d34a5825e6945e89e17af8a2/docs/visuals/tail-aware.md)
+
 ---
 
 ## 🖼️ Direct tails in the demo workbook

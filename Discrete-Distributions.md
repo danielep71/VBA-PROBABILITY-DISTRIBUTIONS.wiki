@@ -4,6 +4,8 @@ Module: `M_STATS_PROBDIST_DISCRETE`
 
 This page documents the discrete probability layer.
 
+How the parameters change the shape of the Normal, Student t, Gamma and Poisson curves: [Parameter effects](https://github.com/danielep71/VBA-PROBABILITY-DISTRIBUTIONS/blob/011b5e2cc40fad01d34a5825e6945e89e17af8a2/docs/visuals/parameter-effects.md).
+
 ---
 
 ## 🌟 Families covered

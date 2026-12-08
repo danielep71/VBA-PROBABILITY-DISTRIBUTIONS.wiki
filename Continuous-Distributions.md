@@ -28,6 +28,16 @@ This module contains the public worksheet-facing APIs for the continuous familie
 
 ---
 
+## 🎛️ How the parameters change the shape
+
+![Six small multiples, one parameter varied at a time with three values each. Normal Mean shifts the curve. Normal StdDev widens it and lowers the peak. Student t DegreesFreedom thins the tails as it grows and approaches the Normal. Gamma Shape moves the curve from an exponential shape to a nearly symmetric hump. Gamma ScaleParam stretches the horizontal axis without changing the shape. Poisson Mean shifts and spreads the probability mass. A table summarises each effect.](https://raw.githubusercontent.com/danielep71/VBA-PROBABILITY-DISTRIBUTIONS/011b5e2cc40fad01d34a5825e6945e89e17af8a2/assets/parameter-effects.png)
+
+One parameter varied at a time, the others fixed. The curves use standard textbook formulas and every plotted point is checked against an 80-digit mpmath reference; the function and parameter names are checked against the public API. The figure is an illustration, not an Excel run.
+
+[Editable SVG](https://github.com/danielep71/VBA-PROBABILITY-DISTRIBUTIONS/blob/011b5e2cc40fad01d34a5825e6945e89e17af8a2/assets/parameter-effects.svg) · [Accessible explanation, worksheet mapping and generator](https://github.com/danielep71/VBA-PROBABILITY-DISTRIBUTIONS/blob/011b5e2cc40fad01d34a5825e6945e89e17af8a2/docs/visuals/parameter-effects.md)
+
+---
+
 ## 1️⃣ Gamma
 
 ### Parameterization
