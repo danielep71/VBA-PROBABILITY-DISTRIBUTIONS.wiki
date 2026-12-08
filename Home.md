@@ -1,5 +1,11 @@
 # 📊 VBA Probability Distributions
 
+<p align="center">
+  <img src="https://raw.githubusercontent.com/danielep71/VBA-PROBABILITY-DISTRIBUTIONS/011b5e2cc40fad01d34a5825e6945e89e17af8a2/assets/banner.png"
+       alt="VBA Probability Distributions: densities, distribution functions, direct tails and inverses for 17 distributions, 112 worksheet functions, native Excel VBA. The standard Normal density, with the lower 5% tail below z = −1.6449 shaded."
+       width="100%">
+</p>
+
 > ### A premium, transparent, tail-aware numerical probability library for pure Excel VBA
 >
 > **Native special-function kernels · Stable probability algorithms · Direct survival functions · Safeguarded inverses · Continuous and discrete distributions · Regression and accuracy contracts**
