@@ -69,6 +69,8 @@ End If
 
 ---
 
+Step 6 of the [From inputs to results](https://github.com/danielep71/VBA-PROBABILITY-DISTRIBUTIONS/blob/fb92c3f720d4f935e45e06bddf1e5a915ab605ca/docs/visuals/inputs-to-results.md) diagram shows the two `#NUM!` cases of `K_STATS_Gamma_InverseCumulative` with their exact `Status` messages, and the `IsError` test in VBA.
+
 ## 🖼️ In the demo workbook
 
 The Diagnostics sheet of the demo workbook shows what one function returns on valid input, at the edge of its support and on input it refuses, with the `Status` it reports and a sweep that returns `#NUM!` where the domain ends.

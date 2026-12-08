@@ -7,6 +7,16 @@ This page is the practical entry point for installing, compiling, testing, and u
 
 ---
 
+## 🧭 From inputs to results
+
+![Six steps from a question to a checked result: choose the distribution, supply its parameters, select the function and the tail, calculate in a worksheet or in VBA, interpret the result and handle #NUM! and #VALUE! with the Status message. Worked example: the 95th percentile of a Gamma waiting time with shape 2 and scale 1.5 is 7.1158.](https://raw.githubusercontent.com/danielep71/VBA-PROBABILITY-DISTRIBUTIONS/fb92c3f720d4f935e45e06bddf1e5a915ab605ca/assets/inputs-to-results.png)
+
+One worked example through the six steps of every call, from the choice of a distribution to the handling of errors. The sections below follow the same order: import, first worksheet examples, the first VBA example and how results are returned.
+
+[Editable SVG](https://github.com/danielep71/VBA-PROBABILITY-DISTRIBUTIONS/blob/fb92c3f720d4f935e45e06bddf1e5a915ab605ca/assets/inputs-to-results.svg) · [Accessible step table, checks and regeneration](https://github.com/danielep71/VBA-PROBABILITY-DISTRIBUTIONS/blob/fb92c3f720d4f935e45e06bddf1e5a915ab605ca/docs/visuals/inputs-to-results.md)
+
+---
+
 ## 📦 Import order
 
 Import the standard modules in this order:
