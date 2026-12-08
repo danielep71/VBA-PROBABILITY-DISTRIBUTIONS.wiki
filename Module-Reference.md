@@ -6,6 +6,14 @@ This page describes the role of each source module in the repository.
 
 ## 📦 Source modules
 
+### How the modules fit together
+
+![The six production modules in three layers. CORE is the foundation, SPECIALFUNCS sits above it, and the four family modules (Normal family, t family, continuous, discrete) sit on top and use both. 112 public K_STATS functions in total. Import order is CORE, SPECIALFUNCS, then the families.](https://raw.githubusercontent.com/danielep71/VBA-PROBABILITY-DISTRIBUTIONS/011b5e2cc40fad01d34a5825e6945e89e17af8a2/assets/module-map.png)
+
+The six production modules in three layers. Every family module uses CORE and SPECIALFUNCS; none uses another family module. The counts are read from the source; the figure is an illustration, not a runtime trace.
+
+[Editable SVG](https://github.com/danielep71/VBA-PROBABILITY-DISTRIBUTIONS/blob/011b5e2cc40fad01d34a5825e6945e89e17af8a2/assets/module-map.svg) · [Accessible description and generator](https://github.com/danielep71/VBA-PROBABILITY-DISTRIBUTIONS/blob/011b5e2cc40fad01d34a5825e6945e89e17af8a2/docs/visuals/wiki-diagrams.md)
+
 ### `M_STATS_PROBDIST_CORE.bas`
 
 **Role:** shared numerical foundation.

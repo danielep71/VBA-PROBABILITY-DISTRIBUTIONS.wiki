@@ -52,6 +52,12 @@ Each contract defines:
 
 Each contract has a measured target and a guarantee. The guarantee gates the release; the target is reported. [`accuracy_guarantees.csv`](https://github.com/danielep71/VBA-PROBABILITY-DISTRIBUTIONS/blob/v1.0.0/benchmark/accuracy_guarantees.csv) lists both for every contract, with the basis of the guarantee, and is generated from the contracts by `benchmark/accuracy_tiers.py`. This page does not restate the figures.
 
+![Scatter of the accuracy contracts on log axes, measured target against guarantee. Forward contracts sit on a floor of 1e-13, inverse contracts on a floor of 1e-12, absolute contracts on the diagonal. No guarantee is stricter than its target.](https://raw.githubusercontent.com/danielep71/VBA-PROBABILITY-DISTRIBUTIONS/011b5e2cc40fad01d34a5825e6945e89e17af8a2/assets/accuracy-tiers.png)
+
+Each dot is a contract in `accuracy_guarantees.csv`: the guarantee is derived from the measured target by a fixed rule, and none is stricter than its target. The figure shows the policy, not the accuracy of any function.
+
+[Editable SVG](https://github.com/danielep71/VBA-PROBABILITY-DISTRIBUTIONS/blob/011b5e2cc40fad01d34a5825e6945e89e17af8a2/assets/accuracy-tiers.svg) · [Accessible description and generator](https://github.com/danielep71/VBA-PROBABILITY-DISTRIBUTIONS/blob/011b5e2cc40fad01d34a5825e6945e89e17af8a2/docs/visuals/wiki-diagrams.md)
+
 ### 2. Independent references
 
 References are generated independently from the VBA implementation.

@@ -31,6 +31,16 @@ defends against it mechanically.
 
 ---
 
+## 🔄 From a merged change to certified evidence
+
+![The Excel wave: merge, dispatch the Excel VBA Regression workflow, run on the self-hosted runner, download the artifact, apply it with apply_excel_export.py, a person commits the evidence as the direct child of the candidate, and the Accuracy Gate validates. A table lists which kinds of change need a wave.](https://raw.githubusercontent.com/danielep71/VBA-PROBABILITY-DISTRIBUTIONS/011b5e2cc40fad01d34a5825e6945e89e17af8a2/assets/evidence-pipeline.png)
+
+How a merged change becomes certified evidence: the Excel wave, the export applied by a person, and the Accuracy Gate. The table lists which kinds of change need a wave.
+
+[Editable SVG](https://github.com/danielep71/VBA-PROBABILITY-DISTRIBUTIONS/blob/011b5e2cc40fad01d34a5825e6945e89e17af8a2/assets/evidence-pipeline.svg) · [Accessible description and generator](https://github.com/danielep71/VBA-PROBABILITY-DISTRIBUTIONS/blob/011b5e2cc40fad01d34a5825e6945e89e17af8a2/docs/visuals/wiki-diagrams.md)
+
+---
+
 ## 🔐 Layer 1 — Observations bound to source
 
 The [main manifest](https://github.com/danielep71/VBA-PROBABILITY-DISTRIBUTIONS/blob/main/benchmark/observation_manifest.json) and [holdout manifest](https://github.com/danielep71/VBA-PROBABILITY-DISTRIBUTIONS/blob/main/benchmark/holdout/holdout_manifest.json) independently bind their observation grids to source, registry and environment. The main manifest covers the tracked VBA inventory; the holdout covers production modules and its exporter. The gate recomputes these bindings and blocks stale or missing evidence. Even a comment-only `.bas` edit can invalidate source provenance.

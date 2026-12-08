@@ -19,6 +19,14 @@ Most worksheet-facing functions return `Variant` so they can return either:
 - a valid `Double`, or
 - a worksheet error such as `CVErr(xlErrNum)` or `CVErr(xlErrValue)`.
 
+### Anatomy of a public call
+
+![Flowchart of K_STATS_Gamma_Density: initialize, validate inputs, check the validated envelope, handle the support boundary, compute with guarded kernels and return a Double. Invalid inputs, an unsupported magnitude, a density pole and a failed kernel return #NUM!; any unexpected runtime error returns #VALUE!; valid underflow returns 0.](https://raw.githubusercontent.com/danielep71/VBA-PROBABILITY-DISTRIBUTIONS/011b5e2cc40fad01d34a5825e6945e89e17af8a2/assets/call-flow.png)
+
+The path of one public call, `K_STATS_Gamma_Density`, from validation to the returned `Double` or worksheet error. The figure is an illustration, not an Excel run.
+
+[Editable SVG](https://github.com/danielep71/VBA-PROBABILITY-DISTRIBUTIONS/blob/011b5e2cc40fad01d34a5825e6945e89e17af8a2/assets/call-flow.svg) · [Accessible description and generator](https://github.com/danielep71/VBA-PROBABILITY-DISTRIBUTIONS/blob/011b5e2cc40fad01d34a5825e6945e89e17af8a2/docs/visuals/wiki-diagrams.md)
+
 ---
 
 ## ✅ Normal successful outcomes
