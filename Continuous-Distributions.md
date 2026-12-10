@@ -154,5 +154,6 @@ All these families include direct survival functions because even mathematically
 ## 🔎 Related pages
 
 - [Special Functions and Numerical Kernels](Special-Functions-and-Numerical-Kernels)
+- [Probability Lab — Parameter Effects](https://danielep71.github.io/VBA-PROBABILITY-DISTRIBUTIONS/lab/#parameter-effects) — exploratory browser view of how parameters move a curve (not certified)
 - [Numerical Accuracy and Design](Numerical-Accuracy-and-Design)
 - [Benchmarking and Accuracy Contracts](Benchmarking-and-Accuracy-Contracts)

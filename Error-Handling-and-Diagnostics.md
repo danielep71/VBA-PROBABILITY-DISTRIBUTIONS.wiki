@@ -131,3 +131,4 @@ The numerical UDFs are designed to avoid:
 - [Testing and Regression Harness](Testing-and-Regression-Harness)
 - [Numerical Accuracy and Design](Numerical-Accuracy-and-Design)
 - [Troubleshooting](Troubleshooting)
+- [Probability Lab — Errors & Diagnostics](https://danielep71.github.io/VBA-PROBABILITY-DISTRIBUTIONS/lab/#diagnostics) — browse the retained error-behaviour study

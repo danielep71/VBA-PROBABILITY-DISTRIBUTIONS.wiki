@@ -184,3 +184,4 @@ Stated plainly, because a comparison that never concedes anything is not credibl
 - [🚧 Accuracy Envelopes and Validated Domains](Accuracy-Envelopes-and-Validated-Domains)
 - [🔍 Evidence and Provenance](Evidence-and-Provenance)
 - [🩺 Numerical Defects and Remediations](Numerical-Defects-and-Remediations)
+- [🧪 Probability Lab — Comparison](https://danielep71.github.io/VBA-PROBABILITY-DISTRIBUTIONS/lab/#comparison) — browse the retained cases in the browser

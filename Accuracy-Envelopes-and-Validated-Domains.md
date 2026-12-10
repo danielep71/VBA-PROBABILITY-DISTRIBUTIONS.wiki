@@ -188,3 +188,4 @@ accuracy-validated beyond this range
 - [🔍 Evidence and Provenance](Evidence-and-Provenance) — how a measurement becomes a contract
 - [🩺 Numerical Defects and Remediations](Numerical-Defects-and-Remediations) — what the studies found
 - [🛡️ Error Handling and Diagnostics](Error-Handling-and-Diagnostics) — how rejection is reported
+- [🧪 Probability Lab — Extreme Tails](https://danielep71.github.io/VBA-PROBABILITY-DISTRIBUTIONS/lab/#extreme-tails) — explore tails and binary64 limits in the browser (not certified)

@@ -73,6 +73,9 @@ It documents:
 3. Browse **[API Reference](API-Reference)**
 4. Run **[Testing and Regression Harness](Testing-and-Regression-Harness)**
 
+> [!TIP]
+> Want to see the distributions before installing anything? Try the **[Probability Lab](Probability-Lab)**, an exploratory browser preview. Its results are not certified VBA results.
+
 ### 🧠 Interested in the numerical internals?
 
 - **[Special Functions and Numerical Kernels](Special-Functions-and-Numerical-Kernels)** — the shared kernels every family reuses
@@ -215,6 +218,7 @@ flowchart TD
 | [Numerical Defects and Remediations](Numerical-Defects-and-Remediations) | What independent review found and how it was fixed |
 | [Evidence and Provenance](Evidence-and-Provenance) | How a measurement becomes a contract |
 | [Excel Comparison](Excel-Comparison) | Measured head-to-head against Excel's native functions |
+| [Probability Lab](Probability-Lab) | Exploratory browser preview of all 17 distributions (not certified) |
 
 ---
 

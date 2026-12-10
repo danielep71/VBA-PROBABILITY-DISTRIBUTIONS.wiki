@@ -210,3 +210,4 @@ Desktop Excel 16.0 build 20729, default inputs. [All demo screenshots, provenanc
 - [Testing and Regression Harness](Testing-and-Regression-Harness)
 - [Benchmarking and Accuracy Contracts](Benchmarking-and-Accuracy-Contracts)
 - [Error Handling and Diagnostics](Error-Handling-and-Diagnostics)
+- [Probability Lab — Discrete module](https://danielep71.github.io/VBA-PROBABILITY-DISTRIBUTIONS/lab/#discrete) — exploratory browser view of thresholds and quantile jumps (not certified)

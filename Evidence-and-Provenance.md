@@ -150,3 +150,4 @@ A bare `write_manifest.py` invocation now refuses. A byte-identical export requi
 - [🚧 Accuracy Envelopes and Validated Domains](Accuracy-Envelopes-and-Validated-Domains) — how measured caps are set
 - [🩺 Numerical Defects and Remediations](Numerical-Defects-and-Remediations) — what the evidence has caught
 - [🖥️ Excel VBA CI](Excel-VBA-CI) — the Excel-side workflow
+- [🧪 Probability Lab — Validation Dashboard](https://danielep71.github.io/VBA-PROBABILITY-DISTRIBUTIONS/lab/#validation-dashboard) — a read-only browser view of these records
