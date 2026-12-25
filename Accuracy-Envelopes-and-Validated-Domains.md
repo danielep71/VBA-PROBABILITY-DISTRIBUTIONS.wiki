@@ -14,7 +14,7 @@
 
 ---
 
-An accepted runtime domain is not a proof of uniform accuracy. In v1.0.0 every main-grid row is claimed by a contract, and the accepted-domain defects that blocked the release are closed. What remains is recorded, not hidden: the [numerical limitations register](https://github.com/danielep71/VBA-PROBABILITY-DISTRIBUTIONS/blob/v1.0.0/benchmark/numerical_limitations.csv) and the two tiers of the [accuracy guarantees](https://github.com/danielep71/VBA-PROBABILITY-DISTRIBUTIONS/blob/v1.0.0/benchmark/accuracy_guarantees.csv). The policies below describe the validation discipline behind them.
+An accepted runtime domain is not a proof of uniform accuracy. In v1.0.0 every main-grid row is claimed by a contract, and the accepted-domain defects that blocked the release are closed. What remains is recorded, not hidden: the [numerical limitations register](https://github.com/danielep71/VBA-PROBABILITY-DISTRIBUTIONS/blob/v1.0.1/benchmark/numerical_limitations.csv) and the two tiers of the [accuracy guarantees](https://github.com/danielep71/VBA-PROBABILITY-DISTRIBUTIONS/blob/v1.0.1/benchmark/accuracy_guarantees.csv). The policies below describe the validation discipline behind them.
 
 ## 🎯 The problem an envelope solves
 

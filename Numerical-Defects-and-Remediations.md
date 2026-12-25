@@ -21,7 +21,7 @@ because the failures are more instructive than the successes — and because a
 reader assessing whether to trust the library learns more from how defects were
 found and closed than from a list of features.
 
-These are selected historical case studies. The accepted-domain defects that blocked the first release (#11, #13, #14, #23, #24, #26, #34, #35 and #213) were closed before v1.0.0, each with its evidence. This is not a claim that no defect remains: what is known and not removed is in the [numerical limitations register](https://github.com/danielep71/VBA-PROBABILITY-DISTRIBUTIONS/blob/v1.0.0/benchmark/numerical_limitations.csv), and open work is in the [issue tracker](https://github.com/danielep71/VBA-PROBABILITY-DISTRIBUTIONS/issues).
+These are selected historical case studies. The accepted-domain defects that blocked the first release (#11, #13, #14, #23, #24, #26, #34, #35 and #213) were closed before v1.0.0, each with its evidence. This is not a claim that no defect remains: what is known and not removed is in the [numerical limitations register](https://github.com/danielep71/VBA-PROBABILITY-DISTRIBUTIONS/blob/v1.0.1/benchmark/numerical_limitations.csv), and open work is in the [issue tracker](https://github.com/danielep71/VBA-PROBABILITY-DISTRIBUTIONS/issues).
 
 The defects discussed below include **silent wrong answers inside the accepted domain**: no
 error, no warning, a plausible-looking number that was incorrect.

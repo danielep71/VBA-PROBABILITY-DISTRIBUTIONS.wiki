@@ -173,8 +173,8 @@ Stated plainly, because a comparison that never concedes anything is not credibl
 | A deep tail | Use a direct-tail method; compare the library with stable Excel alternatives where available |
 | A quantile from a small exceedance probability | **This library** — Excel has no inverse survival |
 | Log-mass, uniform, or discrete-uniform surfaces | **This library** — Excel has no function |
-| Extreme shape or degree-of-freedom parameters | Compare validated methods for the exact regime and check the [recorded numerical limitations](https://github.com/danielep71/VBA-PROBABILITY-DISTRIBUTIONS/blob/v1.0.0/benchmark/numerical_limitations.csv) |
-| You need a stated, testable error bound | Review the [accuracy guarantees](https://github.com/danielep71/VBA-PROBABILITY-DISTRIBUTIONS/blob/v1.0.0/benchmark/accuracy_guarantees.csv), their measured regimes and the recorded limitations |
+| Extreme shape or degree-of-freedom parameters | Compare validated methods for the exact regime and check the [recorded numerical limitations](https://github.com/danielep71/VBA-PROBABILITY-DISTRIBUTIONS/blob/v1.0.1/benchmark/numerical_limitations.csv) |
+| You need a stated, testable error bound | Review the [accuracy guarantees](https://github.com/danielep71/VBA-PROBABILITY-DISTRIBUTIONS/blob/v1.0.1/benchmark/accuracy_guarantees.csv), their measured regimes and the recorded limitations |
 
 ---
 

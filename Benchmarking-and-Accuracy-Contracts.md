@@ -50,7 +50,7 @@ Each contract defines:
 
 ### Two tiers
 
-Each contract has a measured target and a guarantee. The guarantee gates the release; the target is reported. [`accuracy_guarantees.csv`](https://github.com/danielep71/VBA-PROBABILITY-DISTRIBUTIONS/blob/v1.0.0/benchmark/accuracy_guarantees.csv) lists both for every contract, with the basis of the guarantee, and is generated from the contracts by `benchmark/accuracy_tiers.py`. This page does not restate the figures.
+Each contract has a measured target and a guarantee. The guarantee gates the release; the target is reported. [`accuracy_guarantees.csv`](https://github.com/danielep71/VBA-PROBABILITY-DISTRIBUTIONS/blob/v1.0.1/benchmark/accuracy_guarantees.csv) lists both for every contract, with the basis of the guarantee, and is generated from the contracts by `benchmark/accuracy_tiers.py`. This page does not restate the figures.
 
 ![Scatter of the accuracy contracts on log axes, measured target against guarantee. Forward contracts sit on a floor of 1e-13, inverse contracts on a floor of 1e-12, absolute contracts on the diagonal. No guarantee is stricter than its target.](https://raw.githubusercontent.com/danielep71/VBA-PROBABILITY-DISTRIBUTIONS/011b5e2cc40fad01d34a5825e6945e89e17af8a2/assets/accuracy-tiers.png)
 
